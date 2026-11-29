@@ -10,6 +10,23 @@
 <meta property="og:description" content="Startup brasileira de defesa aérea em busca de investimento. Sentinela: aeronave não tripulada que navega sem GPS com IA de visão computacional embarcada.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://votandynamics.tech/">
+<meta property="og:image" content="https://votandynamics.tech/midia/plataforma-vt01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Votan Dynamics — Voo autônomo sem GPS por visão computacional">
+<meta name="twitter:description" content="Startup brasileira de defesa aérea. Sentinela: aeronave não tripulada que navega sem GPS com IA de visão computacional embarcada.">
+<meta name="twitter:image" content="https://votandynamics.tech/midia/plataforma-vt01.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Votan Dynamics",
+  "url": "https://votandynamics.tech/",
+  "logo": "https://votandynamics.tech/midia/votan_logo_completo_claro.png",
+  "email": "info@votandynamics.tech",
+  "description": "Startup brasileira de sistemas aéreos não tripulados e autonomia embarcada para defesa, segurança e infraestrutura crítica.",
+  "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="midia/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="midia/favicon_32.png">
 <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
@@ -52,6 +69,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 a { color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 0; }
+a:focus-visible, button:focus-visible { outline-color: var(--acc); }
 img, svg { max-width: 100%; display: block; }
 h1, h2, h3, h4 {
   font-family: var(--disp);
@@ -65,6 +84,22 @@ h3 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -.0
 p { margin: 0; }
 
 .shell { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.skip {
+  position: fixed;
+  left: 14px;
+  top: -60px;
+  z-index: 200;
+  background: var(--white);
+  color: var(--black);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top .2s;
+}
+.skip:focus { top: 14px; }
 .narrow { max-width: 760px; }
 .lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--soft); }
 .mute { color: var(--mute); }
@@ -203,7 +238,8 @@ p { margin: 0; }
   border-bottom: 1px solid var(--line-soft);
 }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; filter: saturate(.55) contrast(1.06) brightness(.62); }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; filter: saturate(.55) contrast(1.06) brightness(.62); animation: kenburns 26s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
 .hero::before {
   content: "";
   position: absolute;
@@ -443,6 +479,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
   .reel img { transition: none; }
+  .hero-media img { animation: none; }
 }
 
 /* Responsivo */
@@ -497,11 +534,11 @@ footer { padding: 64px 0 40px; background: var(--black); }
 </head>
 <body>
 
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <nav class="top" id="topNav">
   <a class="brand" href="#topo" aria-label="Votan Dynamics — início">
     <img src="midia/votan_logo_claro.svg" alt="Votan Dynamics">
-  </a>
-  <div class="links">
+  </a>  <div class="links">
     <a href="#sentinela">Sentinela</a>
     <a href="#plataformas">Plataformas</a>
     <a href="#tecnologia">Tecnologia</a>
@@ -521,7 +558,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 <header class="hero" id="topo">
   <div class="hero-media">
-    <img src="midia/plataforma-vt01.jpg" alt="Aeronave não tripulada de asa fixa em hangar">
+    <img src="midia/plataforma-vt01.jpg" alt="Aeronave não tripulada de asa fixa em hangar" fetchpriority="high">
   </div>
   <div class="shell hero-inner">
     <div class="hero-kicker"><i aria-hidden="true"></i>Votan Dynamics · Defesa aérea · Brasil</div>
@@ -542,11 +579,11 @@ footer { padding: 64px 0 40px; background: var(--black); }
   </div>
 </header>
 
-<main>
+<main id="conteudo">
 
 <!-- Banda de mídia -->
 <section class="reel" aria-label="Sentinela em voo">
-  <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada em oficina de integração">
+  <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada em oficina de integração" decoding="async">
   <div class="reel-cap">
     <h2>Família VT</h2>
     <div class="meta">03 plataformas<br>Em desenvolvimento</div>
@@ -598,7 +635,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <a class="plat reveal" href="#contato" data-interest="Sentinela (VT-01)">
         <div class="plat-img">
           <span class="plat-tag">VT-01</span>
-          <img src="midia/plataforma-vt01.jpg" alt="Sentinela, aeronave de asa fixa para vigilância">
+          <img src="midia/plataforma-vt01.jpg" alt="Sentinela, aeronave de asa fixa para vigilância" decoding="async">
           <div class="plat-content">
             <h3>Sentinela</h3>
             <span class="role">Vigilância e reconhecimento</span>
@@ -609,7 +646,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <a class="plat reveal" href="#contato" data-interest="VT-02 (C-UAS)">
         <div class="plat-img">
           <span class="plat-tag">VT-02</span>
-          <img src="midia/plataforma-vt02.webp" alt="VT-02, interceptador VTOL anti-drone">
+          <img src="midia/plataforma-vt02.webp" alt="VT-02, interceptador VTOL anti-drone" decoding="async">
           <div class="plat-content">
             <h3>VT-02</h3>
             <span class="role">Interceptação C-UAS · VTOL</span>
@@ -620,7 +657,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <a class="plat reveal" href="#contato" data-interest="VT-03 (SMRP)">
         <div class="plat-img">
           <span class="plat-tag">VT-03</span>
-          <img src="midia/plataforma-vt03.webp" alt="VT-03, vetor modular de precisão">
+          <img src="midia/plataforma-vt03.webp" alt="VT-03, vetor modular de precisão" decoding="async">
           <div class="plat-content">
             <h3>VT-03</h3>
             <span class="role">Precisão modular · 10K / 15K</span>
@@ -811,7 +848,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <p class="lead" style="margin-top:22px;max-width:44ch">Instituições que operam sistemas aéreos, integradores, programas de aceleração e investidores. O caminho é o mesmo.</p>
       <div class="direct">
         <small>Canal direto</small>
-        <a href="mailto:contato@votandynamics.tech">contato@votandynamics.tech</a>
+        <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
       </div>
       <div class="steps">
         <div><small>Etapa 01</small><p>Conversa inicial e contexto da organização.</p></div>
@@ -885,7 +922,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <div class="foot-col">
         <h4>Contato</h4>
         <ul>
-          <li><a href="mailto:contato@votandynamics.tech">contato@votandynamics.tech</a></li>
+          <li><a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a></li>
           <li>Brasil</li>
         </ul>
       </div>
@@ -974,7 +1011,7 @@ document.getElementById('f').addEventListener('submit', e => {
   const subject = encodeURIComponent(`[Votan] ${assunto}${org ? ' — ' + org : ''}`);
   const body = encodeURIComponent(`Nome: ${nome}\nOrganização: ${org || 'Não informada'}\nInteresse: ${assunto}\n\n${msg}`);
   document.getElementById('ok').innerHTML =
-    `Mensagem preparada. <a href="mailto:contato@votandynamics.tech?subject=${subject}&body=${body}">Abrir no seu cliente de e-mail</a> ou escrever para contato@votandynamics.tech.`;
+    `Mensagem preparada. <a href="mailto:info@votandynamics.tech?subject=${subject}&body=${body}">Abrir no seu cliente de e-mail</a> ou escrever para info@votandynamics.tech.`;
 });
 
 /* ---------- Reveal ---------- */
