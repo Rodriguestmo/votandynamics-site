@@ -69,6 +69,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+.compat, .contact .direct a, #ok { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 0; }
 a:focus-visible, button:focus-visible { outline-color: var(--acc); }
 img, svg { max-width: 100%; display: block; }
@@ -507,20 +509,37 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .scroll-hint { display: none; }
 }
 @media (max-width: 720px) {
-  .hero-inner { padding: 96px 0 190px; }
+  :root { --pad: 18px; }
+  .btn { min-height: 48px; }
+  .hero { min-height: 0; }
+  .hero-inner { padding: 112px 0 200px; }
+  .hero h1 { font-size: clamp(30px, 11vw, 48px); }
+  .hero-sub { font-size: 15px; }
   .hero-cta { flex-direction: column; align-items: stretch; }
-  .hero-cta .btn { justify-content: center; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
   .hero-cta .link-arrow { align-self: center; }
-  .reel-cap { flex-direction: column; align-items: flex-start; }
-  .reel-cap .meta { text-align: left; }
+  .reel { height: 70vh; min-height: 360px; }
+  .reel-cap { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .reel-cap h2 { font-size: clamp(21px, 7vw, 34px); }
+  .reel-cap .meta { text-align: left; font-size: 9.5px; }
+  .section { padding: 70px 0; }
+  .section-head h2, .feature h2, .tech-head h2, .apps-head h2, .contact h2 { font-size: clamp(26px, 8vw, 40px); }
+  .feature h2 { max-width: 18ch; }
+  .spec-list div { flex-wrap: wrap; row-gap: 4px; }
+  .spec-list dd { text-align: left; flex-basis: 100%; }
   .plats { grid-template-columns: 1fr; }
-  .plats .plat:first-child .plat-img { aspect-ratio: 4 / 3.6; }
-  .plat-img { aspect-ratio: 4 / 3.6; }
+  .plat-img, .plats .plat:first-child .plat-img { aspect-ratio: 4 / 3.4; }
+  .plat-content h3 { font-size: 22px; }
+  .plat-note { font-size: 11.5px; }
   .pillars, .phases, .form-row { grid-template-columns: 1fr; }
   .phase { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--line-dark); }
   .diagram { padding: 20px 0; }
   .diagram svg { display: none; }
   .diagram .flow-m { display: grid; }
+  .compat { flex-direction: column; gap: 8px; }
+  form button.btn { width: 100%; }
+  .contact .direct a { font-size: 20px; }
+  .steps div { grid-template-columns: 66px minmax(0, 1fr); }
   .foot { grid-template-columns: 1fr; }
   .foot-bottom { flex-direction: column; }
 }
@@ -530,6 +549,19 @@ footer { padding: 64px 0 40px; background: var(--black); }
 .diagram .step small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
 .diagram .step b { font: 400 17px/1.2 var(--disp); }
 .diagram .step p { font-size: 13px; color: var(--mute); }
+@media (max-width: 380px) {
+  .top { height: 56px; }
+  .brand img { height: 18px; }
+  .hero-inner { padding-top: 96px; }
+  .hero h1 { font-size: 29px; }
+  .hero-kicker { font-size: 9px; letter-spacing: .2em; }
+  .hero-foot .cell { padding: 12px 0 14px; }
+  .hero-foot b { font-size: 13px; }
+  .reel { height: 66vh; min-height: 320px; }
+  .plat-tag { font-size: 9px; }
+  .steps div { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .btn { font-size: 10px; letter-spacing: .14em; padding: 14px 16px; }
+}
 </style>
 </head>
 <body>
@@ -585,8 +617,8 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <section class="reel" aria-label="Sentinela em voo">
   <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada em oficina de integração" decoding="async">
   <div class="reel-cap">
-    <h2>Família VT</h2>
-    <div class="meta">03 plataformas<br>Em desenvolvimento</div>
+    <h2>Autonomia para onde a infraestrutura não chega.</h2>
+    <div class="meta">Nossa filosofia<br>Sistemas aéreos que operam sem apoio externo</div>
   </div>
 </section>
 
@@ -603,7 +635,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
         </div>
       </div>
       <div class="reveal">
-        <p class="mute" style="font-size:13.5px;line-height:1.7">A mesma base de autonomia sustenta as três aeronaves da família VT. O Sentinela é o primeiro produto que queremos levar a campo com parceiros.</p>
+        <p class="mute" style="font-size:13.5px;line-height:1.7">A mesma base de autonomia sustenta as três aeronaves. O Sentinela é o primeiro produto que queremos levar a campo com parceiros.</p>
         <dl class="spec-list">
           <div><dt>Navegação</dt><dd>IA de visão computacional</dd></div>
           <div><dt>Emissão de RF</dt><dd>0 dBm</dd></div>
@@ -622,12 +654,12 @@ footer { padding: 64px 0 40px; background: var(--black); }
   <div class="shell">
     <div class="section-head reveal">
       <div>
-        <div class="label">02 — Família VT</div>
+        <div class="label">02 — Plataformas</div>
         <h2>Três aeronaves. Um núcleo de autonomia.</h2>
       </div>
       <div class="side">
         <p>Vigilância, interceptação e emprego modular compartilham a mesma navegação passiva e as mesmas ferramentas de solo.</p>
-        <a class="link-arrow" href="#contato" data-interest="Família VT">Falar sobre as plataformas <span class="arrow">↗</span></a>
+        <a class="link-arrow" href="#contato" data-interest="Plataformas">Falar sobre as plataformas <span class="arrow">↗</span></a>
       </div>
     </div>
 
@@ -831,7 +863,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
     <div class="apps-head reveal">
       <div>
         <div class="label">05 — Aplicações</div>
-        <h2>Onde a família VT opera.</h2>
+        <h2>Onde a Votan opera.</h2>
       </div>
       <p class="mute" style="max-width:34ch;font-size:14px">Cada emprego combina a aeronave adequada com o núcleo de navegação passiva.</p>
     </div>
