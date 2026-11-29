@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Votan Dynamics — sistema visual monocromático de alta densidade.
    Preto absoluto, mídia em fio de tela, tipografia display apertada,
@@ -51,8 +51,8 @@
   --line-dark: rgba(0, 0, 0, .2);
   --acc: #f2661c;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --disp: "Archivo", system-ui, -apple-system, sans-serif;
-  --sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --disp: "Inter", system-ui, -apple-system, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
   --pad: max(5vw, 20px);
   --max: 1440px;
 }
@@ -76,11 +76,11 @@ a:focus-visible, button:focus-visible { outline-color: var(--acc); }
 img, svg { max-width: 100%; display: block; }
 h1, h2, h3, h4 {
   font-family: var(--disp);
-  font-weight: 400;
+  font-weight: 500;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(40px, 7vw, 104px); line-height: .94; letter-spacing: -.035em; text-transform: uppercase; }
+h1 { font-size: clamp(40px, 7vw, 104px); line-height: .94; letter-spacing: -.035em; text-transform: uppercase; font-weight: 600; }
 h2 { font-size: clamp(30px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.032em; }
 h3 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -.015em; }
 p { margin: 0; }
@@ -731,12 +731,12 @@ footer { padding: 64px 0 40px; background: var(--black); }
           <text x="440" y="88">02</text>
           <text x="920" y="88">03</text>
         </g>
-        <g fill="#f4f3ef" font-family="Archivo, sans-serif" font-size="19">
+        <g fill="#f4f3ef" font-family="Inter, sans-serif" font-size="19">
           <text x="20" y="114">Câmera nadir</text>
           <text x="440" y="114">Correlação visual</text>
           <text x="920" y="114">Piloto automático</text>
         </g>
-        <g fill="#8e9291" font-family="Archivo, sans-serif" font-size="11.5">
+        <g fill="#8e9291" font-family="Inter, sans-serif" font-size="11.5">
           <text x="20" y="136">EO diurno ou térmico</text>
           <text x="440" y="136">Feições do solo + mapas offline</text>
           <text x="440" y="152" fill="#c9c9c4">Posição e índice de confiança</text>
