@@ -10,11 +10,11 @@
 <meta property="og:description" content="Startup brasileira de defesa aérea em busca de investimento. VT-01: aeronave não tripulada que navega sem GPS com IA de visão computacional embarcada.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://votandynamics.tech/">
-<meta property="og:image" content="https://votandynamics.tech/midia/plataforma-vt01.jpg">
+<meta property="og:image" content="https://votandynamics.tech/midia/hero-bg.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Votan Dynamics — Voo autônomo sem GPS por visão computacional">
 <meta name="twitter:description" content="Startup brasileira de defesa aérea. VT-01: aeronave não tripulada que navega sem GPS com IA de visão computacional embarcada.">
-<meta name="twitter:image" content="https://votandynamics.tech/midia/plataforma-vt01.jpg">
+<meta name="twitter:image" content="https://votandynamics.tech/midia/hero-bg.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +58,12 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; scrollbar-color: #3a3a3a #050505; scrollbar-width: thin; }
+::selection { background: var(--acc); color: #000; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border: 2px solid #050505; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
 body {
   margin: 0;
   background: var(--black);
@@ -148,6 +153,8 @@ p { margin: 0; }
 .btn.ink { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
 .btn.ink:hover { background: transparent; color: var(--paper-ink); }
 .arrow { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+.btn .arrow, .link-arrow .arrow { display: inline-block; transition: transform .25s ease; }
+.btn:hover .arrow, .link-arrow:hover .arrow { transform: translateX(4px); }
 
 .link-arrow {
   display: inline-flex;
@@ -180,6 +187,17 @@ p { margin: 0; }
   transition: background .3s, border-color .3s;
 }
 .top.scrolled { background: rgba(0, 0, 0, .82); backdrop-filter: blur(18px); border-bottom-color: var(--line-soft); }
+.top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: var(--progress, 0%);
+  background: var(--acc);
+  pointer-events: none;
+  transition: width .12s linear;
+}
 .brand img { height: 22px; width: auto; }
 .top .links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
 .top .links a {
@@ -263,7 +281,11 @@ p { margin: 0; }
   align-items: center;
   gap: 12px;
 }
-.hero-kicker i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+.hero-kicker i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); animation: beacon 2.6s ease-in-out infinite; }
+@keyframes beacon {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(242, 102, 28, .5); }
+  50% { opacity: .55; box-shadow: 0 0 0 5px rgba(242, 102, 28, 0); }
+}
 .hero h1 { max-width: 17ch; margin-inline: auto; }
 .hero-sub {
   max-width: 560px;
@@ -298,6 +320,20 @@ p { margin: 0; }
   letter-spacing: .28em;
   text-transform: uppercase;
   color: var(--mute);
+}
+.scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 42px;
+  margin: 12px auto 0;
+  background: linear-gradient(var(--acc), transparent);
+  transform-origin: top;
+  animation: scrollcue 2.2s ease-in-out infinite;
+}
+@keyframes scrollcue {
+  0%, 100% { transform: scaleY(.35); opacity: .4; }
+  50% { transform: scaleY(1); opacity: 1; }
 }
 
 /* ---------- Bandas de mídia ---------- */
@@ -343,6 +379,18 @@ p { margin: 0; }
 .plat-content .role { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .plat-content .st { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
 .plat-content .st i { width: 4px; height: 4px; background: var(--acc); border-radius: 50%; }
+.plat-cta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--acc);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.plat:hover .plat-cta, .plat:focus-visible .plat-cta { opacity: 1; transform: none; }
+@media (hover: none) { .plat-cta { opacity: 1; transform: none; } }
 .plat-note { margin-top: 18px; font-size: 12px; color: var(--mute); }
 
 /* Tecnologia */
@@ -457,10 +505,14 @@ footer { padding: 64px 0 40px; background: var(--black); }
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.in { opacity: 1; transform: none; }
+.numbers .num:nth-child(2), .plats .plat:nth-child(2) { transition-delay: .08s; }
+.numbers .num:nth-child(3), .plats .plat:nth-child(3) { transition-delay: .16s; }
+.numbers .num:nth-child(4) { transition-delay: .24s; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .hero-media img { animation: none; }
+  .hero-media img, .hero-kicker i, .scroll-hint::after { animation: none; }
+  .btn .arrow, .link-arrow .arrow, .plat-cta { transition: none; }
 }
 
 /* Responsivo */
@@ -581,6 +633,8 @@ footer { padding: 64px 0 40px; background: var(--black); }
   <div class="links">
     <a href="index.html#plataformas">Plataformas</a>
     <a href="index.html#investimento">Investimento</a>
+    <a href="index.html#aplicacoes">Aplicações</a>
+    <a href="index.html#faq">FAQ</a>
     <a class="nav-cta" href="index.html#contato">Contato ↗</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
@@ -588,6 +642,8 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <div class="drawer" id="drawer" aria-label="Menu móvel">
   <a href="index.html#plataformas">Plataformas</a>
   <a href="index.html#investimento">Investimento</a>
+  <a href="index.html#aplicacoes">Aplicações</a>
+  <a href="index.html#faq">FAQ</a>
   <a href="index.html#contato">Contato</a>
 </div>
 
@@ -667,21 +723,32 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <script>
 {
 const topNav = document.getElementById('topNav');
-const onScroll = () => topNav.classList.toggle('scrolled', window.scrollY > 24);
+const onScroll = () => {
+  topNav.classList.toggle('scrolled', window.scrollY > 24);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  topNav.style.setProperty('--progress', (max > 0 ? (window.scrollY / max) * 100 : 0) + '%');
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
+const closeDrawer = () => {
+  drawer.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.textContent = 'Menu';
+};
 menuBtn.addEventListener('click', () => {
   const open = drawer.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.textContent = open ? 'Fechar' : 'Menu';
 });
-drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  drawer.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded', 'false');
-  menuBtn.textContent = 'Menu';
-}));
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+document.addEventListener('click', e => {
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) closeDrawer();
+});
 }
 </script>
 
