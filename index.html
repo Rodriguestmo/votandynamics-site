@@ -544,6 +544,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 .num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
 .num b { font: 400 clamp(34px, 4.5vw, 54px)/1 var(--disp); letter-spacing: -.02em; }
 .num span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.numbers-note { padding-bottom: 30px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); line-height: 1.7; }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
@@ -634,11 +635,12 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <!-- Números -->
 <section class="numbers" id="numeros">
   <div class="shell row">
-    <div class="num reveal"><b>03</b><span>Plataformas em desenvolvimento</span></div>
-    <div class="num reveal"><b>0 dBm</b><span>Emissão de RF para navegar</span></div>
-    <div class="num reveal"><b>100%</b><span>Processamento embarcado</span></div>
-    <div class="num reveal"><b>60–500 m</b><span>Envelope-alvo de operação</span></div>
+    <div class="num reveal"><b>0</b><span>fixes acima de 50 m em 1.035 quadros</span></div>
+    <div class="num reveal"><b>99%</b><span>localizados a 200 m · 93% a 500 m</span></div>
+    <div class="num reveal"><b>1–6 m</b><span>erro ao retornar sem GPS</span></div>
+    <div class="num reveal"><b>88%</b><span>localizados a 200 m em busca de 100 km²</span></div>
   </div>
+  <p class="numbers-note reveal">Voos reais de 60 a 500 m · câmera de drone de consumo · processamento offline · TRL 3. Erros medidos contra o GPS do próprio drone.</p>
 </section>
 
 <!-- Plataformas -->
@@ -712,7 +714,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
         </defs>
         <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2">
           <text x="0" y="14">FLUXO DE POSIÇÃO</text>
-          <text x="1200" y="14" text-anchor="end">100% EMBARCADO · 0 dBm</text>
+          <text x="1200" y="14" text-anchor="end">SEM EMISSÃO RF · PASSIVO</text>
         </g>
         <g stroke="rgba(255,255,255,.22)" stroke-width="1">
           <line x1="0" y1="34" x2="1200" y2="34"/>
@@ -894,7 +896,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       </details>
       <details>
         <summary>Qual é o estágio atual do programa?<span class="plus">+</span></summary>
-        <div class="a">As três plataformas estão em desenvolvimento. Os valores publicados são alvos de projeto; especificações consolidadas e resultados de ensaios são compartilhados sob acordo de confidencialidade.</div>
+        <div class="a">O núcleo de navegação já voou em testes reais de 60 a 500 m (câmera de drone de consumo, processamento offline), com resultados como 99% dos quadros localizados a 200 m. As plataformas estão em desenvolvimento no estágio TRL 3: os resultados publicados são reais, e os valores de produção são metas a alcançar com parceiros.</div>
       </details>
       <details>
         <summary>Como a Votan gera receita?<span class="plus">+</span></summary>
