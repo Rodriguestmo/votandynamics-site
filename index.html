@@ -536,6 +536,39 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .steps div { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
   .btn { font-size: 10px; letter-spacing: .14em; padding: 14px 16px; }
 }
+
+/* ---------- Números ---------- */
+.numbers { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.numbers .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.num { padding: 34px 0; display: grid; gap: 6px; align-content: start; }
+.num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
+.num b { font: 400 clamp(34px, 4.5vw, 54px)/1 var(--disp); letter-spacing: -.02em; }
+.num span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
+.faq details { border-bottom: 1px solid var(--line-soft); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 400 17px/1.3 var(--disp); color: var(--white); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { font-family: var(--mono); font-size: 22px; font-weight: 400; color: var(--acc); transition: transform .2s; }
+.faq details[open] .plus { transform: rotate(45deg); }
+.faq .a { padding: 0 40px 24px 0; color: var(--mute); font-size: 14px; line-height: 1.7; max-width: 70ch; }
+
+/* ---------- CTA final ---------- */
+.cta-band { text-align: center; }
+.cta-band h2 { max-width: 18ch; margin-inline: auto; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+.direct-link { display: inline-block; margin-top: 28px; font-family: var(--disp); font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.02em; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: color .2s, border-color .2s; }
+.direct-link:hover { color: var(--acc); border-color: var(--acc); }
+
+@media (max-width: 720px) {
+  .numbers .row { grid-template-columns: 1fr 1fr; }
+  .num { padding: 26px 0; }
+  .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 24px; }
+  .num:nth-child(3) { border-left: 0; padding-left: 0; }
+  .num:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  .faq summary { font-size: 15.5px; }
+}
 </style>
 </head>
 <body>
@@ -587,7 +620,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 <main id="conteudo">
 
-<!-- Banda de mídia -->
+<!-- Filosofia -->
 <section class="section" id="filosofia">
   <div class="shell">
     <div class="tech-head reveal">
@@ -595,6 +628,16 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <h2>Soberania é enxergar o próprio caminho.</h2>
       <p>Acreditamos que a verdadeira autonomia nasce de olhos próprios, não de sinais alheios.</p>
     </div>
+  </div>
+</section>
+
+<!-- Números -->
+<section class="numbers" id="numeros">
+  <div class="shell row">
+    <div class="num reveal"><b>03</b><span>Plataformas em desenvolvimento</span></div>
+    <div class="num reveal"><b>0 dBm</b><span>Emissão de RF para navegar</span></div>
+    <div class="num reveal"><b>100%</b><span>Processamento embarcado</span></div>
+    <div class="num reveal"><b>60–500 m</b><span>Envelope-alvo de operação</span></div>
   </div>
 </section>
 
@@ -820,6 +863,63 @@ footer { padding: 64px 0 40px; background: var(--black); }
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label">Perguntas frequentes</div>
+        <h2>Dúvidas de investidores e engenheiros.</h2>
+      </div>
+      <div class="side">
+        <p>Respostas diretas sobre a tecnologia, o estágio atual e o modelo de negócio. Para mais detalhes, fale com a engenharia.</p>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Como o Sentinela navega sem GPS?<span class="plus">+</span></summary>
+        <div class="a">Uma câmera nadir captura o terreno, e um computador de bordo compara a imagem com mapas carregados antes do voo. A posição sai nos protocolos padrão (MAVLink / NMEA), sem emitir radiofrequência.</div>
+      </details>
+      <details>
+        <summary>Funciona à noite ou com mau tempo?<span class="plus">+</span></summary>
+        <div class="a">O sensor pode ser eletro-óptico diurno ou térmico. Em baixa luminosidade, o canal térmico mantém a correlação visual. Condições extremas seguem em campanha de ensaios.</div>
+      </details>
+      <details>
+        <summary>É só para defesa?<span class="plus">+</span></summary>
+        <div class="a">Não. As mesmas plataformas e o núcleo de navegação atendem segurança pública, infraestrutura crítica, monitoramento ambiental e busca e resgate.</div>
+      </details>
+      <details>
+        <summary>Como integra com aeronaves que já existem?<span class="plus">+</span></summary>
+        <div class="a">O núcleo entrega a posição como um receptor GNSS (MAVLink 2 / NMEA-0183), permitindo retrofit em aeronaves com PX4 ou ArduPilot sem reescrever a aviônica.</div>
+      </details>
+      <details>
+        <summary>Qual é o estágio atual do programa?<span class="plus">+</span></summary>
+        <div class="a">As três plataformas estão em desenvolvimento. Os valores publicados são alvos de projeto; especificações consolidadas e resultados de ensaios são compartilhados sob acordo de confidencialidade.</div>
+      </details>
+      <details>
+        <summary>Como a Votan gera receita?<span class="plus">+</span></summary>
+        <div class="a">Venda de plataformas, licenciamento do núcleo de navegação para integradores e contratos de suporte, treinamento e atualização de mapas de missão.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="section" id="cta" style="border-bottom:0">
+  <div class="shell">
+    <div class="cta-band reveal">
+      <div class="label plain">Próximo passo</div>
+      <h2>Vamos construir a soberania aérea.</h2>
+      <p class="lead" style="max-width:56ch;margin:20px auto 0">Conversamos com investidores, órgãos, integradores e programas de aceleração. O próximo passo é uma conversa.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#contato">Falar com a equipe <span class="arrow">→</span></a>
+        <a class="btn" href="mailto:info@votandynamics.tech?subject=Deck%20Votan%20Dynamics">Solicitar deck <span class="arrow">↗</span></a>
+      </div>
+      <a class="direct-link" href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+    </div>
+  </div>
+</section>
+
 <!-- Contato -->
 <section class="section" id="contato" style="border-bottom:0">
   <div class="shell contact">
@@ -898,6 +998,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
           <li><a href="#investimento">Investimento</a></li>
           <li><a href="#aplicacoes">Aplicações</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
         </ul>
       </div>
       <div class="foot-col">
