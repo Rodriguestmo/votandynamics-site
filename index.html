@@ -301,26 +301,6 @@ p { margin: 0; }
 }
 
 /* ---------- Bandas de mídia ---------- */
-.reel { position: relative; height: clamp(420px, 78vh, 820px); overflow: hidden; border-bottom: 1px solid var(--line-soft); }
-.reel img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.5) contrast(1.06) brightness(.72); transition: transform 8s ease; }
-.reel:hover img { transform: scale(1.03); }
-.reel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, transparent 30%, rgba(0, 0, 0, .75) 100%);
-}
-.reel-cap {
-  position: absolute;
-  inset: auto var(--pad) 34px;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-}
-.reel-cap h2 { font-size: clamp(24px, 3vw, 44px); text-transform: uppercase; letter-spacing: -.02em; }
-.reel-cap .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); text-align: right; }
 
 /* ---------- Seções ---------- */
 .section { padding: clamp(84px, 11vw, 150px) 0; border-bottom: 1px solid var(--line-soft); }
@@ -480,7 +460,6 @@ footer { padding: 64px 0 40px; background: var(--black); }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  .reel img { transition: none; }
   .hero-media img { animation: none; }
 }
 
@@ -518,10 +497,6 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { width: 100%; justify-content: center; }
   .hero-cta .link-arrow { align-self: center; }
-  .reel { height: 70vh; min-height: 360px; }
-  .reel-cap { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .reel-cap h2 { font-size: clamp(21px, 7vw, 34px); }
-  .reel-cap .meta { text-align: left; font-size: 9.5px; }
   .section { padding: 70px 0; }
   .section-head h2, .feature h2, .tech-head h2, .apps-head h2, .contact h2 { font-size: clamp(26px, 8vw, 40px); }
   .feature h2 { max-width: 18ch; }
@@ -557,7 +532,6 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .hero-kicker { font-size: 9px; letter-spacing: .2em; }
   .hero-foot .cell { padding: 12px 0 14px; }
   .hero-foot b { font-size: 13px; }
-  .reel { height: 66vh; min-height: 320px; }
   .plat-tag { font-size: 9px; }
   .steps div { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
   .btn { font-size: 10px; letter-spacing: .14em; padding: 14px 16px; }
@@ -614,11 +588,13 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <main id="conteudo">
 
 <!-- Banda de mídia -->
-<section class="reel" aria-label="Sentinela em voo">
-  <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada em oficina de integração" decoding="async">
-  <div class="reel-cap">
-    <h2>Autonomia para onde a infraestrutura não chega.</h2>
-    <div class="meta">Nossa filosofia<br>Sistemas aéreos que operam sem apoio externo</div>
+<section class="section" id="filosofia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">Nossa filosofia</div>
+      <h2>A missão não pode depender de ninguém.</h2>
+      <p>Acreditamos em sistemas aéreos que pensam, navegam e cumprem a missão por conta própria — sem GPS, sem enlace e sem apoio em solo.</p>
+    </div>
   </div>
 </section>
 
