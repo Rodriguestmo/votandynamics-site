@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07090b">
+<meta name="theme-color" content="#000000">
 <title>Votan Dynamics — Voo autônomo sem GPS por visão computacional</title>
 <meta name="description" content="Startup brasileira de defesa aérea. O Sentinela é uma aeronave não tripulada que navega sem GPS usando IA de visão computacional embarcada. Buscamos investidores e parceiros de teste.">
 <meta property="og:title" content="Votan Dynamics — Voo autônomo sem GPS por visão computacional">
@@ -17,825 +17,496 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Design system: engenharia aeroespacial de alta densidade.
-   Obsidiana, micro-grade, fios de 1px, Inter Tight display + IBM Plex Mono telemetria. */
+/* Votan Dynamics — sistema visual monocromático de alta densidade.
+   Preto absoluto, mídia em fio de tela, tipografia display apertada,
+   rótulos em mono e um único acento laranja. */
 :root {
   color-scheme: dark;
-  --bg: #07090b;
-  --bg2: #0d1116;
-  --bg3: #131920;
-  --line: #1d242c;
-  --line-strong: #2e3844;
-  --ink: #f5f7fa;
-  --ink-soft: #c4ccd5;
-  --mute: #86929f;
+  --black: #000;
+  --near: #0a0a0a;
+  --paper: #e8e4da;
+  --paper-ink: #121212;
+  --white: #f4f3ef;
+  --soft: #c9c9c4;
+  --mute: #8e9291;
+  --line: rgba(255, 255, 255, .16);
+  --line-soft: rgba(255, 255, 255, .08);
+  --line-dark: rgba(0, 0, 0, .2);
   --acc: #f2661c;
-  --acc-dim: rgba(242, 102, 28, .12);
-  --ok: #3ad29f;
-  --ok-dim: rgba(58, 210, 159, .1);
-  --warn: #e8b64c;
-  --warn-dim: rgba(232, 182, 76, .12);
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --disp: "Inter Tight", Inter, system-ui, sans-serif;
   --sans: Inter, system-ui, -apple-system, sans-serif;
-  --wrap: 1240px;
-  --pad: max(4.5vw, 20px);
+  --pad: max(5vw, 20px);
+  --max: 1440px;
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15.5px/1.62 var(--sans);
+  background: var(--black);
+  color: var(--white);
+  font: 15px/1.6 var(--sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 a { color: inherit; }
-img, svg, video { max-width: 100%; }
-
+img, svg { max-width: 100%; display: block; }
 h1, h2, h3, h4 {
   font-family: var(--disp);
-  font-weight: 300;
-  letter-spacing: -.025em;
-  line-height: 1.08;
+  font-weight: 400;
   margin: 0;
   text-wrap: balance;
 }
-h1 { font-size: clamp(34px, 5.2vw, 66px); }
-h2 { font-size: clamp(26px, 3.2vw, 42px); }
-h3 { font-size: clamp(19px, 1.7vw, 24px); letter-spacing: -.02em; }
+h1 { font-size: clamp(40px, 7vw, 104px); line-height: .94; letter-spacing: -.035em; text-transform: uppercase; }
+h2 { font-size: clamp(30px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.032em; }
+h3 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -.015em; }
 p { margin: 0; }
-.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
-.mono { font-family: var(--mono); }
-.mute { color: var(--mute); }
-.lead { color: var(--ink-soft); font-size: clamp(15.5px, 1.35vw, 17.5px); }
 
-.kick {
+.shell { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.narrow { max-width: 760px; }
+.lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--soft); }
+.mute { color: var(--mute); }
+
+.label {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .22em;
+  font-size: 10.5px;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: var(--acc);
+  color: var(--mute);
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 14px;
 }
-.kick::before {
+.label::before {
   content: "";
-  width: 22px;
+  width: 28px;
   height: 1px;
   background: var(--acc);
+  flex: none;
 }
+.label.plain::before { display: none; }
 
 /* ---------- Botões ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: 500 13.5px/1 var(--sans);
-  letter-spacing: .01em;
-  text-decoration: none;
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  padding: 14px 20px;
-  cursor: pointer;
-  transition: border-color .2s, background .2s, color .2s, transform .2s;
-}
-.btn:hover { border-color: var(--mute); transform: translateY(-1px); }
-.btn.solid {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: #0c0a08;
-  font-weight: 600;
-}
-.btn.solid:hover { background: #ff7a35; border-color: #ff7a35; }
-.btn-link {
+  gap: 12px;
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .06em;
+  font-size: 11px;
+  letter-spacing: .18em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--acc);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 3px;
-  transition: border-color .2s;
+  color: var(--white);
+  border: 1px solid var(--line);
+  padding: 16px 22px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
 }
-.btn-link:hover { border-color: var(--acc); }
+.btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn.solid { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn.solid:hover { background: transparent; color: var(--white); border-color: var(--white); }
+.btn.ink { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+.btn.ink:hover { background: transparent; color: var(--paper-ink); }
+.arrow { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .2s, color .2s;
+}
+.link-arrow:hover { color: var(--acc); border-color: var(--acc); }
 
 /* ---------- Navegação ---------- */
 .top {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 60;
+  z-index: 80;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 14px var(--pad);
+  gap: 22px;
+  height: 64px;
+  padding-inline: var(--pad);
   border-bottom: 1px solid transparent;
-  transition: background .3s, border-color .3s, backdrop-filter .3s;
+  transition: background .3s, border-color .3s;
 }
-.top.scrolled {
-  background: rgba(7, 9, 11, .88);
-  backdrop-filter: blur(14px);
-  border-bottom-color: var(--line);
-}
-.brand { display: inline-flex; align-items: center; text-decoration: none; }
-.brand img { display: block; height: 30px; width: auto; }
-.top .links { display: flex; align-items: center; gap: 26px; }
+.top.scrolled { background: rgba(0, 0, 0, .82); backdrop-filter: blur(18px); border-bottom-color: var(--line-soft); }
+.brand img { height: 22px; width: auto; }
+.top .links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
 .top .links a {
-  font-size: 13.5px;
-  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
   text-decoration: none;
+  color: var(--soft);
   padding: 6px 0;
   border-bottom: 1px solid transparent;
   transition: color .2s, border-color .2s;
 }
-.top .links a:hover, .top .links a.active { color: var(--ink); border-color: var(--acc); }
-.top .links a.nav-cta {
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  padding: 9px 15px;
-}
-.top .links a.nav-cta:hover { border-color: var(--acc); }
+.top .links a:hover, .top .links a.active { color: var(--white); border-color: var(--acc); }
+.top .links a.nav-cta { color: var(--white); }
 .menu-btn {
   display: none;
-  font: 500 12px/1 var(--mono);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink);
   background: transparent;
-  border: 1px solid var(--line-strong);
-  padding: 10px 14px;
+  border: 1px solid var(--line);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 9px 12px;
   cursor: pointer;
 }
 .drawer {
   position: fixed;
-  inset: 62px 0 auto;
-  z-index: 55;
+  inset: 64px 0 auto;
+  z-index: 70;
   display: none;
   flex-direction: column;
-  background: rgba(9, 12, 15, .98);
-  border-bottom: 1px solid var(--line);
-  padding: 10px var(--pad) 26px;
+  background: #050505;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 8px var(--pad) 28px;
 }
 .drawer.open { display: flex; }
 .drawer a {
-  padding: 14px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  color: var(--soft);
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-top: 120px;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  isolation: isolate;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
 }
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
-  opacity: .8;
-  filter: saturate(.4) contrast(1.06) brightness(.85);
-}
-.hero::after {
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; filter: saturate(.55) contrast(1.06) brightness(.62); }
+.hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(180deg, rgba(7, 9, 11, .88) 0%, rgba(7, 9, 11, .62) 45%, var(--bg) 100%),
-    radial-gradient(110% 80% at 78% 20%, transparent 0%, rgba(7, 9, 11, .6) 65%, var(--bg) 100%);
+    radial-gradient(85% 65% at 50% 48%, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .8) 68%, #000 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .28) 38%, rgba(0, 0, 0, .82) 100%);
 }
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: end;
-  padding-bottom: clamp(36px, 5vw, 64px);
-}
+.hero-inner { text-align: center; padding: 120px 0 150px; }
 .hero-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 30px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 22px;
-}
-.pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--acc);
-  box-shadow: 0 0 0 0 rgba(242, 102, 28, .5);
-  animation: pulse 2.6s infinite;
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(242, 102, 28, .45); }
-  70% { box-shadow: 0 0 0 9px rgba(242, 102, 28, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(242, 102, 28, 0); }
-}
-.hero h1 { margin-bottom: 22px; }
-.hero .lead { max-width: 56ch; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-
-.panel {
-  border: 1px solid var(--line-strong);
-  background: rgba(10, 14, 18, .82);
-  backdrop-filter: blur(6px);
-}
-.panel-head {
-  display: flex;
-  justify-content: space-between;
   gap: 12px;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--mute);
 }
-.panel-head b { color: var(--warn); font-weight: 500; }
-.panel-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--line);
+.hero-kicker i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+.hero h1 { max-width: 17ch; margin-inline: auto; }
+.hero-sub {
+  max-width: 560px;
+  margin: 28px auto 0;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.6;
+  color: var(--soft);
 }
-.panel-row:last-child { border-bottom: 0; }
-.panel-row small {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-.panel-row strong { font: 400 22px/1 var(--disp); letter-spacing: -.02em; }
-.panel-row span { font-size: 12px; color: var(--ink-soft); text-align: right; }
-
-.hero-strip {
-  position: relative;
-  z-index: 2;
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; margin-top: 38px; }
+.hero-foot {
+  position: absolute;
+  inset: auto 0 0;
   border-top: 1px solid var(--line);
-  background: rgba(7, 9, 11, .66);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, .4);
+  backdrop-filter: blur(10px);
 }
-.hero-strip .grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.hero-strip a {
-  display: grid;
-  gap: 5px;
-  padding: 18px 20px;
-  text-decoration: none;
-  border-right: 1px solid var(--line);
-  transition: background .2s;
-}
-.hero-strip a:last-child { border-right: 0; }
-.hero-strip a:hover { background: rgba(242, 102, 28, .05); }
-.hero-strip .code {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
-.hero-strip strong { font: 400 17px/1.2 var(--disp); }
-.hero-strip span:last-child { font-size: 12.5px; color: var(--mute); }
-
-/* ---------- Seções ---------- */
-.band { padding: clamp(56px, 8vw, 108px) 0; border-bottom: 1px solid var(--line); }
-.band.grid-bg {
-  background-image:
-    linear-gradient(rgba(29, 36, 44, .5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(29, 36, 44, .5) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center;
-}
-.sec-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: clamp(24px, 4vw, 64px);
-  align-items: end;
-  margin-bottom: clamp(32px, 4vw, 56px);
-}
-.sec-side { display: grid; gap: 18px; justify-items: start; }
-
-/* ---------- Flagship ---------- */
-.flag {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
-  gap: clamp(28px, 4.5vw, 64px);
-  align-items: center;
-}
-.flag-media { position: relative; border: 1px solid var(--line-strong); overflow: hidden; background: var(--bg3); }
-.flag-media img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 11; filter: saturate(.8) contrast(1.04); }
-.flag-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: rgba(7, 9, 11, .8);
-  border: 1px solid var(--line-strong);
-  padding: 5px 8px;
-}
-.flag-media .status { position: absolute; bottom: 12px; left: 12px; }
-.flag-body { display: grid; gap: 18px; align-content: start; }
-.flag-body h2 { max-width: 22ch; }
-.flag-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.flag-list li {
-  display: grid;
-  grid-template-columns: 66px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  color: var(--ink-soft);
-}
-.flag-list b {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--acc);
-  padding-top: 3px;
-}
-.flag-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.flag-stats div { background: var(--bg2); padding: 14px; display: grid; gap: 3px; }
-.flag-stats b { font: 400 20px/1 var(--disp); }
-.flag-stats span { font-size: 10.5px; color: var(--mute); }
-
-
-.plat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-.plat {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  background: var(--bg2);
-  transition: border-color .25s, transform .25s;
-}
-.plat:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.plat-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg3); }
-.plat-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(.8) contrast(1.03);
-  transition: transform .6s;
-}
-.plat:hover .plat-media img { transform: scale(1.04); }
-.plat-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(7, 9, 11, .85) 100%);
-}
-.plat-code {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: rgba(7, 9, 11, .78);
-  border: 1px solid var(--line-strong);
-  padding: 5px 8px;
-}
-.plat-body { display: flex; flex-direction: column; gap: 14px; padding: 22px; flex: 1; }
-.plat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--warn);
-  background: rgba(7, 9, 11, .88);
-  border: 1px solid rgba(232, 182, 76, .38);
-  padding: 5px 8px;
-  white-space: nowrap;
-}
-.status i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.plat-role {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--mute);
-  text-align: right;
-}
-.plat h3 { font-size: 23px; }
-.plat-sub {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--acc);
-  margin-top: -8px;
-}
-.plat p { font-size: 13.8px; color: var(--ink-soft); }
-.spec {
-  display: grid;
-  gap: 0;
-  margin: 2px 0 0;
-  border-top: 1px solid var(--line);
-}
-.spec div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-}
-.spec dt { font-size: 12px; color: var(--mute); }
-.spec dd {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink);
-  text-align: right;
-}
-.plat-foot { margin-top: auto; display: grid; gap: 12px; padding-top: 6px; }
-.note { font-size: 11.5px; color: var(--mute); line-height: 1.55; }
-
-/* ---------- Matriz ---------- */
-.matrix { margin-top: 22px; border: 1px solid var(--line); background: var(--bg2); }
-.matrix-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-.t-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td {
-  padding: 13px 16px;
-  text-align: left;
-  border-bottom: 1px solid var(--line);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-th {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--mute);
-  font-weight: 400;
-  background: rgba(19, 25, 32, .6);
-}
-tbody tr:last-child td { border-bottom: 0; }
-td strong { font-weight: 500; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; }
-td.st { color: var(--warn); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-
-/* ---------- Tecnologia ---------- */
-.tech-fig {
-  border: 1px solid var(--line);
-  background: var(--bg2);
-  padding: clamp(14px, 2vw, 24px);
-  margin-bottom: 22px;
-}
-.tech-fig svg { display: block; width: 100%; height: auto; }
-.flow-m { display: none; }
-.step { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 5px; }
-.step:last-child { border-bottom: 0; }
-.step small { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
-.step b { font: 400 17px/1.2 var(--disp); }
-.step p { font-size: 13px; color: var(--mute); }
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-.pillar { background: var(--bg); padding: 24px; display: grid; gap: 10px; align-content: start; }
-.pillar small {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
-.pillar h3 { font-size: 19px; }
-.pillar p { font-size: 13.5px; color: var(--mute); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  border: 1px solid var(--line-strong);
-  padding: 6px 9px;
-}
-.chip b { color: var(--acc); font-weight: 500; }
-.compat {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  justify-content: space-between;
-  margin-top: 18px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  font-size: 12.5px;
-  color: var(--mute);
-}
-.compat strong { color: var(--ink-soft); font-weight: 500; }
-
-/* ---------- Programa ---------- */
-.phases {
+.hero-foot .row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin-top: 8px;
 }
-.phase { background: var(--bg2); padding: 22px; display: grid; gap: 10px; align-content: start; }
-.phase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.phase-top small {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-.tag {
+.hero-foot .cell { padding: 16px 0 18px; display: grid; gap: 4px; }
+.hero-foot .cell:not(:first-child) { padding-left: 22px; border-left: 1px solid var(--line); }
+.hero-foot small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.hero-foot b { font: 400 14px/1.2 var(--disp); letter-spacing: .02em; color: var(--white); }
+.scroll-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: 96px;
+  writing-mode: vertical-rl;
   font-family: var(--mono);
   font-size: 9.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  padding: 4px 7px;
-  border: 1px solid var(--line-strong);
-  color: var(--mute);
-  white-space: nowrap;
-}
-.tag.now { color: var(--warn); border-color: rgba(232, 182, 76, .3); background: var(--warn-dim); }
-.phase h3 { font-size: 17px; }
-.phase p { font-size: 12.8px; color: var(--mute); }
-.prog-note {
-  display: grid;
-  gap: 6px;
-  margin-top: 18px;
-  padding-left: 14px;
-  border-left: 2px solid var(--acc);
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-/* ---------- Aplicações ---------- */
-.apps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-.app { background: var(--bg2); padding: 24px; display: grid; gap: 9px; align-content: start; }
-.app-top { display: flex; align-items: center; justify-content: space-between; }
-.app-top svg { width: 22px; height: 22px; fill: none; stroke: var(--acc); stroke-width: 1.4; }
-.app-num { font-family: var(--mono); font-size: 10px; color: var(--mute); letter-spacing: .1em; }
-.app h3 { font-size: 18px; }
-.app p { font-size: 13px; color: var(--mute); }
-.app-sys {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--acc);
-  margin-top: 2px;
-}
-
-/* ---------- Contato ---------- */
-.contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-.contact-direct { margin: 26px 0; display: grid; gap: 6px; }
-.contact-direct span {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
+  letter-spacing: .28em;
   text-transform: uppercase;
   color: var(--mute);
 }
-.contact-direct a { font: 300 clamp(20px, 2vw, 26px)/1.2 var(--disp); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--acc); justify-self: start; padding-bottom: 4px; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 1px solid var(--line); padding-top: 20px; }
-.steps div { display: grid; gap: 5px; }
-.steps small { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--acc); }
-.steps b { font: 400 15px/1.2 var(--disp); }
-.steps span { font-size: 12.5px; color: var(--mute); }
 
-form { border: 1px solid var(--line-strong); background: var(--bg2); padding: clamp(20px, 3vw, 28px); display: grid; gap: 16px; }
-.form-head {
+/* ---------- Bandas de mídia ---------- */
+.reel { position: relative; height: clamp(420px, 78vh, 820px); overflow: hidden; border-bottom: 1px solid var(--line-soft); }
+.reel img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(.5) contrast(1.06) brightness(.72); transition: transform 8s ease; }
+.reel:hover img { transform: scale(1.03); }
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, transparent 30%, rgba(0, 0, 0, .75) 100%);
+}
+.reel-cap {
+  position: absolute;
+  inset: auto var(--pad) 34px;
+  z-index: 2;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--mute);
+  gap: 20px;
 }
-.form-head b { color: var(--acc); font-weight: 500; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-label { display: grid; gap: 7px; font-size: 12px; color: var(--mute); }
+.reel-cap h2 { font-size: clamp(24px, 3vw, 44px); text-transform: uppercase; letter-spacing: -.02em; }
+.reel-cap .meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); text-align: right; }
+
+/* ---------- Seções ---------- */
+.section { padding: clamp(84px, 11vw, 150px) 0; border-bottom: 1px solid var(--line-soft); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(28px, 6vw, 90px); align-items: end; }
+.section-head h2 { margin-top: 26px; max-width: 19ch; }
+.section-head .side { display: grid; gap: 22px; justify-items: start; }
+.section-head .side p { font-size: 14.5px; color: var(--mute); max-width: 42ch; }
+
+/* Sentinela */
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 84px); }
+.feature h2 { font-size: clamp(30px, 4.2vw, 60px); max-width: 16ch; }
+.feature .body { display: grid; gap: 20px; }
+.feature .body p { color: var(--soft); font-size: 15.5px; line-height: 1.65; }
+.spec-list { margin: 6px 0 0; display: grid; }
+.spec-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.spec-list div:last-child { border-bottom: 1px solid var(--line-soft); }
+.spec-list dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.spec-list dd { margin: 0; font-size: 13.5px; color: var(--white); text-align: right; }
+
+/* Plataformas */
+.plats { margin-top: clamp(44px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--line-soft); }
+.plat { position: relative; background: var(--near); overflow: hidden; display: block; text-decoration: none; }
+.plat-img { position: relative; aspect-ratio: 3 / 3.4; overflow: hidden; }
+.plat-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) contrast(1.06) brightness(.8); transition: transform .8s ease, filter .4s; }
+.plat:hover .plat-img img { transform: scale(1.04); filter: saturate(.7) contrast(1.06) brightness(.9); }
+.plat-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .12) 0%, transparent 40%, rgba(0, 0, 0, .88) 100%); }
+.plat-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.plat-content { position: absolute; inset: auto 16px 16px; z-index: 2; display: grid; gap: 8px; }
+.plat-content h3 { font-size: clamp(19px, 1.8vw, 26px); text-transform: uppercase; letter-spacing: -.01em; }
+.plat-content .role { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.plat-content .st { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
+.plat-content .st i { width: 4px; height: 4px; background: var(--acc); border-radius: 50%; }
+.plat-note { margin-top: 18px; font-size: 12px; color: var(--mute); }
+
+/* Tecnologia */
+.tech-head { text-align: center; display: grid; gap: 22px; justify-items: center; }
+.tech-head h2 { max-width: 20ch; }
+.tech-head p { max-width: 620px; color: var(--mute); font-size: 14.5px; }
+.diagram { margin: clamp(40px, 5vw, 70px) 0 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 34px 0; }
+.diagram svg { width: 100%; height: auto; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 64px); }
+.pillar { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
+.pillar small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); }
+.pillar h3 { font-size: 19px; }
+.pillar p { font-size: 13.5px; color: var(--mute); line-height: 1.65; }
+.compat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: clamp(40px, 5vw, 64px); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.compat b { color: var(--soft); font-weight: 400; }
+
+/* Investimento (papel) */
+.paper { background: var(--paper); color: var(--paper-ink); border-bottom: 0; }
+.paper .label { color: #5d5c55; }
+.paper .label::before { background: var(--paper-ink); }
+.paper .section-head h2 { max-width: 16ch; }
+.paper .side p { color: #54534c; }
+.invest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 80px); margin-top: clamp(44px, 5vw, 70px); border-top: 1px solid var(--line-dark); }
+.invest { padding: 26px 0 34px; border-bottom: 1px solid var(--line-dark); display: grid; gap: 9px; align-content: start; }
+.invest small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #6b6a62; }
+.invest h3 { font-size: 21px; }
+.invest p { font-size: 13.5px; line-height: 1.65; color: #4a4942; max-width: 46ch; }
+.phases { margin-top: clamp(44px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-dark); }
+.phase { padding: 22px 22px 26px 0; border-right: 1px solid var(--line-dark); display: grid; gap: 8px; align-content: start; }
+.phase:not(:first-child) { padding-left: 22px; }
+.phase:last-child { border-right: 0; }
+.phase small { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #6b6a62; }
+.phase .stage { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #6b6a62; }
+.phase .stage.now { color: var(--acc); }
+.phase h3 { font-size: 17px; }
+.phase p { font-size: 12.5px; line-height: 1.55; color: #54534c; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: clamp(40px, 5vw, 60px); padding-top: 26px; border-top: 1px solid var(--line-dark); }
+.ask p { font-size: 14px; max-width: 60ch; color: #3f3e38; }
+.ask p b { font-weight: 500; }
+
+/* Aplicações */
+.apps-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.apps-head h2 { max-width: 16ch; margin-top: 26px; }
+.app-list { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 5vw, 80px); }
+.app-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: var(--white);
+  transition: color .2s, border-color .2s, padding-left .25s;
+}
+.app-row:hover { border-color: var(--mute); padding-left: 8px; }
+.app-row .idx { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--mute); }
+.app-row h3 { font-size: 16px; font-weight: 400; }
+.app-row .sys { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.app-row:hover .sys { color: var(--acc); }
+
+/* Contato */
+.contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 96px); }
+.contact h2 { margin-top: 26px; max-width: 14ch; }
+.contact .direct { margin-top: 34px; display: grid; gap: 8px; }
+.contact .direct small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.contact .direct a { font-family: var(--disp); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; justify-self: start; transition: border-color .2s, color .2s; }
+.contact .direct a:hover { color: var(--acc); border-color: var(--acc); }
+.steps { margin-top: 44px; display: grid; gap: 0; border-top: 1px solid var(--line-soft); }
+.steps div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.steps small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); padding-top: 3px; }
+.steps p { font-size: 13.5px; color: var(--mute); }
+
+form { display: grid; gap: 24px; padding-top: 6px; }
+.form-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.form-head b { color: var(--soft); font-weight: 400; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+label { display: grid; gap: 8px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
 input, select, textarea {
   width: 100%;
   font: 400 14px/1.4 var(--sans);
-  color: var(--ink);
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  padding: 11px 12px;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0 10px;
   border-radius: 0;
   outline: none;
   transition: border-color .2s;
 }
-input:focus, select:focus, textarea:focus { border-color: var(--acc); }
-textarea { min-height: 110px; resize: vertical; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-#ok { font-size: 12.5px; color: var(--ok); }
-#ok a { color: var(--ink); }
+input::placeholder, textarea::placeholder { color: #666a69; }
+input:focus, select:focus, textarea:focus { border-color: var(--white); }
+textarea { min-height: 96px; resize: vertical; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+select option { background: #111; color: var(--white); }
+#ok { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; line-height: 1.7; color: var(--soft); }
+#ok a { color: var(--white); }
 
-/* ---------- Footer ---------- */
-footer { padding: 48px 0 34px; background: var(--bg); }
-.foot-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, .7fr));
-  gap: 32px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
-}
-.foot-brand { display: grid; gap: 14px; align-content: start; }
-.foot-brand img { height: 48px; width: auto; justify-self: start; }
-.foot-brand p { font-size: 13px; color: var(--mute); max-width: 42ch; }
-.foot-col { display: grid; gap: 12px; align-content: start; }
-.foot-col h4 {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--mute);
-  font-weight: 400;
-}
-.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.foot-col a, .foot-col li { font-size: 13px; color: var(--ink-soft); text-decoration: none; }
-.foot-col a:hover { color: var(--acc); }
-.foot-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 20px;
-  font-size: 11.5px;
-  color: var(--mute);
-}
+/* Footer */
+footer { padding: 64px 0 40px; background: var(--black); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .7fr)); gap: 32px; }
+.foot-brand { display: grid; gap: 16px; align-content: start; }
+.foot-brand img { height: 26px; width: auto; }
+.foot-brand p { font-size: 12px; color: var(--mute); max-width: 38ch; line-height: 1.7; }
+.foot-col { display: grid; gap: 14px; align-content: start; }
+.foot-col h4 { font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); font-weight: 400; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.foot-col a, .foot-col li { font-size: 12.5px; color: var(--soft); text-decoration: none; }
+.foot-col a:hover { color: var(--white); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #6f7371; }
 
-/* ---------- Investimento ---------- */
-.sub-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--mute);
-  margin: 40px 0 14px;
-}
-.sub-head::before { content: ""; width: 22px; height: 1px; background: var(--line-strong); }
-.ask {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 18px;
-  padding: 18px 20px;
-  border: 1px solid var(--line-strong);
-  background: var(--acc-dim);
-}
-.ask div { display: grid; gap: 5px; }
-.ask small {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
-.ask b { font: 400 16px/1.35 var(--disp); }
-@media (min-width: 1081px) { .pillars.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-/* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .pulse { animation: none; }
   html { scroll-behavior: auto; }
+  .reel img { transition: none; }
 }
 
-/* ---------- Responsivo ---------- */
+/* Responsivo */
 @media (max-width: 1080px) {
-  .plat-grid { grid-template-columns: 1fr 1fr; }
-  .plat-grid .plat:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-  .plat-grid .plat:first-child .plat-media { aspect-ratio: auto; height: 100%; min-height: 320px; }
-  .pillars, .pillars.four, .apps { grid-template-columns: 1fr 1fr; }
+  .plats { grid-template-columns: 1fr 1fr; }
+  .plats .plat:first-child { grid-column: 1 / -1; }
+  .plats .plat:first-child .plat-img { aspect-ratio: 16 / 8; }
+  .section-head { grid-template-columns: 1fr; align-items: start; }
+  .section-head .side { max-width: 560px; }
+  .invest-grid { grid-template-columns: 1fr; }
+  .app-list { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
   .phases { grid-template-columns: 1fr 1fr; }
+  .phase:nth-child(2) { border-right: 0; }
 }
 @media (max-width: 900px) {
   .top .links { display: none; }
   .menu-btn { display: inline-block; }
-  .hero-inner { grid-template-columns: 1fr; align-items: start; }
-  .panel { max-width: 480px; }
-  .flag { grid-template-columns: 1fr; }
-  .flag-media img { aspect-ratio: 16 / 10; }
-  .sec-head, .contact { grid-template-columns: 1fr; }
-  .foot-top { grid-template-columns: 1fr 1fr; }
+  .feature, .contact { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
+  .hero-foot .row { grid-template-columns: 1fr 1fr; }
+  .hero-foot .cell:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .hero-foot .cell:nth-child(4) { border-top: 1px solid var(--line); }
+  .scroll-hint { display: none; }
 }
 @media (max-width: 720px) {
-  .hero { min-height: 0; padding-top: 104px; }
-  .hero-strip .grid { grid-template-columns: 1fr; }
-  .hero-strip a { border-right: 0; border-bottom: 1px solid var(--line); }
-  .hero-strip a:last-child { border-bottom: 0; }
-  .plat-grid { grid-template-columns: 1fr; }
-  .plat-grid .plat:first-child { display: flex; }
-  .plat-grid .plat:first-child .plat-media { min-height: 0; aspect-ratio: 4 / 3; }
-  .pillars, .pillars.four, .apps, .phases, .steps, .form-row { grid-template-columns: 1fr; }
-  .tech-fig svg { display: none; }
-  .tech-fig .flow-m { display: block; }
-  .matrix-head { flex-direction: column; gap: 4px; }
-  .foot-top { grid-template-columns: 1fr; }
+  .hero-inner { padding: 96px 0 190px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { justify-content: center; }
+  .hero-cta .link-arrow { align-self: center; }
+  .reel-cap { flex-direction: column; align-items: flex-start; }
+  .reel-cap .meta { text-align: left; }
+  .plats { grid-template-columns: 1fr; }
+  .plats .plat:first-child .plat-img { aspect-ratio: 4 / 3.6; }
+  .plat-img { aspect-ratio: 4 / 3.6; }
+  .pillars, .phases, .form-row { grid-template-columns: 1fr; }
+  .phase { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--line-dark); }
+  .diagram { padding: 20px 0; }
+  .diagram svg { display: none; }
+  .diagram .flow-m { display: grid; }
+  .foot { grid-template-columns: 1fr; }
   .foot-bottom { flex-direction: column; }
 }
+.diagram .flow-m { display: none; }
+.diagram .step { padding: 16px 0; border-bottom: 1px solid var(--line-soft); display: grid; gap: 5px; }
+.diagram .step:last-child { border-bottom: 0; }
+.diagram .step small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+.diagram .step b { font: 400 17px/1.2 var(--disp); }
+.diagram .step p { font-size: 13px; color: var(--mute); }
 </style>
 </head>
 <body>
 
 <nav class="top" id="topNav">
   <a class="brand" href="#topo" aria-label="Votan Dynamics — início">
-    <img src="midia/votan_logo_claro.svg" alt="Votan Dynamics" height="30">
+    <img src="midia/votan_logo_claro.svg" alt="Votan Dynamics">
   </a>
   <div class="links">
     <a href="#sentinela">Sentinela</a>
     <a href="#plataformas">Plataformas</a>
     <a href="#tecnologia">Tecnologia</a>
     <a href="#investimento">Investimento</a>
-    <a class="nav-cta" href="#contato">Contato</a>
+    <a class="nav-cta" href="#contato">Contato ↗</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
 </nav>
@@ -845,490 +516,312 @@ footer { padding: 48px 0 34px; background: var(--bg); }
   <a href="#plataformas">Plataformas</a>
   <a href="#tecnologia">Tecnologia</a>
   <a href="#investimento">Investimento</a>
-  <a href="#contato">Falar com a equipe</a>
+  <a href="#contato">Contato</a>
 </div>
 
 <header class="hero" id="topo">
-  <img class="hero-bg" src="midia/hero.webp" alt="" aria-hidden="true">
-  <div class="wrap hero-inner">
-    <div>
-      <div class="hero-kicker"><span class="pulse" aria-hidden="true"></span>Defesa aérea · Startup brasileira · Buscando investimento</div>
-      <h1>Voo autônomo onde o GPS não chega.</h1>
-      <p class="lead">A Votan Dynamics desenvolve o <strong>Sentinela</strong>, aeronave não tripulada que navega por <strong>IA de visão computacional embarcada</strong> — sem satélite, sem enlace e sem infraestrutura em solo. É o produto principal de uma família de três plataformas em desenvolvimento.</p>
-      <div class="cta">
-        <a class="btn solid" href="#sentinela">Conhecer o Sentinela →</a>
-        <a class="btn" href="#investimento">Tese de investimento</a>
-      </div>
-    </div>
-
-    <aside class="panel" aria-label="Resumo do programa Votan">
-      <div class="panel-head"><span>Votan // Programa</span><b>P&amp;D ativo</b></div>
-      <div class="panel-row">
-        <small>Produto principal</small>
-        <span><strong>Sentinela</strong> · VT-01</span>
-      </div>
-      <div class="panel-row">
-        <small>Plataformas</small>
-        <span>03 · ISR · C-UAS · SMRP</span>
-      </div>
-      <div class="panel-row">
-        <small>Navegação</small>
-        <span>IA visual · sem GNSS</span>
-      </div>
-      <div class="panel-row">
-        <small>Estágio</small>
-        <span>Protótipos em desenvolvimento</span>
-      </div>
-    </aside>
+  <div class="hero-media">
+    <img src="midia/plataforma-vt01.jpg" alt="Aeronave não tripulada de asa fixa em hangar">
   </div>
-
-  <div class="hero-strip">
-    <div class="wrap grid">
-      <a href="#sentinela">
-        <span class="code">VT-01 · Sentinela · ISR</span>
-        <strong>Vigilância que voa sem GPS</strong>
-        <span>IA de visão computacional embarcada</span>
-      </a>
-      <a href="#plat-02">
-        <span class="code">VT-02 · C-UAS</span>
-        <strong>Defesa anti-drone</strong>
-        <span>Interceptação VTOL de alta velocidade</span>
-      </a>
-      <a href="#plat-03">
-        <span class="code">VT-03 · SMRP</span>
-        <strong>Vetor modular de precisão</strong>
-        <span>Configurações 10K e 15K</span>
-      </a>
+  <div class="shell hero-inner">
+    <div class="hero-kicker"><i aria-hidden="true"></i>Votan Dynamics · Defesa aérea · Brasil</div>
+    <h1>Voo autônomo onde o GPS não chega.</h1>
+    <p class="hero-sub">O Sentinela navega por visão computacional embarcada. Sem satélite, sem enlace e sem infraestrutura em solo.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#sentinela">Conhecer o Sentinela <span class="arrow">→</span></a>
+      <a class="link-arrow" href="#investimento">Tese de investimento <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="shell row">
+      <div class="cell"><small>Produto principal</small><b>Sentinela · VT-01</b></div>
+      <div class="cell"><small>Plataformas</small><b>03 em desenvolvimento</b></div>
+      <div class="cell"><small>Navegação</small><b>IA visual · sem GNSS</b></div>
+      <div class="cell"><small>Capital</small><b>Buscando investidores</b></div>
     </div>
   </div>
 </header>
 
 <main>
 
-<!-- ============ SENTINELA (PRODUTO PRINCIPAL) ============ -->
-<section class="band" id="sentinela">
-  <div class="wrap flag">
-    <div class="flag-media reveal">
-      <img src="midia/plataforma-vt01.jpg" alt="Sentinela, aeronave não tripulada de vigilância e reconhecimento" loading="lazy">
-      <span class="flag-tag">Produto principal · VT-01 · ISR</span>
-      <span class="status"><i></i>Em desenvolvimento</span>
-    </div>
-    <div class="flag-body reveal">
-      <div class="kick">01 // Produto principal</div>
-      <h2>O Sentinela voa sem GPS.</h2>
-      <p class="lead">Uma câmera olha para o solo, uma IA de visão computacional reconhece o terreno e devolve a posição à aeronave. Tudo a bordo, em tempo real, sem satélite e sem emitir radiofrequência. É a tecnologia que sustenta as três plataformas da Votan — e o primeiro produto que queremos levar a campo.</p>
-      <ul class="flag-list">
-        <li><b>Visão</b><span>Correlação de imagem nadir com mapas carregados antes do voo, quadro a quadro.</span></li>
-        <li><b>IA</b><span>Inferência embarcada no computador de bordo, com índice de confiança por fix.</span></li>
-        <li><b>Integração</b><span>Saída em MAVLink e NMEA: a aeronave enxerga o núcleo como um receptor GNSS.</span></li>
-        <li><b>Discrição</b><span>Navegação 100% passiva, sem radar, sem enlace e sem assinatura de RF.</span></li>
-      </ul>
-      <div class="flag-stats">
-        <div><b>0 dBm</b><span>Emissão para navegar</span></div>
-        <div><b>100%</b><span>Processado a bordo</span></div>
-        <div><b>60–500 m</b><span>Envelope-alvo de operação</span></div>
+<!-- Banda de mídia -->
+<section class="reel" aria-label="Sentinela em voo">
+  <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada em oficina de integração">
+  <div class="reel-cap">
+    <h2>Família VT</h2>
+    <div class="meta">03 plataformas<br>Em desenvolvimento</div>
+  </div>
+</section>
+
+<!-- Sentinela -->
+<section class="section" id="sentinela">
+  <div class="shell">
+    <div class="label reveal">01 — Plataforma principal</div>
+    <div class="feature">
+      <div class="reveal">
+        <h2>Nenhum satélite. Nenhum enlace. Nenhuma pista.</h2>
+        <p class="lead" style="margin-top:26px">O Sentinela combina uma câmera nadir e um computador de bordo com IA de visão computacional. A aeronave reconhece o terreno, estima a própria posição e segue a missão onde o GNSS não existe.</p>
+        <div class="hero-cta" style="justify-content:flex-start;margin-top:34px">
+          <a class="btn" href="#contato" data-interest="Sentinela · Investimento">Solicitar deck técnico <span class="arrow">→</span></a>
+        </div>
       </div>
-      <div class="cta" style="margin-top:4px">
-        <a class="btn solid" href="#contato" data-interest="Sentinela · Investimento">Solicitar deck técnico →</a>
-        <a class="btn" href="#tecnologia">Como a IA navega</a>
+      <div class="reveal">
+        <p class="mute" style="font-size:13.5px;line-height:1.7">A mesma base de autonomia sustenta as três aeronaves da família VT. O Sentinela é o primeiro produto que queremos levar a campo com parceiros.</p>
+        <dl class="spec-list">
+          <div><dt>Navegação</dt><dd>IA de visão computacional</dd></div>
+          <div><dt>Emissão de RF</dt><dd>0 dBm</dd></div>
+          <div><dt>Processamento</dt><dd>100% embarcado</dd></div>
+          <div><dt>Envelope-alvo</dt><dd>60 – 500 m AGL</dd></div>
+          <div><dt>Integração</dt><dd>MAVLink · NMEA</dd></div>
+          <div><dt>Status</dt><dd>Em desenvolvimento</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ PLATAFORMAS ============ -->
-<section class="band grid-bg" id="plataformas">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<!-- Plataformas -->
+<section class="section" id="plataformas">
+  <div class="shell">
+    <div class="section-head reveal">
       <div>
-        <div class="kick">02 // Plataformas</div>
-        <h2>Uma família construída sobre o mesmo núcleo.</h2>
+        <div class="label">02 — Família VT</div>
+        <h2>Três aeronaves. Um núcleo de autonomia.</h2>
       </div>
-      <div class="sec-side">
-        <p class="lead">O Sentinela lidera a família VT. Ao lado dele, duas plataformas complementares cobrem defesa anti-drone e emprego modular de precisão. Todas estão em estágio de desenvolvimento e compartilham a mesma base de navegação e as mesmas ferramentas de solo.</p>
-        <div class="chips">
-          <span class="chip"><b>VT-01</b>Vigiar</span>
-          <span class="chip"><b>VT-02</b>Interceptar</span>
-          <span class="chip"><b>VT-03</b>Empregar</span>
-        </div>
+      <div class="side">
+        <p>Vigilância, interceptação e emprego modular compartilham a mesma navegação passiva e as mesmas ferramentas de solo.</p>
+        <a class="link-arrow" href="#contato" data-interest="Família VT">Falar sobre as plataformas <span class="arrow">↗</span></a>
       </div>
     </div>
 
-    <div class="plat-grid">
-      <!-- VT-01 -->
-      <article class="plat reveal" id="plat-01">
-        <div class="plat-media">
-          <span class="plat-code">VT-01 · ISR</span>
-          <img src="midia/plataforma-vt01.jpg" alt="Plataforma aérea não tripulada VT-01 de vigilância e reconhecimento" loading="lazy">
-        </div>
-        <div class="plat-body">
-          <div class="plat-top">
-            <span class="status"><i></i>Em desenvolvimento</span>
-            <span class="plat-role">Produto principal</span>
-          </div>
-          <h3>Sentinela</h3>
-          <div class="plat-sub">VT-01 · Vigilância e reconhecimento persistente</div>
-          <p>Aeronave de asa fixa para cobertura prolongada de áreas extensas, com sensor eletro-óptico e térmico. Projetada para manter consciência situacional quando GNSS e enlaces de dados estão degradados.</p>
-          <dl class="spec">
-            <div><dt>Missão</dt><dd>ISR · patrulha</dd></div>
-            <div><dt>Arquitetura</dt><dd>Asa fixa</dd></div>
-            <div><dt>Altitude de projeto</dt><dd>60 – 500 m AGL</dd></div>
-            <div><dt>Autonomia</dt><dd>Multi-hora</dd></div>
-            <div><dt>Sensores</dt><dd>EO diurno + térmico</dd></div>
-            <div><dt>Navegação</dt><dd>Visual · GNSS-denied</dd></div>
-          </dl>
-          <div class="plat-foot">
-            <p class="note">Alvos de projeto em desenvolvimento. Não são especificações finais certificadas.</p>
-            <a class="btn-link" href="#contato" data-interest="Sentinela (VT-01)">Falar sobre o Sentinela →</a>
+    <div class="plats">
+      <a class="plat reveal" href="#contato" data-interest="Sentinela (VT-01)">
+        <div class="plat-img">
+          <span class="plat-tag">VT-01</span>
+          <img src="midia/plataforma-vt01.jpg" alt="Sentinela, aeronave de asa fixa para vigilância">
+          <div class="plat-content">
+            <h3>Sentinela</h3>
+            <span class="role">Vigilância e reconhecimento</span>
+            <span class="st"><i></i>Em desenvolvimento</span>
           </div>
         </div>
-      </article>
-
-      <!-- VT-02 -->
-      <article class="plat reveal" id="plat-02">
-        <div class="plat-media">
-          <span class="plat-code">VT-02 · C-UAS</span>
-          <img src="midia/plataforma-vt02.webp" alt="Plataforma aérea não tripulada VT-02 interceptadora anti-drone" loading="lazy">
-        </div>
-        <div class="plat-body">
-          <div class="plat-top">
-            <span class="status"><i></i>Em desenvolvimento</span>
-            <span class="plat-role">Plataforma 02</span>
-          </div>
-          <h3>VT-02</h3>
-          <div class="plat-sub">Interceptação C-UAS · VTOL</div>
-          <p>Interceptador de decolagem vertical com transição para voo horizontal. Concebido para neutralizar drones e pequenas aeronaves por impacto direto, com guiagem do operador e travamento visual na fase final.</p>
-          <dl class="spec">
-            <div><dt>Missão</dt><dd>C-UAS · interceptação</dd></div>
-            <div><dt>Arquitetura</dt><dd>VTOL asa fixa</dd></div>
-            <div><dt>Vel. cruzeiro / máx.</dt><dd>180 / 410 km/h</dd></div>
-            <div><dt>Alcance de projeto</dt><dd>20 km</dd></div>
-            <div><dt>Carga útil</dt><dd>1 kg</dd></div>
-            <div><dt>Teto de projeto</dt><dd>4.000 m</dd></div>
-          </dl>
-          <div class="plat-foot">
-            <p class="note">Alvos de projeto em desenvolvimento. Não são especificações finais certificadas.</p>
-            <a class="btn-link" href="#contato" data-interest="VT-02 (C-UAS)">Falar sobre a VT-02 →</a>
+      </a>
+      <a class="plat reveal" href="#contato" data-interest="VT-02 (C-UAS)">
+        <div class="plat-img">
+          <span class="plat-tag">VT-02</span>
+          <img src="midia/plataforma-vt02.webp" alt="VT-02, interceptador VTOL anti-drone">
+          <div class="plat-content">
+            <h3>VT-02</h3>
+            <span class="role">Interceptação C-UAS · VTOL</span>
+            <span class="st"><i></i>Em desenvolvimento</span>
           </div>
         </div>
-      </article>
-
-      <!-- VT-03 -->
-      <article class="plat reveal" id="plat-03">
-        <div class="plat-media">
-          <span class="plat-code">VT-03 · SMRP</span>
-          <img src="midia/plataforma-vt03.webp" alt="Plataforma aérea não tripulada VT-03 modular de precisão" loading="lazy">
-        </div>
-        <div class="plat-body">
-          <div class="plat-top">
-            <span class="status"><i></i>Em desenvolvimento</span>
-            <span class="plat-role">Plataforma 03</span>
-          </div>
-          <h3>VT-03</h3>
-          <div class="plat-sub">Vetor modular de precisão · 10K / 15K</div>
-          <p>Multirrotor tático de estrutura modular em fibra de carbono, operado de posição protegida. Duas configurações de fábrica compartilham componentes para simplificar manutenção e reposição em campo.</p>
-          <dl class="spec">
-            <div><dt>Missão</dt><dd>SMRP · precisão</dd></div>
-            <div><dt>Configurações</dt><dd>10K · 15K</dd></div>
-            <div><dt>Carga útil</dt><dd>2 kg · 4 kg</dd></div>
-            <div><dt>Autonomia</dt><dd>20 · 25 min</dd></div>
-            <div><dt>Vel. cruzeiro / máx.</dt><dd>90 / 120 km/h</dd></div>
-            <div><dt>Teto de projeto</dt><dd>1.500 m</dd></div>
-          </dl>
-          <div class="plat-foot">
-            <p class="note">Alvos de projeto em desenvolvimento. Não são especificações finais certificadas.</p>
-            <a class="btn-link" href="#contato" data-interest="VT-03 (SMRP)">Falar sobre a VT-03 →</a>
+      </a>
+      <a class="plat reveal" href="#contato" data-interest="VT-03 (SMRP)">
+        <div class="plat-img">
+          <span class="plat-tag">VT-03</span>
+          <img src="midia/plataforma-vt03.webp" alt="VT-03, vetor modular de precisão">
+          <div class="plat-content">
+            <h3>VT-03</h3>
+            <span class="role">Precisão modular · 10K / 15K</span>
+            <span class="st"><i></i>Em desenvolvimento</span>
           </div>
         </div>
-      </article>
+      </a>
     </div>
-
-    <div class="matrix reveal">
-      <div class="matrix-head">
-        <span>Matriz comparativa · Família VT</span>
-        <span>Todas as plataformas em estágio de desenvolvimento</span>
-      </div>
-      <div class="t-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Plataforma</th>
-              <th>Missão primária</th>
-              <th>Arquitetura</th>
-              <th>Desempenho-alvo</th>
-              <th>Carga / sensores</th>
-              <th>Estágio</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Sentinela · VT-01</strong></td>
-              <td>ISR persistente</td>
-              <td>Asa fixa</td>
-              <td>Multi-hora · 60–500 m</td>
-              <td>EO diurno + térmico</td>
-              <td class="st">Em desenvolvimento</td>
-            </tr>
-            <tr>
-              <td><strong>VT-02</strong></td>
-              <td>Interceptação C-UAS</td>
-              <td>VTOL asa fixa</td>
-              <td>180 / 410 km/h · 20 km</td>
-              <td>1 kg · travamento visual</td>
-              <td class="st">Em desenvolvimento</td>
-            </tr>
-            <tr>
-              <td><strong>VT-03</strong></td>
-              <td>Precisão modular (SMRP)</td>
-              <td>Multirrotor carbono</td>
-              <td>20–25 min · 20–25 km</td>
-              <td>2 kg (10K) · 4 kg (15K)</td>
-              <td class="st">Em desenvolvimento</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <p class="plat-note reveal">Todas as plataformas estão em estágio de desenvolvimento. Dados de desempenho são alvos de projeto, não especificações finais.</p>
   </div>
 </section>
 
-<!-- ============ TECNOLOGIA ============ -->
-<section class="band" id="tecnologia">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="kick">02 // Núcleo de navegação</div>
-        <h2>Localização sem satélite, dentro da aeronave.</h2>
-      </div>
-      <div class="sec-side">
-        <p class="lead">Uma câmera voltada para o solo e um computador embarcado comparam o que a aeronave vê com mapas carregados antes do voo. A posição sai no formato padrão de GNSS, sem emitir radiofrequência.</p>
-        <div class="chips">
-          <span class="chip"><b>RF</b>0 dBm</span>
-          <span class="chip"><b>LINK</b>100% offline</span>
-          <span class="chip"><b>BUS</b>MAVLink · NMEA</span>
-        </div>
-      </div>
+<!-- Tecnologia -->
+<section class="section" id="tecnologia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">03 — Tecnologia</div>
+      <h2>O mapa está a bordo.</h2>
+      <p>A câmera compara o terreno com mapas carregados antes do voo. A posição sai em MAVLink ou NMEA — a aeronave enxerga o núcleo como um receptor GNSS.</p>
     </div>
 
-    <div class="tech-fig reveal">
-      <svg viewBox="0 0 1200 310" role="img" aria-label="Fluxo de navegação visual: câmera nadir envia imagens ao computador embarcado, que compara com mapas offline e entrega posição ao piloto automático">
+    <div class="diagram reveal">
+      <svg viewBox="0 0 1200 210" role="img" aria-label="Fluxo de navegação visual: câmera nadir, correlação visual embarcada e piloto automático">
         <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M0 0L10 5L0 10z" fill="#f2661c"/>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#8e9291"/>
           </marker>
-          <pattern id="gp" width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M30 0L0 0 0 30" fill="none" stroke="rgba(245,247,250,.04)" stroke-width="1"/>
-          </pattern>
         </defs>
-        <rect width="1200" height="310" fill="url(#gp)"/>
-        <g fill="#090c10" stroke="#2e3844" stroke-width="1.2">
-          <rect x="48" y="74" width="252" height="150"/>
-          <rect x="410" y="44" width="380" height="210" stroke="#f2661c" stroke-width="1.4"/>
-          <rect x="900" y="74" width="252" height="150"/>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2">
+          <text x="0" y="14">FLUXO DE POSIÇÃO</text>
+          <text x="1200" y="14" text-anchor="end">100% EMBARCADO · 0 dBm</text>
         </g>
-        <g stroke="#f2661c" stroke-width="2" fill="none">
-          <path d="M410 62V44h18M772 44h18v18M410 236v18h18M772 254h18v-18"/>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1">
+          <line x1="0" y1="34" x2="1200" y2="34"/>
+          <line x1="300" y1="114" x2="412" y2="114" marker-end="url(#ar)"/>
+          <line x1="788" y1="114" x2="892" y2="114" marker-end="url(#ar)"/>
         </g>
-        <g stroke="#f2661c" stroke-width="1.6" marker-end="url(#ar)">
-          <path d="M306 150H400"/>
-          <path d="M796 150H890"/>
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
+          <rect x="0" y="64" width="300" height="100"/>
+          <rect x="420" y="64" width="360" height="100" stroke="rgba(242,102,28,.85)"/>
+          <rect x="900" y="64" width="300" height="100"/>
         </g>
-        <g fill="#f2661c" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4" text-anchor="middle">
-          <text x="174" y="106">01 · SENSOR ÓPTICO</text>
-          <text x="600" y="78">02 · COMPUTADOR EMBARCADO</text>
-          <text x="1026" y="106">03 · CONTROLE DE VOO</text>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6">
+          <text x="20" y="88">01</text>
+          <text x="440" y="88">02</text>
+          <text x="920" y="88">03</text>
         </g>
-        <g fill="#f5f7fa" font-family="Inter Tight, sans-serif" font-size="23" font-weight="400" text-anchor="middle">
-          <text x="174" y="144">Câmera nadir</text>
-          <text x="600" y="118">Correlação visual</text>
-          <text x="1026" y="144">Piloto automático</text>
+        <g fill="#f4f3ef" font-family="Inter Tight, sans-serif" font-size="19">
+          <text x="20" y="114">Câmera nadir</text>
+          <text x="440" y="114">Correlação visual</text>
+          <text x="920" y="114">Piloto automático</text>
         </g>
-        <g fill="#86929f" font-family="Inter, sans-serif" font-size="13.5" text-anchor="middle">
-          <text x="174" y="172">Captura contínua do terreno</text>
-          <text x="174" y="194">EO diurna ou térmica (IR)</text>
-          <text x="600" y="152">Extrai feições do solo</text>
-          <text x="600" y="174">Compara com mapas offline</text>
-          <text x="600" y="196">Calcula posição e confiança</text>
-          <text x="600" y="224" fill="#c4ccd5" font-family="IBM Plex Mono, monospace" font-size="10.5">PROCESSAMENTO 100% EMBARCADO</text>
-          <text x="1026" y="172">Aviônica original</text>
-          <text x="1026" y="194">GNSS / MAVLink padrão</text>
+        <g fill="#8e9291" font-family="Inter, sans-serif" font-size="11.5">
+          <text x="20" y="136">EO diurno ou térmico</text>
+          <text x="440" y="136">Feições do solo + mapas offline</text>
+          <text x="440" y="152" fill="#c9c9c4">Posição e índice de confiança</text>
+          <text x="920" y="136">Aviônica original</text>
         </g>
-        <g fill="#c4ccd5" font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="middle">
-          <text x="353" y="134">QUADROS</text>
-          <text x="843" y="134">POSIÇÃO</text>
-        </g>
-        <line x1="48" y1="282" x2="1152" y2="282" stroke="#1d242c"/>
-        <g fill="#86929f" font-family="IBM Plex Mono, monospace" font-size="10.5">
-          <text x="48" y="304">MODO PASSIVO · SEM RADIODIFUSÃO</text>
-          <text x="600" y="304" text-anchor="middle">MAPAS CARREGADOS PRÉ-VOO</text>
-          <text x="1152" y="304" text-anchor="end">QUADROS AMBÍGUOS SÃO DESCARTADOS</text>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4">
+          <text x="350" y="106" text-anchor="middle">QUADROS</text>
+          <text x="844" y="106" text-anchor="middle">GNSS / NMEA</text>
+          <text x="0" y="196">MAPAS CARREGADOS PRÉ-VOO</text>
+          <text x="1200" y="196" text-anchor="end">QUADROS AMBÍGUOS SÃO DESCARTADOS</text>
         </g>
       </svg>
       <div class="flow-m">
-        <div class="step"><small>01 · Sensor óptico</small><b>Câmera nadir</b><p>Captura contínua do terreno, em EO diurno ou térmico.</p></div>
-        <div class="step"><small>02 · Computador embarcado</small><b>Correlação visual</b><p>Compara a imagem com mapas offline e calcula posição com índice de confiança.</p></div>
-        <div class="step"><small>03 · Controle de voo</small><b>Piloto automático</b><p>Recebe a posição em GNSS / MAVLink padrão, sem alterar a aviônica.</p></div>
+        <div class="step"><small>01 — Sensor</small><b>Câmera nadir</b><p>Captura contínua do terreno, em EO diurno ou térmico.</p></div>
+        <div class="step"><small>02 — Computador embarcado</small><b>Correlação visual</b><p>Compara a imagem com mapas offline e calcula posição com índice de confiança.</p></div>
+        <div class="step"><small>03 — Controle de voo</small><b>Piloto automático</b><p>Recebe a posição em GNSS / MAVLink padrão, sem alterar a aviônica.</p></div>
       </div>
     </div>
 
     <div class="pillars reveal">
       <div class="pillar">
-        <small>01 · Autonomia total</small>
+        <small>01</small>
         <h3>Sem infraestrutura externa</h3>
-        <p>Os mapas de referência vão embarcados antes da decolagem. Nenhuma etapa da localização depende de satélite, rede celular ou estação em solo.</p>
+        <p>Os mapas de referência vão embarcados antes da decolagem. Nenhuma etapa depende de satélite, rede celular ou estação em solo.</p>
       </div>
       <div class="pillar">
-        <small>02 · Arquitetura aberta</small>
-        <h3>Integra como um receptor GNSS</h3>
-        <p>A posição sai nos protocolos padrão dos pilotos automáticos, permitindo retrofit sem reescrever a aviônica da aeronave.</p>
+        <small>02</small>
+        <h3>Integra como um GNSS</h3>
+        <p>A posição sai nos protocolos padrão dos pilotos automáticos, permitindo retrofit sem reescrever a aviônica.</p>
       </div>
       <div class="pillar">
-        <small>03 · Integridade</small>
+        <small>03</small>
         <h3>Sabe quando não sabe</h3>
-        <p>Cada fix visual carrega um índice de confiança. Quadros ambíguos são descartados em silêncio, em vez de propagar posição falsa.</p>
+        <p>Cada fix carrega um índice de confiança. Quadros ambíguos são descartados em silêncio, em vez de propagar posição falsa.</p>
       </div>
     </div>
 
     <div class="compat reveal">
-      <span><strong>Compatibilidade embarcada:</strong> PX4 · ArduPilot · MAVLink 2 · NMEA-0183</span>
-      <span><strong>Barramentos:</strong> UART · CAN · Ethernet · Linux ARM64</span>
+      <span><b>Compatibilidade:</b> PX4 · ArduPilot · MAVLink 2 · NMEA-0183</span>
+      <span><b>Barramentos:</b> UART · CAN · Ethernet · Linux ARM64</span>
     </div>
   </div>
 </section>
 
-<!-- ============ INVESTIMENTO ============ -->
-<section class="band grid-bg" id="investimento">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<!-- Investimento -->
+<section class="section paper" id="investimento">
+  <div class="shell">
+    <div class="section-head reveal">
       <div>
-        <div class="kick">04 // Investimento</div>
+        <div class="label plain">04 — Investimento</div>
         <h2>Uma tese de defesa com software no centro.</h2>
       </div>
-      <div class="sec-side">
-        <p class="lead">Somos uma startup em estágio inicial em busca de capital para levar o Sentinela do protótipo à operação com parceiros. O plano combina desenvolvimento próprio, campanha de ensaios e duas frentes de receita: plataformas e licenciamento do núcleo de navegação.</p>
-        <div class="chips">
-          <span class="chip"><b>CAPITAL</b>Buscando investidores</span>
-          <span class="chip"><b>FOCO</b>P&amp;D e ensaios</span>
-        </div>
+      <div class="side">
+        <p>Startup em estágio inicial, buscando capital para levar o Sentinela do protótipo à operação com parceiros. Duas frentes de receita: plataformas e licenciamento do núcleo de navegação.</p>
       </div>
     </div>
 
-    <div class="pillars four reveal">
-      <div class="pillar">
+    <div class="invest-grid reveal">
+      <div class="invest">
         <small>01 · Mercado</small>
         <h3>Autonomia é o gargalo</h3>
-        <p>Frotas não tripuladas dependem de GNSS e enlaces abertos. Jamming e spoofing de baixo custo neutralizam essa dependência — e criam demanda por navegação passiva e embarcada.</p>
+        <p>Frotas não tripuladas dependem de GNSS e enlaces abertos. Jamming e spoofing de baixo custo neutralizam essa dependência e criam demanda por navegação passiva e embarcada.</p>
       </div>
-      <div class="pillar">
+      <div class="invest">
         <small>02 · Produto e IP</small>
         <h3>Software próprio</h3>
         <p>O núcleo de visão computacional é desenvolvimento próprio, embarcado e independente de fornecedor. Roda nas três plataformas e pode ser licenciado para aeronaves de terceiros.</p>
       </div>
-      <div class="pillar">
+      <div class="invest">
         <small>03 · Modelo de receita</small>
         <h3>Plataforma + licença</h3>
         <p>Venda de aeronaves, licenciamento do núcleo para integradores e contratos de suporte, treinamento e atualização de mapas de missão.</p>
       </div>
-      <div class="pillar">
+      <div class="invest">
         <small>04 · Uso dos recursos</small>
         <h3>Do protótipo ao campo</h3>
         <p>Equipe de engenharia, protótipos das três plataformas, campanha de ensaios e preparação para certificação e produção inicial.</p>
       </div>
     </div>
 
-    <div class="sub-head reveal">Estágio do programa</div>
-
     <div class="phases reveal">
       <div class="phase">
-        <div class="phase-top"><small>Fase 01</small><span class="tag now">Em andamento</span></div>
+        <small>Fase 01</small>
+        <span class="stage now">Em andamento</span>
         <h3>Simulação e núcleo</h3>
-        <p>Desenvolvimento do núcleo de navegação visual, pipelines de mapas e validação em simulação.</p>
+        <p>Núcleo de navegação visual, pipelines de mapas e validação em simulação.</p>
       </div>
       <div class="phase">
-        <div class="phase-top"><small>Fase 02</small><span class="tag now">Em andamento</span></div>
-        <h3>Protótipos de engenharia</h3>
+        <small>Fase 02</small>
+        <span class="stage now">Em andamento</span>
+        <h3>Protótipos</h3>
         <p>Integração da autonomia às células das três plataformas e ensaios de bancada.</p>
       </div>
       <div class="phase">
-        <div class="phase-top"><small>Fase 03</small><span class="tag">Planejado</span></div>
+        <small>Fase 03</small>
+        <span class="stage">Planejado</span>
         <h3>Campanha de ensaios</h3>
         <p>Voos supervisionados e coleta de dados em condições controladas, com parceiros.</p>
       </div>
       <div class="phase">
-        <div class="phase-top"><small>Fase 04</small><span class="tag">Planejado</span></div>
+        <small>Fase 04</small>
+        <span class="stage">Planejado</span>
         <h3>Pilotos e produção</h3>
         <p>Operação assistida com instituições parceiras e preparação da produção inicial.</p>
       </div>
     </div>
 
     <div class="ask reveal">
-      <div>
-        <small>O que buscamos</small>
-        <b>Investidores estratégicos · parceiros de teste · programas de aceleração</b>
-      </div>
-      <a class="btn" href="#contato">Falar com a equipe →</a>
-    </div>
-
-    <div class="prog-note reveal">
-      <span>Todos os dados de desempenho divulgados neste site são alvos de projeto.</span>
-      <span>Materiais financeiros, cronograma e resultados de ensaios são compartilhados sob acordo de confidencialidade.</span>
+      <p><b>Buscamos</b> investidores estratégicos, parceiros de teste e programas de aceleração. Materiais financeiros e resultados de ensaios sob acordo de confidencialidade.</p>
+      <a class="btn ink" href="#contato">Falar com a equipe <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ============ APLICAÇÕES ============ -->
-<section class="band" id="aplicacoes">
-  <div class="wrap">
-    <div class="sec-head reveal">
+<!-- Aplicações -->
+<section class="section" id="aplicacoes">
+  <div class="shell">
+    <div class="apps-head reveal">
       <div>
-        <div class="kick">05 // Aplicações</div>
-        <h2>Onde as três plataformas se encaixam.</h2>
+        <div class="label">05 — Aplicações</div>
+        <h2>Onde a família VT opera.</h2>
       </div>
-      <div class="sec-side">
-        <p class="lead">Cada emprego combina a aeronave adequada com o núcleo de navegação passiva, priorizando operação contínua em áreas remotas ou sob interferência eletromagnética.</p>
-      </div>
+      <p class="mute" style="max-width:34ch;font-size:14px">Cada emprego combina a aeronave adequada com o núcleo de navegação passiva.</p>
     </div>
-    <div class="apps reveal" id="apps"></div>
+    <div class="app-list" id="apps"></div>
   </div>
 </section>
 
-<!-- ============ CONTATO ============ -->
-<section class="band grid-bg" id="contato">
-  <div class="wrap contact">
+<!-- Contato -->
+<section class="section" id="contato" style="border-bottom:0">
+  <div class="shell contact">
     <div class="reveal">
-      <div class="kick">06 // Contato</div>
-      <h2>Parcerias, aceleração e investimento.</h2>
-      <p class="lead" style="margin-top:16px">Conversamos com instituições que operam sistemas aéreos, integradores, programas de aceleração e investidores. Se o seu interesse é técnico ou institucional, o caminho é o mesmo: falar com a engenharia.</p>
-
-      <div class="contact-direct">
-        <span>Canal direto</span>
+      <div class="label">06 — Contato</div>
+      <h2>Falar com a engenharia.</h2>
+      <p class="lead" style="margin-top:22px;max-width:44ch">Instituições que operam sistemas aéreos, integradores, programas de aceleração e investidores. O caminho é o mesmo.</p>
+      <div class="direct">
+        <small>Canal direto</small>
         <a href="mailto:contato@votandynamics.tech">contato@votandynamics.tech</a>
       </div>
-
       <div class="steps">
-        <div>
-          <small>ETAPA 01</small>
-          <b>Conversa inicial</b>
-          <span>Contexto da organização e objetivo da parceria.</span>
-        </div>
-        <div>
-          <small>ETAPA 02</small>
-          <b>Briefing técnico</b>
-          <span>Plataformas, núcleo de navegação e requisitos.</span>
-        </div>
-        <div>
-          <small>ETAPA 03</small>
-          <b>Próximos passos</b>
-          <span>Acordo de confidencialidade e plano conjunto.</span>
-        </div>
+        <div><small>Etapa 01</small><p>Conversa inicial e contexto da organização.</p></div>
+        <div><small>Etapa 02</small><p>Briefing técnico das plataformas e do núcleo.</p></div>
+        <div><small>Etapa 03</small><p>Acordo de confidencialidade e plano conjunto.</p></div>
       </div>
     </div>
 
     <form id="f" class="reveal">
-      <div class="form-head">
-        <span>Solicitação de contato</span>
-        <b>Resposta direta</b>
-      </div>
+      <div class="form-head"><span>Solicitação de contato</span><b>Resposta direta</b></div>
       <div class="form-row">
         <label>Nome
           <input id="fn" required autocomplete="name" placeholder="Seu nome">
@@ -1343,19 +836,19 @@ footer { padding: 48px 0 34px; background: var(--bg); }
         </label>
         <label>Interesse
           <select id="fi">
-            <option value="Sentinela (VT-01)">Sentinela · VT-01 · ISR</option>
-            <option value="VT-02 (C-UAS)">VT-02 · C-UAS</option>
-            <option value="VT-03 (SMRP)">VT-03 · SMRP</option>
-            <option value="Núcleo de navegação visual">Núcleo de navegação visual</option>
-            <option value="Aceleração / Investimento">Aceleração / Investimento</option>
-            <option value="Imprensa">Imprensa</option>
+            <option>Sentinela · VT-01 · ISR</option>
+            <option>VT-02 · C-UAS</option>
+            <option>VT-03 · SMRP</option>
+            <option>Núcleo de navegação visual</option>
+            <option>Aceleração / Investimento</option>
+            <option>Imprensa</option>
           </select>
         </label>
       </div>
       <label>Mensagem
-        <textarea id="fm" placeholder="Descreva o contexto, a missão de interesse ou a proposta de parceria."></textarea>
+        <textarea id="fm" placeholder="Contexto, missão de interesse ou proposta de parceria."></textarea>
       </label>
-      <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem →</button>
+      <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem <span class="arrow">→</span></button>
       <div id="ok" aria-live="polite"></div>
     </form>
   </div>
@@ -1364,26 +857,26 @@ footer { padding: 48px 0 34px; background: var(--bg); }
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-top">
+  <div class="shell">
+    <div class="foot">
       <div class="foot-brand">
         <a href="#topo" aria-label="Votan Dynamics — início">
-          <img src="midia/votan_logo_completo_claro.png" alt="Votan Dynamics" height="48">
+          <img src="midia/votan_logo_completo_claro.png" alt="Votan Dynamics">
         </a>
         <p>Startup brasileira de sistemas aéreos não tripulados e autonomia embarcada para defesa, segurança e infraestrutura crítica.</p>
       </div>
       <div class="foot-col">
         <h4>Plataformas</h4>
         <ul>
-          <li><a href="#plat-01">Sentinela · VT-01</a></li>
-          <li><a href="#plat-02">VT-02 · C-UAS</a></li>
-          <li><a href="#plat-03">VT-03 · SMRP</a></li>
+          <li><a href="#plataformas">Sentinela · VT-01</a></li>
+          <li><a href="#plataformas">VT-02 · C-UAS</a></li>
+          <li><a href="#plataformas">VT-03 · SMRP</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Empresa</h4>
         <ul>
-          <li><a href="#tecnologia">Núcleo de navegação</a></li>
+          <li><a href="#tecnologia">Tecnologia</a></li>
           <li><a href="#investimento">Investimento</a></li>
           <li><a href="#aplicacoes">Aplicações</a></li>
           <li><a href="#contato">Contato</a></li>
@@ -1398,8 +891,8 @@ footer { padding: 48px 0 34px; background: var(--bg); }
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Votan Dynamics · Todos os direitos reservados</span>
-      <span>Todas as plataformas em estágio de desenvolvimento. Valores apresentados são alvos de projeto.</span>
+      <span>© 2026 Votan Dynamics</span>
+      <span>Plataformas em desenvolvimento · valores-alvo de projeto</span>
     </div>
   </div>
 </footer>
@@ -1408,7 +901,7 @@ footer { padding: 48px 0 34px; background: var(--bg); }
 {
 /* ---------- Navegação ---------- */
 const topNav = document.getElementById('topNav');
-const onScroll = () => topNav.classList.toggle('scrolled', window.scrollY > 32);
+const onScroll = () => topNav.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -1436,50 +929,38 @@ const navObserver = new IntersectionObserver(entries => {
     const id = '#' + entry.target.id;
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
   });
-}, { rootMargin: '-38% 0px -52% 0px' });
+}, { rootMargin: '-42% 0px -52% 0px' });
 navSections.forEach(s => navObserver.observe(s));
 
 /* ---------- Pré-seleção de interesse ---------- */
 const interest = document.getElementById('fi');
-document.querySelectorAll('[data-interest]').forEach(link => {
-  link.addEventListener('click', () => {
-    if (interest) interest.value = link.dataset.interest;
-  });
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-interest]');
+  if (!link || !interest) return;
+  const wanted = link.dataset.interest.toLowerCase();
+  const opt = [...interest.options].find(o => wanted.includes(o.value.split(' ')[0].toLowerCase()));
+  if (opt) interest.value = opt.value;
 });
 
 /* ---------- Aplicações ---------- */
-const icons = {
-  fronteira: '<path d="M3 20h18M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>',
-  cuas: '<path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><path d="M8.5 8.5l7 7"/>',
-  alvo: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
-  privada: '<rect x="4" y="4" width="16" height="16"/><path d="M9 9h6v6H9z"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/>',
-  resgate: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v4.5M12 15.5V20M4 12h4.5M15.5 12H20"/>',
-  ambiental: '<path d="M12 21c-4 0-6-3-6-6 0-4 4-6 4-11 3 2 5 5 5 8 1-1 1.5-2 1.5-3 2 2 2.5 4 2.5 6 0 3-3 6-7 6z"/>',
-  inspecao: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
-  relevo: '<path d="M3 20l6-11 4 7 3-4 5 8z"/><circle cx="18" cy="6" r="2"/>'
-};
 const apps = [
-  ['fronteira', 'Patrulha de fronteira', 'Cobertura persistente de faixas extensas e remotas, inclusive sob interferência eletromagnética.', 'Sentinela'],
-  ['cuas', 'Defesa anti-drone', 'Proteção de bases, comboios e infraestruturas sensíveis contra vetores hostis.', 'VT-02'],
-  ['alvo', 'Emprego modular de precisão', 'Vetor tático operado de posição protegida, com configurações de carga e alcance.', 'VT-03'],
-  ['privada', 'Infraestrutura crítica', 'Rondas autônomas em usinas, portos, mineradoras e plantas industriais.', 'Sentinela · VT-02'],
-  ['resgate', 'Busca e resgate', 'Operação em vales, serras e mata fechada onde o sinal de satélite degrada.', 'Sentinela'],
-  ['ambiental', 'Monitoramento ambiental', 'Vigilância contínua de grandes áreas contra focos de incêndio e incursões ilegais.', 'Sentinela'],
-  ['inspecao', 'Inspeção industrial', 'Linhas de transmissão, subestações e barragens com forte interferência eletromagnética.', 'Núcleo visual'],
-  ['relevo', 'Mapeamento e reconhecimento', 'Levantamento de terreno e atualização de mapas de referência para operação sem GNSS.', 'Núcleo visual']
+  ['Patrulha de fronteira', 'Cobertura persistente de faixas extensas e remotas, inclusive sob interferência eletromagnética.', 'Sentinela'],
+  ['Defesa anti-drone', 'Proteção de bases, comboios e infraestruturas sensíveis contra vetores hostis.', 'VT-02'],
+  ['Emprego modular de precisão', 'Vetor tático operado de posição protegida, com configurações de carga e alcance.', 'VT-03'],
+  ['Infraestrutura crítica', 'Rondas autônomas em usinas, portos, mineradoras e plantas industriais.', 'Sentinela · VT-02'],
+  ['Busca e resgate', 'Operação em vales, serras e mata fechada onde o sinal de satélite degrada.', 'Sentinela'],
+  ['Monitoramento ambiental', 'Vigilância contínua de grandes áreas contra focos de incêndio e incursões ilegais.', 'Sentinela'],
+  ['Inspeção industrial', 'Linhas de transmissão, subestações e barragens com forte interferência eletromagnética.', 'Núcleo visual'],
+  ['Mapeamento e reconhecimento', 'Levantamento de terreno e atualização de mapas de referência para operação sem GNSS.', 'Núcleo visual']
 ];
 const appsEl = document.getElementById('apps');
 if (appsEl) {
   appsEl.innerHTML = apps.map((a, idx) =>
-    `<div class="app">
-      <div class="app-top">
-        <svg viewBox="0 0 24 24" aria-hidden="true">${icons[a[0]]}</svg>
-        <span class="app-num">${String(idx + 1).padStart(2, '0')}</span>
-      </div>
-      <h3>${a[1]}</h3>
-      <p>${a[2]}</p>
-      <div class="app-sys">${a[3]}</div>
-    </div>`
+    `<a class="app-row" href="#contato" data-interest="${a[2]}">
+      <span class="idx">${String(idx + 1).padStart(2, '0')}</span>
+      <h3>${a[0]}</h3>
+      <span class="sys">${a[2]} ↗</span>
+    </a>`
   ).join('');
 }
 
