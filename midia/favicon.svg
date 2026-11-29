@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#0D0E10"/>
-  <g transform="translate(61.44 113.36) scale(1.19362)">
-    <path d="M 0 0 L 294 0 L 326 32 L 326 239 L 32 239 L 0 207 Z" fill="#EDE8DD"/>
-    <path d="M 53 31 L 184 31 C 214 31 230 41 238 61 L 81 61 Z" fill="#0D0E10"/>
-    <path d="M 95 74 L 169 74 A 18 18 0 0 0 205 74 L 205 106 L 213 106 L 213 111 L 234 118 L 211 159 L 229 205 L 33 205 Z" fill="#0D0E10"/>
-    <path d="M 259 74 C 280 84 290 98 289 113 C 289 123 286 131 281 136 C 280 128 279 122 276 119 C 266 123 252 122 236 118 L 236 108 Z" fill="#0D0E10"/>
-    <polygon fill="#EE521F" points="238,61 259,74 238,74"/>
-    <rect fill="#EE521F" x="205.0" y="74" width="33.0" height="32"/>
-    <rect fill="#EE521F" x="192" y="106" width="13" height="13"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -100 280 280"><rect x="-40" y="-100" width="280" height="280" rx="56" fill="#2E3032"/><g transform="translate(28,12) scale(0.92)"><g transform="skewX(-6)"><path d="M0.0 -42.0 L55.0 -42.0 L102.0 43.0 L135.0 -15.0 L183.0 -29.0 L119.0 100.0 L79.0 100.0 Z" fill="#E7DDCC"/><path d="M140.0 -25.0 L187.0 -39.0 L200.0 -62.0 L153.0 -49.0 Z" fill="#F2661C"/></g></g></svg>
