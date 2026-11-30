@@ -190,19 +190,21 @@ p { margin: 0; }
   height: 64px;
   padding-inline: var(--pad);
   border-bottom: 1px solid transparent;
-  transition: background .3s, border-color .3s;
+  transition: background .3s, border-color .3s, transform .45s cubic-bezier(.22, .61, .36, 1);
 }
 .top.scrolled { background: rgba(0, 0, 0, .82); backdrop-filter: blur(18px); border-bottom-color: var(--line-soft); }
-.top::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
+/* Some ao rolar para baixo, volta ao rolar para cima (JS; desligado com reduced-motion) */
+.top.hide { transform: translateY(-100%); }
+/* Progresso de leitura: fica no topo mesmo com o menu recolhido */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
   height: 2px;
-  width: var(--progress, 0%);
   background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
   pointer-events: none;
-  transition: width .12s linear;
 }
 .brand img { height: 22px; width: auto; }
 .top .links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
@@ -632,6 +634,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <body>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <nav class="top" id="topNav">
   <a class="brand" href="index.html" aria-label="Votan Dynamics — início">
     <img src="midia/votan_logo_claro.svg" alt="Votan Dynamics">
@@ -729,15 +732,25 @@ footer { padding: 64px 0 40px; background: var(--black); }
 <script>
 {
 const topNav = document.getElementById('topNav');
-const onScroll = () => {
-  topNav.classList.toggle('scrolled', window.scrollY > 24);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  topNav.style.setProperty('--progress', (max > 0 ? (window.scrollY / max) * 100 : 0) + '%');
-};
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+const progress = document.getElementById('progress');
 const menuBtn = document.getElementById('menuBtn');
 const drawer = document.getElementById('drawer');
+const autoHide = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY = window.scrollY;
+const onScroll = () => {
+  const y = window.scrollY;
+  topNav.classList.toggle('scrolled', y > 24);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+  /* esconde so depois do hero curto e com folga de 8px, para nao piscar em micro-rolagens */
+  if (autoHide && Math.abs(y - lastY) > 8) {
+    topNav.classList.toggle('hide', y > lastY && y > 160 && !drawer.classList.contains('open') && !topNav.contains(document.activeElement));
+    lastY = y;
+  }
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+topNav.addEventListener('focusin', () => topNav.classList.remove('hide'));
+onScroll();
 const closeDrawer = () => {
   drawer.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
