@@ -3,8 +3,8 @@
 Pausado a pedido do Thales: o site vai usar as imagens de referencia que ele gerou.
 
 - C-UAS: heroes 4:5 e 16:10 finais novos (`out/cuas/blender_*.png`, 160 spp, luz superior menor
-  e mais alta para sombra de contato curta, 120 mm). As vistas e o GLB em `out/cuas/` ainda sao da
-  rodada anterior (render interrompido depois dos heroes). Ajuste pendente: no 16:10 (az 38) uma
+  e mais alta para sombra de contato curta, 120 mm). Vistas frente/lado/traseira novas; topo,
+  conferencia e GLB em `out/cuas/` ainda sao da rodada anterior (render interrompido). Ajuste pendente: no 16:10 (az 38) uma
   nacele fica bem na frente do corpo; trocar para az ~22 ou ~55.
 - FPV e VTOL hibrido: rodada 2 de correcoes esta no codigo; previas em `out/` sao da rodada anterior.
 - OWA: script novo (`blender/owa.py`) sem render; `out/owa/` e da versao antiga.
