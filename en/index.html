@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://votandynamics.tech/en/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://votandynamics.tech/">
+<link rel="alternate" hreflang="en" href="https://votandynamics.tech/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://votandynamics.tech/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<link rel="stylesheet" href="../midia/language.css">
+<meta name="theme-color" content="#000000">
+<title>Votan Dynamics — Platforms built for the field, not the lab.</title>
+<meta name="description" content="Brazilian unmanned aerial systems startup. The VT-01 navigates by computer vision without relying on GPS. Built for the field.">
+<meta property="og:title" content="Votan Dynamics — Platforms built for the field, not the lab.">
+<meta property="og:description" content="Brazilian unmanned aerial systems startup. The VT-01 navigates by computer vision without relying on GPS. Built for the field.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://votandynamics.tech/en/index.html">
+<meta property="og:image" content="https://votandynamics.tech/midia/og-votan.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Votan Dynamics logo over black-and-white aerial imagery. Votan Dynamics, air defense, Brazil.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Votan Dynamics — Platforms built for the field, not the lab.">
+<meta name="twitter:description" content="Brazilian unmanned aerial systems startup. The VT-01 navigates by computer vision without relying on GPS. Built for the field.">
+<meta name="twitter:image" content="https://votandynamics.tech/midia/og-votan.jpg">
+<meta name="twitter:image:alt" content="Votan Dynamics logo over black-and-white aerial imagery. Votan Dynamics, air defense, Brazil.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Votan Dynamics",
+  "url": "https://votandynamics.tech/",
+  "logo": "https://votandynamics.tech/midia/votan_logo_completo_claro.png",
+  "email": "info@votandynamics.tech",
+  "description": "Brazilian unmanned aerial systems and embedded autonomy startup for defense, security, and critical infrastructure.",
+  "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+}
+</script>
+<script>
+/* Marca JS ativo (os efeitos de revelacao so escondem conteudo quando ha JS) e decide se a abertura roda: 1a visita da sessao, sem prefers-reduced-motion.
+   A sequencia (CSS) fica parada ate o primeiro quadro pintado de uma aba visivel: com a aba aberta em segundo plano ou a
+   pagina pre-carregada (o celular pre-carrega o que se digita na barra), ela terminava escondida e o 'visto' ja ficava gravado.
+   window.votanGate resolve quando o portao abre (ou na hora, sem abertura): o titulo e o HUD do hero esperam por ela. */
+(function (d, w) {
+  d.classList.add('js');
+  var open;
+  w.votanGate = new Promise(function (r) { open = r; });
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('votan-intro')) return open();
+    d.classList.add('intro-on');
+    var t = [];
+    var end = function () {
+      t.forEach(clearTimeout);
+      d.classList.remove('intro-on', 'intro-run', 'intro-skip');
+      open();
+    };
+    var run = function () {
+      if (!d.classList.contains('intro-on') || d.classList.contains('intro-run')) return;
+      sessionStorage.setItem('votan-intro', '1');
+      d.classList.add('intro-run');
+      t.push(setTimeout(open, 1050), setTimeout(end, 2000));
+    };
+    var go = function () {
+      if (document.hidden || document.prerendering) return;
+      requestAnimationFrame(function () { requestAnimationFrame(run); });
+      /* rede de seguranca: se nenhum quadro sair, a camada nunca fica presa sobre o site */
+      t.push(setTimeout(function () { if (!d.classList.contains('intro-run')) end(); }, 3000));
+    };
+    var skip = function () {
+      if (!d.classList.contains('intro-on')) return;
+      d.classList.add('intro-skip');
+      t.push(setTimeout(end, 320));
+    };
+    document.addEventListener('visibilitychange', go);
+    document.addEventListener('prerenderingchange', go);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#intro')) skip(); });
+    document.addEventListener('keydown', skip, { once: true });
+    go();
+  } catch (e) { d.classList.remove('intro-on'); open(); }
+})(document.documentElement, window);
+</script>
+<link rel="icon" type="image/svg+xml" href="../midia/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../midia/favicon_32.png">
+<link rel="apple-touch-icon" href="../midia/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="../midia/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* General Sans (Fontshare, ITF Free Font License), auto-hospedada para os titulos. */
+@font-face { font-family: "General Sans"; src: url("../midia/fonts/GeneralSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../midia/fonts/GeneralSans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../midia/fonts/GeneralSans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("../midia/fonts/GeneralSans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Votan Dynamics — sistema visual monocromático de alta densidade.
+   Preto absoluto, mídia em fio de tela, tipografia display apertada,
+   rótulos em mono e um único acento laranja. */
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --near: #0a0a0a;
+  --paper: #e8e4da;
+  --paper-ink: #121212;
+  --white: #f4f3ef;
+  --soft: #c9c9c4;
+  --mute: #8e9291;
+  --line: rgba(255, 255, 255, .16);
+  --line-soft: rgba(255, 255, 255, .08);
+  --line-dark: rgba(0, 0, 0, .2);
+  --acc: #f2661c;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --disp: "General Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --pad: max(5vw, 20px);
+  --max: 1440px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; overflow-x: clip; scrollbar-color: #3a3a3a #050505; scrollbar-width: thin; }
+::selection { background: var(--acc); color: #000; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border: 2px solid #050505; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 15px/1.6 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+.compat, .contact .direct a, #ok { overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 0; }
+a:focus-visible, button:focus-visible { outline-color: var(--acc); }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, h4 {
+  font-family: var(--disp);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(40px, 7vw, 104px); line-height: .94; letter-spacing: -.035em; text-transform: uppercase; font-weight: 600; }
+h2 { font-size: clamp(30px, 4.6vw, 68px); line-height: 1.02; letter-spacing: -.032em; }
+h3 { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.25; letter-spacing: -.015em; }
+p { margin: 0; }
+
+.shell { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.skip {
+  position: fixed;
+  left: 14px;
+  top: -60px;
+  z-index: 200;
+  background: var(--white);
+  color: var(--black);
+  padding: 10px 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top .2s;
+}
+.skip:focus { top: 14px; }
+.narrow { max-width: 760px; }
+.lead { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--soft); }
+.mute { color: var(--mute); }
+
+.label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--mute);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.label::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--acc);
+  flex: none;
+}
+.label.plain::before { display: none; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  border: 1px solid var(--line);
+  padding: 16px 22px;
+  background: transparent;
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn.solid { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn.solid:hover { background: transparent; color: var(--white); border-color: var(--white); }
+.btn.ink { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+.btn.ink:hover { background: transparent; color: var(--paper-ink); }
+.arrow { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+.btn .arrow, .link-arrow .arrow { display: inline-block; transition: transform .25s ease; }
+.btn:hover .arrow, .link-arrow:hover .arrow { transform: translateX(4px); }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  padding: 6px 0 4px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .2s, color .2s;
+}
+.link-arrow:hover { color: var(--acc); border-color: var(--acc); }
+
+/* ---------- Navigation ---------- */
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  height: 64px;
+  padding-inline: var(--pad);
+  border-bottom: 1px solid transparent;
+  transition: background .3s, border-color .3s, transform .45s cubic-bezier(.22, .61, .36, 1);
+}
+.top.scrolled { background: rgba(0, 0, 0, .82); backdrop-filter: blur(18px); border-bottom-color: var(--line-soft); }
+/* Some ao rolar para baixo, volta ao rolar para cima (JS; desligado com reduced-motion) */
+.top.hide { transform: translateY(-100%); }
+/* Progresso de leitura: fica no topo mesmo com o menu recolhido */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 2px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+/* Titulos h1/h2: palavra por palavra subindo sob uma mascara. So existe quando o JS marca .split
+   (nunca com prefers-reduced-motion); sem isso o titulo e texto comum. O padding/margem negativa
+   da mascara deixa espaco para acentos e descendentes sem mudar a altura da linha. */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .16em; margin: -.12em 0 -.16em; }
+.split .w > span { display: inline-block; transform: translateY(112%); transition: transform 1s cubic-bezier(.19, 1, .22, 1); }
+.split.on .w > span { transform: none; }
+/* alvo de toque de 44px sem mudar o tamanho da marca */
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
+.brand img { height: 22px; width: auto; }
+.top .links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.top .links a {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--soft);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.top .links a:hover, .top .links a.active { color: var(--white); border-color: var(--acc); }
+.top .links a.nav-cta { color: var(--white); }
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.drawer {
+  position: fixed;
+  inset: 64px 0 auto;
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  background: #050505;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 8px var(--pad) 28px;
+  /* celular deitado: a lista passa da altura da tela, entao o menu rola por dentro */
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.drawer.open { display: flex; }
+.drawer a {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--soft);
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-soft);
+}
+.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(85% 65% at 50% 48%, rgba(0, 0, 0, .45) 0%, rgba(0, 0, 0, .8) 68%, #000 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .28) 38%, rgba(0, 0, 0, .82) 100%);
+}
+.hero-inner { text-align: center; padding-block: 120px 150px; }
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-kicker i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); animation: beacon 2.6s ease-in-out infinite; }
+@keyframes beacon {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(242, 102, 28, .5); }
+  50% { opacity: .55; box-shadow: 0 0 0 5px rgba(242, 102, 28, 0); }
+}
+.hero h1 { max-width: 17ch; margin-inline: auto; }
+.hero-sub {
+  max-width: 560px;
+  margin: 28px auto 0;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.6;
+  color: var(--soft);
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; margin-top: 38px; }
+.hero-foot {
+  position: absolute;
+  inset: auto 0 0;
+  border-top: 1px solid var(--line);
+  background: rgba(0, 0, 0, .4);
+  backdrop-filter: blur(10px);
+}
+.hero-foot .row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hero-foot .cell { padding: 16px 0 18px; display: grid; gap: 4px; }
+.hero-foot .cell:not(:first-child) { padding-left: 22px; border-left: 1px solid var(--line); }
+.hero-foot small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.hero-foot b { font: 400 14px/1.2 var(--disp); letter-spacing: .02em; color: var(--white); }
+.scroll-hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: 96px;
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.scroll-hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 42px;
+  margin: 12px auto 0;
+  background: linear-gradient(var(--acc), transparent);
+  transform-origin: top;
+  animation: scrollcue 2.2s ease-in-out infinite;
+}
+@keyframes scrollcue {
+  0%, 100% { transform: scaleY(.35); opacity: .4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ---------- Hero: voo real com HUD ----------
+   Video em preto e branco neutro (voo real, trecho de cruzeiro nivelado), com curva de contraste
+   de filme ja aplicada no arquivo; o escurecimento para o texto vem do degrade .hero::before.
+   Sem JS ou com reduced-motion o video nao toca: fica o poster. */
+.hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero { --hud: rgba(244, 243, 239, .82); --hud-dim: rgba(244, 243, 239, .34); }
+.hud { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--hud); font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; --hud-top: 92px; --hud-bot: calc(var(--foot, 70px) + 26px); }
+.js .hud { opacity: 0; transition: opacity 1.4s ease .3s; }
+.js .hud.on { opacity: 1; }
+.hud-c { position: absolute; width: 26px; height: 26px; border: 0 solid var(--hud-dim); }
+.hud-c.tl { top: var(--hud-top); left: var(--pad); border-width: 1px 0 0 1px; }
+.hud-c.tr { top: var(--hud-top); right: var(--pad); border-width: 1px 1px 0 0; }
+.hud-c.bl { bottom: var(--hud-bot); left: var(--pad); border-width: 0 0 1px 1px; }
+.hud-c.br { bottom: var(--hud-bot); right: var(--pad); border-width: 0 1px 1px 0; }
+.hud-hdg { position: absolute; top: calc(var(--hud-top) - 4px); left: 50%; width: min(400px, 56vw); translate: -50% 0; text-align: center; }
+.hud-hdg svg, .hud-alt svg { width: 100%; height: auto; overflow: visible; }
+.hud-hdg b, .hud-alt b { font-weight: 400; color: var(--hud); }
+.hud-hdg .rd { display: inline-block; margin-top: 4px; padding: 2px 7px; border: 1px solid var(--hud-dim); }
+.hud svg line, .hud svg path { stroke: var(--hud-dim); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.hud svg text { fill: var(--hud-dim); font: 400 9px var(--mono); letter-spacing: .08em; }
+.hud svg .caret { fill: var(--acc); stroke: none; }
+.hud-tel { position: absolute; top: calc(var(--hud-top) + 40px); left: calc(var(--pad) + 14px); display: grid; grid-template-columns: auto auto; gap: 2px 18px; }
+.hud-tel dt { color: var(--hud-dim); }
+.hud-tel dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.hud-tel .x { color: var(--hud-dim); letter-spacing: .06em; }
+.hud-alt { position: absolute; right: calc(var(--pad) + 14px); top: 50%; width: 54px; height: min(40%, 300px); translate: 0 -50%; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.hud-alt .lad { position: absolute; inset: 0; }
+.hud-alt-rd { position: absolute; right: calc(var(--pad) + 78px); top: 50%; translate: 0 -50%; padding: 2px 7px; border: 1px solid var(--hud-dim); font-variant-numeric: tabular-nums; }
+.hud-alt-rd::after { content: ""; position: absolute; right: -6px; top: 50%; width: 0; height: 0; translate: 0 -50%; border: 5px solid transparent; border-right: 0; border-left-color: var(--acc); }
+.hud-stat { position: absolute; left: calc(var(--pad) + 14px); bottom: calc(var(--hud-bot) + 12px); display: grid; gap: 3px; }
+.hud-stat .off, .hud-tm { color: var(--hud-dim); }
+.hud-tm { display: none; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.hud-stat .lk { display: inline-flex; align-items: center; gap: 8px; color: var(--hud); }
+.hud-stat .lk i { width: 6px; height: 6px; background: var(--acc); animation: hudlk 2.4s steps(1) infinite; }
+@keyframes hudlk { 0%, 70% { opacity: 1; } 71%, 100% { opacity: .25; } }
+.hud-pts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hud-pts .kp { stroke: var(--hud); stroke-width: 1; fill: none; transition: opacity .45s ease; }
+.hud-pts .kp.hot { stroke: var(--acc); }
+.hud-pts .ln { stroke: var(--acc); stroke-width: 1; stroke-opacity: .55; transition: opacity .45s ease; }
+.hud-lock { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; transition: opacity .4s ease; }
+.hud-lock i { position: absolute; width: 14px; height: 14px; border: 0 solid var(--hud); transition: inset .6s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
+.hud-lock i:nth-child(1) { inset: -10px auto auto -10px; border-width: 1px 0 0 1px; }
+.hud-lock i:nth-child(2) { inset: -10px -10px auto auto; border-width: 1px 1px 0 0; }
+.hud-lock i:nth-child(3) { inset: auto auto -10px -10px; border-width: 0 0 1px 1px; }
+.hud-lock i:nth-child(4) { inset: auto -10px -10px auto; border-width: 0 1px 1px 0; }
+.hud-lock::before, .hud-lock::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--hud); translate: -50% -50%; transition: background .3s; }
+.hud-lock::before { width: 1px; height: 18px; }
+.hud-lock::after { width: 18px; height: 1px; }
+.hud-lock span { position: absolute; left: calc(100% + 12px); top: -2px; white-space: nowrap; color: var(--hud-dim); transition: color .3s; }
+.hud-lock.lock i:nth-child(1) { inset: 0 auto auto 0; }
+.hud-lock.lock i:nth-child(2) { inset: 0 0 auto auto; }
+.hud-lock.lock i:nth-child(3) { inset: auto auto 0 0; }
+.hud-lock.lock i:nth-child(4) { inset: auto 0 0 auto; }
+.hud-lock.lock i { border-color: var(--acc); }
+.hud-lock.lock::before, .hud-lock.lock::after { background: var(--acc); }
+.hud-lock.lock span { color: var(--acc); }
+
+/* ---------- Bandas de mídia ---------- */
+
+/* ---------- Seções ---------- */
+.section { padding: clamp(84px, 11vw, 150px) 0; border-bottom: 1px solid var(--line-soft); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(28px, 6vw, 90px); align-items: end; }
+.section-head h2 { margin-top: 26px; max-width: 19ch; }
+.section-head .side { display: grid; gap: 22px; justify-items: start; }
+.section-head .side p { font-size: 14.5px; color: var(--mute); max-width: 42ch; }
+
+/* VT-01 */
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(48px, 6vw, 84px); }
+.feature h2 { font-size: clamp(30px, 4.2vw, 60px); max-width: 16ch; }
+.feature .body { display: grid; gap: 20px; }
+.feature .body p { color: var(--soft); font-size: 15.5px; line-height: 1.65; }
+.spec-list { margin: 6px 0 0; display: grid; }
+.spec-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.spec-list div:last-child { border-bottom: 1px solid var(--line-soft); }
+.spec-list dt { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.spec-list dd { margin: 0; font-size: 13.5px; color: var(--white); text-align: right; }
+
+/* Platforms */
+.plats { margin-top: clamp(44px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--line-soft); }
+.plat { position: relative; background: var(--near); overflow: hidden; display: block; text-decoration: none; }
+/* Fotos de produto em estudio: a area da imagem fica com o cinza do estudio e o texto do card vai abaixo dela */
+.plat-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #d6d6d4; }
+.plat-img picture { position: absolute; inset: 0; }
+/* scale/translate individuais: o zoom do hover transiciona, o parallax (--py, via JS) acompanha o scroll sem atraso */
+.plat-img img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; translate: 0 var(--py, 0px); filter: saturate(.8) contrast(1.03) brightness(.93); transition: scale .9s cubic-bezier(.22, .61, .36, 1), filter .4s; }
+.plat:hover .plat-img img { scale: 1.13; filter: saturate(.9) contrast(1.03) brightness(1); }
+.plat-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 42%, transparent 58%, rgba(0, 0, 0, .2) 100%); pointer-events: none; }
+.plat-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+}
+.plat-content { position: relative; z-index: 2; display: grid; gap: 8px; padding: 20px 18px 24px; }
+.plat-content h3 { font-size: clamp(19px, 1.8vw, 26px); text-transform: uppercase; letter-spacing: -.01em; }
+.plat-content .role { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.plat-content .st { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
+.plat-content .st i { width: 4px; height: 4px; background: var(--acc); border-radius: 50%; }
+.plat-cta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--acc);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.plat:hover .plat-cta, .plat:focus-visible .plat-cta { opacity: 1; transform: none; }
+@media (hover: none) { .plat-cta { opacity: 1; transform: none; } }
+.plat-note { margin-top: 18px; font-size: 12px; color: var(--mute); }
+/* Brilho que segue o cursor (so ponteiro fino; --mx/--my vem do JS) */
+@media (hover: hover) and (pointer: fine) {
+  .plat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 102, 28, .22), transparent 62%),
+      radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .09), transparent 70%);
+    opacity: 0;
+    transition: opacity .45s ease;
+  }
+  .plat:hover::after { opacity: 1; }
+}
+
+/* Technology */
+.tech-head { text-align: center; display: grid; gap: 22px; justify-items: center; }
+.tech-head h2 { max-width: 20ch; }
+.tech-head p { max-width: 620px; color: var(--mute); font-size: 14.5px; }
+.diagram { margin: clamp(40px, 5vw, 70px) 0 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 34px 0; }
+.diagram svg { width: 100%; height: auto; }
+.diagram .flow-m { display: none; }
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 64px); }
+.pillar { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
+.pillar small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); }
+.pillar h3 { font-size: 19px; }
+.pillar p { font-size: 13.5px; color: var(--mute); line-height: 1.65; }
+.compat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: clamp(40px, 5vw, 64px); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.compat b { color: var(--soft); font-weight: 400; }
+
+/* Visao da maquina: camera x mapa embarcado. Estado sem animacao (sem JS, reduced-motion,
+   ou durante resize) = quadro final estatico; .vz-anim liga a sequencia em CSS a cada ciclo. */
+.vision { position: relative; margin: clamp(40px, 5vw, 70px) 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 7vw, 120px); row-gap: 16px; }
+.vz-panel { position: relative; aspect-ratio: 4 / 3; background: #0b0b0b; border: 1px solid var(--line-soft); overflow: hidden; }
+.vz-panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s ease; }
+.vz-cam canvas { filter: saturate(.5) contrast(1.06) brightness(.74); }
+.vz-map canvas { filter: grayscale(1) contrast(1.3) brightness(.55); }
+.vz-panel.swap canvas { opacity: 0; }
+.vz-map::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 100% 16.667%, linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 12.5% 100%; }
+/* mira fixa no centro da camera: e o mesmo ponto que a reticula trava no mapa */
+.vz-cam::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; width: 22px; height: 22px; translate: -50% -50%; background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) center / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) center / 100% 1px no-repeat; }
+.vz-tag { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 8px; background: rgba(0, 0, 0, .6); font: 400 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.vz-tag.r { left: auto; right: 10px; }
+.vz-tag.b { top: auto; bottom: 10px; color: var(--mute); transition: color .3s; }
+.vz-tag.b.hot { color: var(--acc); }
+.vz-over { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.vision figcaption { grid-column: 1 / -1; font-size: 12px; color: var(--mute); }
+.vz-kp { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
+.vz-mp { fill: var(--acc); }
+.vz-ln { stroke: rgba(242, 102, 28, .42); stroke-width: 1; fill: none; }
+.vz-fp { fill: rgba(242, 102, 28, .07); stroke: rgba(255, 255, 255, .55); stroke-width: 1; stroke-dasharray: 4 4; }
+.vz-trail { fill: none; stroke: rgba(242, 102, 28, .45); stroke-width: 1; stroke-dasharray: 2 4; }
+.vz-tr { fill: rgba(242, 102, 28, .55); }
+.vz-rt { fill: none; stroke: var(--acc); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.vz-lock { position: absolute; z-index: 4; display: grid; gap: 4px; padding: 7px 9px; background: rgba(0, 0, 0, .72); border-left: 2px solid var(--acc); font-family: var(--mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.vz-lock small { font-size: 8.5px; color: var(--mute); }
+.vz-lock b { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 400; color: var(--acc); }
+.vz-lock b i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+.vz-lock:not([style]) { display: none; }
+/* sequencia de um ciclo: pontos -> linhas -> pegada -> mira trava -> rotulo */
+@keyframes vzPop { from { opacity: 0; transform: scale(2.4); } }
+@keyframes vzFade { from { opacity: 0; } }
+@keyframes vzDraw { from { stroke-dashoffset: var(--len); } }
+@keyframes vzAim { from { opacity: 0; transform: scale(3.2) rotate(45deg); } 70% { opacity: 1; } }
+@keyframes vzLock { from { stroke: rgba(255, 255, 255, .8); } }
+@keyframes vzBlink { 50% { opacity: .25; } }
+.vz-anim .vz-kp { transform-box: fill-box; transform-origin: center; animation: vzPop .45s cubic-bezier(.22, .61, .36, 1) both; animation-delay: var(--d); }
+.vz-anim .vz-ln { stroke-dasharray: var(--len); animation: vzDraw .7s cubic-bezier(.65, 0, .35, 1) both; animation-delay: var(--d); }
+.vz-anim .vz-mp { animation: vzFade .3s ease both; animation-delay: var(--d); }
+.vz-anim .vz-fp { animation: vzFade .6s ease 3.1s both; }
+.vz-anim .vz-rt { animation: vzAim .9s cubic-bezier(.19, 1, .22, 1) 3.3s both, vzLock .2s linear 4.15s both; }
+.vz-anim .vz-lock { animation: vzFade .35s ease 4.2s both; }
+.vz-anim .vz-lock b i { animation: vzBlink 1.1s steps(1) 4.2s 3; }
+.vz-over.out > g { opacity: 0; transition: opacity .45s ease; }
+.vision.out .vz-lock { opacity: 0; transition: opacity .3s ease; }
+@media (max-width: 720px) {
+  .vision { grid-template-columns: 1fr; row-gap: 40px; }
+  .vision figcaption { margin-top: -24px; }
+  .vz-tag { font-size: 8.5px; letter-spacing: .14em; }
+}
+
+/* Investment (papel) */
+.paper { background: var(--paper); color: var(--paper-ink); border-bottom: 0; }
+.paper .label { color: #5d5c55; }
+.paper .label::before { background: var(--paper-ink); }
+.paper .section-head h2 { max-width: 16ch; }
+.paper .side p { color: #54534c; }
+.invest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 80px); margin-top: clamp(44px, 5vw, 70px); border-top: 1px solid var(--line-dark); }
+.invest { padding: 26px 0 34px; border-bottom: 1px solid var(--line-dark); display: grid; gap: 9px; align-content: start; }
+.invest small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #6b6a62; }
+.invest h3 { font-size: 21px; }
+.invest p { font-size: 13.5px; line-height: 1.65; color: #4a4942; max-width: 46ch; }
+.phases { margin-top: clamp(44px, 5vw, 64px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-dark); }
+.phase { padding: 22px 22px 26px 0; border-right: 1px solid var(--line-dark); display: grid; gap: 8px; align-content: start; }
+.phase:not(:first-child) { padding-left: 22px; }
+.phase:last-child { border-right: 0; }
+.phase small { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #6b6a62; }
+.phase .stage { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #6b6a62; }
+.phase .stage.now { color: var(--acc); }
+.phase h3 { font-size: 17px; }
+.phase p { font-size: 12.5px; line-height: 1.55; color: #54534c; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: clamp(40px, 5vw, 60px); padding-top: 26px; border-top: 1px solid var(--line-dark); }
+.ask p { font-size: 14px; max-width: 60ch; color: #3f3e38; }
+.ask p b { font-weight: 500; }
+
+/* Applications */
+.apps-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+.apps-head h2 { max-width: 16ch; margin-top: 26px; }
+.app-list { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 5vw, 80px); }
+.app-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: var(--white);
+  transition: color .2s, border-color .2s, padding-left .25s;
+}
+.app-row:hover { border-color: var(--mute); padding-left: 8px; }
+.app-row .idx { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--mute); }
+.app-row h3 { font-size: 16px; font-weight: 400; }
+.app-row .sys { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.app-row:hover .sys { color: var(--acc); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 96px); }
+.contact h2 { margin-top: 26px; max-width: 14ch; }
+.contact .direct { margin-top: 34px; display: grid; gap: 8px; }
+.contact .direct small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.contact .direct a { font-family: var(--disp); font-size: clamp(20px, 2.2vw, 30px); letter-spacing: -.02em; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; justify-self: start; transition: border-color .2s, color .2s; }
+.contact .direct a:hover { color: var(--acc); border-color: var(--acc); }
+.steps { margin-top: 44px; display: grid; gap: 0; border-top: 1px solid var(--line-soft); }
+.steps div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.steps small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); padding-top: 3px; }
+.steps p { font-size: 13.5px; color: var(--mute); }
+
+form { display: grid; gap: 24px; padding-top: 6px; }
+.form-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.form-head b { color: var(--soft); font-weight: 400; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+label { display: grid; gap: 8px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+input, select, textarea {
+  width: 100%;
+  font: 400 14px/1.4 var(--sans);
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0 10px;
+  border-radius: 0;
+  outline: none;
+  transition: border-color .2s;
+}
+input::placeholder, textarea::placeholder { color: #666a69; }
+input:focus, select:focus, textarea:focus { border-color: var(--white); }
+textarea { min-height: 96px; resize: vertical; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+select option { background: #111; color: var(--white); }
+#ok { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; line-height: 1.7; color: var(--soft); }
+#ok a { color: var(--white); }
+
+/* Footer */
+footer { padding: 64px 0 40px; background: var(--black); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .7fr)); gap: 32px; }
+.foot-brand { display: grid; gap: 16px; align-content: start; }
+.foot-brand img { height: 26px; width: auto; }
+.foot-brand p { font-size: 12px; color: var(--mute); max-width: 38ch; line-height: 1.7; }
+.foot-col { display: grid; gap: 14px; align-content: start; }
+.foot-col h4 { font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); font-weight: 400; }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* alvo de toque de 25px por link (WCAG 2.5.8), sem mudar o ritmo visual da lista */
+.foot-col li { display: flex; align-items: center; min-height: 25px; }
+.foot-col li a { padding-block: 5px; }
+.foot-col a, .foot-col li { font-size: 12.5px; color: var(--soft); text-decoration: none; }
+.foot-col a:hover { color: var(--white); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #6f7371; }
+
+/* ---------- Abertura (portao) ----------
+   So existe com html.intro-on (1a visita da sessao). A sequencia roda em CSS a partir de html.intro-run
+   e termina sozinha: a camada some no fim da animacao e o site ja esta por baixo. */
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 1000; cursor: pointer; animation: introEnd 0s linear 1.9s forwards; }
+html.intro-skip .intro { animation: introSkip .3s ease forwards; }
+/* parada no primeiro quadro (camada preta) ate o JS da cabeca marcar intro-run */
+html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { animation-play-state: paused; }
+@keyframes introEnd { to { visibility: hidden; pointer-events: none; } }
+@keyframes introSkip { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.intro-door { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #000; overflow: hidden; will-change: transform; animation: gate .85s cubic-bezier(.76, 0, .2, 1) 1s both; }
+.intro-door.l { left: 0; --x: -101%; }
+.intro-door.r { right: 0; --x: 101%; }
+@keyframes gate { to { transform: translateX(var(--x)); } }
+/* o logo vive nas duas portas (largura = a da camada) e se parte junto com elas */
+.intro-logo { position: absolute; top: 0; bottom: 0; width: 199.2%; display: grid; place-items: center; }
+.intro-door.l .intro-logo { left: 0; }
+.intro-door.r .intro-logo { right: 0; }
+.intro-logo svg { width: min(58vw, 400px); height: auto; animation: logoIn .7s cubic-bezier(.22, .61, .36, 1) .1s both; }
+@keyframes logoIn { from { opacity: 0; transform: scale(.97); } }
+.intro-skip { position: absolute; right: var(--pad); bottom: 28px; background: none; border: 0; padding: 8px 4px; color: var(--mute); font: 400 10.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; animation: logoIn .5s ease .5s both; }
+.intro-skip:hover { color: var(--white); }
+
+/* Reveal */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+/* Titulos e itens de grade entram um instante depois do bloco, em cascata */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.js .reveal.in .rise { animation: rise .8s cubic-bezier(.22, .61, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+.numbers .num:nth-child(2), .plats .plat:nth-child(2) { transition-delay: .08s; }
+.numbers .num:nth-child(3), .plats .plat:nth-child(3) { transition-delay: .16s; }
+.numbers .num:nth-child(4) { transition-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal.in .rise { animation: none; }
+  .intro { display: none !important; }
+  .plat-img img { translate: none; scale: 1; }
+  .plat:hover .plat-img img { scale: 1; }
+  html { scroll-behavior: auto; }
+  .hero-kicker i, .scroll-hint::after, .hud-stat .lk i { animation: none; }
+  .js .hud { opacity: 1; transition: none; }
+  .hud-lock i, .hud-lock::before, .hud-lock::after, .hud-lock span { transition: none; }
+  .btn .arrow, .link-arrow .arrow, .plat-cta { transition: none; }
+  .plat::after { display: none; }
+}
+
+/* Responsivo */
+@media (max-width: 1080px) {
+  .plats { grid-template-columns: 1fr 1fr; }
+  .plats .plat:first-child { grid-column: 1 / -1; }
+  .plats .plat:first-child .plat-img { aspect-ratio: 16 / 8; }
+  .plats .plat:first-child .plat-img img { object-position: 50% 58%; }
+  .section-head { grid-template-columns: 1fr; align-items: start; }
+  .section-head .side { max-width: 560px; }
+  .invest-grid { grid-template-columns: 1fr; }
+  .app-list { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr 1fr; }
+  .phases { grid-template-columns: 1fr 1fr; }
+  .phase:nth-child(2) { border-right: 0; }
+}
+@media (max-width: 900px) {
+  .top .links { display: none; }
+  .menu-btn { display: inline-block; }
+  .feature, .contact { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+  .hero-foot .row { grid-template-columns: 1fr 1fr; }
+  .hero-foot .cell:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .hero-foot .cell:nth-child(4) { border-top: 1px solid var(--line); }
+  .scroll-hint { display: none; }
+  .hud-alt, .hud-alt-rd, .hud-lock { display: none; }
+}
+@media (max-width: 720px) {
+  :root { --pad: 18px; }
+  .btn { min-height: 48px; }
+  .hero { min-height: 0; }
+  .hero-inner { padding-block: 112px 200px; }
+  .hero h1 { font-size: clamp(30px, 11vw, 48px); }
+  .hero-sub { font-size: 15px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+  .hero-cta .link-arrow { align-self: center; }
+  /* numa linha so: quebrado, o ponto laranja ficava sozinho a esquerda */
+  .hero-kicker { font-size: 9.5px; letter-spacing: .2em; white-space: nowrap; }
+  .hero-inner { padding-block: 128px 214px; }
+  .hud { --hud-top: 72px; --hud-bot: calc(var(--foot, 160px) + 8px); font-size: 9px; letter-spacing: .12em; }
+  .hud-hdg { width: 72vw; }
+  .hud-hdg .rd, .hud-tel { display: none; }
+  .hud-tm { display: block; }
+  .hud-stat { display: flex; gap: 14px; bottom: calc(var(--hud-bot) + 10px); }
+  .section { padding: 70px 0; }
+  .section-head h2, .feature h2, .tech-head h2, .apps-head h2, .contact h2 { font-size: clamp(26px, 8vw, 40px); }
+  .feature h2 { max-width: 18ch; }
+  .spec-list div { flex-wrap: wrap; row-gap: 4px; }
+  .spec-list dd { text-align: left; flex-basis: 100%; }
+  .plats { grid-template-columns: 1fr; }
+  .plat-img, .plats .plat:first-child .plat-img { aspect-ratio: 5 / 4; }
+  .plat-content h3 { font-size: 22px; }
+  .plat-note { font-size: 11.5px; }
+  .pillars, .phases, .form-row { grid-template-columns: 1fr; }
+  .phase { border-right: 0; padding-left: 0 !important; border-bottom: 1px solid var(--line-dark); }
+  .diagram { padding: 20px 0; }
+  .diagram svg { display: none; }
+  .diagram .flow-m { display: grid; }
+  .compat { flex-direction: column; gap: 8px; }
+  form button.btn { width: 100%; }
+  .contact .direct a { font-size: 20px; }
+  .steps div { grid-template-columns: 66px minmax(0, 1fr); }
+  .foot { grid-template-columns: 1fr; }
+  .foot-bottom { flex-direction: column; }
+}
+.diagram .step { padding: 16px 0; border-bottom: 1px solid var(--line-soft); display: grid; gap: 5px; }
+.diagram .step:last-child { border-bottom: 0; }
+.diagram .step small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+.diagram .step b { font: 400 17px/1.2 var(--disp); }
+.diagram .step p { font-size: 13px; color: var(--mute); }
+/* Linha de steps. Estado padrao (sem JS / reduced-motion): linha inteira e steps acesas.
+   Com .flow-on o JS desenha a linha conforme a rolagem e acende cada step (.lit) quando ela chega. */
+.diagram .fnode { fill: var(--acc); stroke: #000; stroke-width: 2; transition: fill .4s, r .4s; }
+.diagram .fbox, .diagram .fnum { transition: stroke .5s, fill .5s; }
+.diagram.flow-on .fbox { stroke: rgba(255, 255, 255, .28); }
+.diagram.flow-on .fnum { fill: #8e9291; }
+.diagram.flow-on .fnode { fill: #2a2a2a; }
+.diagram.flow-on .lit.fbox { stroke: rgba(242, 102, 28, .85); fill: rgba(242, 102, 28, .045); }
+.diagram.flow-on .lit.fnum, .diagram.flow-on .lit.fnode { fill: var(--acc); }
+.diagram.flow-on .lit.fnode { r: 4.5; }
+.flow-m { position: relative; padding-left: 26px; }
+/* altura = distancia entre o 1o e o ultimo no (JS); sem JS cobre as steps */
+.flow-m .fm-track, .flow-m .fm-draw { position: absolute; left: 4px; top: 24px; bottom: 30px; width: 1px; background: rgba(255, 255, 255, .12); }
+.flow-m .fm-draw { background: var(--acc); transform-origin: 50% 0; }
+.flow-m .step { position: relative; }
+.flow-m .step::before { content: ""; position: absolute; left: -26px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px #000; transition: background .4s, transform .4s; }
+.flow-m .step small { transition: color .4s; }
+.flow-on .flow-m .step::before { background: #2a2a2a; }
+.flow-on .flow-m .step small { color: var(--mute); }
+.flow-on .flow-m .step.lit::before { background: var(--acc); transform: scale(1.15); }
+.flow-on .flow-m .step.lit small { color: var(--acc); }
+/* celular deitado: o texto do hero ocupa a tela toda; o HUD fica so com cantos, regua e pontos-chave */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud-tel, .hud-alt, .hud-alt-rd, .hud-lock, .hud-stat, .hud-hdg .rd { display: none; }
+}
+/* deitado e largo (iPhone 12-16 e maiores): titulo, texto e botoes cabem na primeira tela (antes o botao ficava abaixo da dobra) */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 721px) {
+  .hud { --hud-top: 66px; }
+  .hero-inner { padding-block: 94px 70px; }
+  .hero-kicker { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(28px, 4vw, 36px); max-width: 24ch; }
+  .hero-sub { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .hero-cta { margin-top: 16px; }
+  .hero-foot .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-foot .cell { padding: 8px 0 10px; }
+  .hero-foot .cell:nth-child(3) { padding-left: 22px; border-left: 1px solid var(--line); border-top: 0; }
+  .hero-foot .cell:nth-child(4) { border-top: 0; }
+}
+@media (max-width: 380px) {
+  .top { height: 56px; }
+  .drawer { top: 56px; max-height: calc(100dvh - 56px); }
+  .brand img { height: 18px; }
+  .hero-inner { padding-top: 116px; }
+  .hud { --hud-top: 64px; }
+  .hero h1 { font-size: 29px; }
+  .hero-kicker { font-size: 9px; letter-spacing: .16em; }
+  .hero-foot .cell { padding: 12px 0 14px; }
+  .hero-foot b { font-size: 13px; }
+  .plat-tag { font-size: 9px; }
+  .steps div { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; }
+  .btn { font-size: 10px; letter-spacing: .14em; padding: 14px 16px; }
+}
+
+/* ---------- Números ---------- */
+.numbers { position: relative; padding-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); counter-reset: n; }
+.num-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 4.4vw, 64px); }
+.num-head h2 { font-size: clamp(28px, 3.8vw, 54px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+.num-head h2 span { color: var(--acc); }
+/* Colunas 2-4 ganham 28px de padding ao lado da divisoria; o 1o track e 28px menor para o texto de cada coluna ficar a intervalos iguais e a grade fechar no container */
+.numbers .row { display: grid; grid-template-columns: calc((100% + 28px) / 4 - 28px) repeat(3, minmax(0, calc((100% + 28px) / 4))); }
+.num { position: relative; padding: 36px 0 40px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line-soft); counter-increment: n; }
+.num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
+.num:not(:last-child) { padding-right: 20px; }
+.num::before { content: counter(n, decimal-leading-zero); margin-bottom: 20px; font: 400 10px/1 var(--mono); letter-spacing: .24em; color: var(--acc); opacity: .75; }
+.num b { display: flex; align-items: baseline; font: 400 clamp(40px, 4.6vw, 68px)/1 var(--disp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num b em { font-style: normal; font-size: .42em; letter-spacing: -.01em; margin-left: .1em; color: var(--mute); }
+.num b i { font-style: normal; }
+.num b .dash { padding-inline: .02em; }
+.num h3 { margin-top: 18px; font: 400 clamp(14px, 1.1vw, 15.5px)/1.35 var(--sans); color: var(--soft); }
+.num p { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--mute); }
+.numbers-note { padding: 36px 0 40px; max-width: 120ch; font-size: 12.5px; line-height: 1.7; color: var(--mute); }
+
+/* Painel com brilho sutil e marcas de mira nas divisorias */
+.numbers { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .04), transparent 70%), #060606; }
+.num::after { content: "+"; position: absolute; top: -7px; left: -3px; font: 300 11px/1 var(--mono); color: rgba(255, 255, 255, .32); }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
+.faq details { border-bottom: 1px solid var(--line-soft); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; font: 400 17px/1.3 var(--disp); color: var(--white); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { font-family: var(--mono); font-size: 22px; font-weight: 400; color: var(--acc); transition: transform .2s; }
+.faq details[open] .plus { transform: rotate(45deg); }
+.faq .a { padding: 0 40px 24px 0; color: var(--mute); font-size: 14px; line-height: 1.7; max-width: 70ch; }
+
+/* ---------- CTA final ---------- */
+.cta-band { text-align: center; }
+.cta-band h2 { max-width: 18ch; margin-inline: auto; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+.direct-link { display: inline-block; margin-top: 28px; font-family: var(--disp); font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.02em; color: var(--white); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: color .2s, border-color .2s; }
+.direct-link:hover { color: var(--acc); border-color: var(--acc); }
+
+@media (max-width: 720px) {
+  .numbers .row { grid-template-columns: 1fr 1fr; }
+  .num { padding: 26px 0 28px; }
+  .num:not(:last-child) { padding-right: 12px; }
+  .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 20px; padding-right: 0; }
+  .num:nth-child(3) { border-left: 0; padding-left: 0; }
+  .num b { font-size: clamp(36px, 11.5vw, 48px); }
+  .num h3 { margin-top: 14px; font-size: 13.5px; }
+  .num p { font-size: 12px; }
+  .num::before { margin-bottom: 14px; }
+  .num:nth-child(even)::after { left: -4px; }
+  .numbers-note { font-size: 12px; padding: 28px 0 32px; }
+  .faq summary { font-size: 15.5px; }
+}
+</style>
+<script defer src="../midia/language.js"></script>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vlogo" viewBox="-10 -66 660 170"><g transform="skewX(-6)"><g><path d="M0.0 -42.0 L55.0 -42.0 L102.0 43.0 L135.0 -15.0 L183.0 -29.0 L119.0 100.0 L79.0 100.0 Z" fill="#FFFFFF"/><path d="M140.0 -25.0 L187.0 -39.0 L200.0 -62.0 L153.0 -49.0 Z" fill="#F2661C"/></g><g transform="translate(10,0)"><g transform="translate(10,0)"><path d="M193 0 H266 Q282 0 282 16 V84 Q282 100 266 100 H193 Q177 100 177 84 V16 Q177 0 193 0 Z M214 24 Q210 24 210 28 V72 Q210 76 214 76 H245 Q249 76 249 72 V28 Q249 24 245 24 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M292.0 0.0 L384.0 0.0 L384.0 25.0 L351.0 25.0 L351.0 100.0 L326.0 100.0 L326.0 25.0 L292.0 25.0 Z" fill="#FFFFFF"/><path d="M365.0 100.0 L412.0 0.0 L444.0 0.0 L491.0 100.0 L462.0 100.0 L454.0 82.0 L402.0 82.0 L394.0 100.0 Z M428.0 32.0 L442.0 62.0 L414.0 62.0 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M500.0 0.0 L525.0 0.0 L525.0 100.0 L500.0 100.0 Z" fill="#FFFFFF"/><path d="M576.0 0.0 L601.0 0.0 L601.0 100.0 L576.0 100.0 Z" fill="#FFFFFF"/><path d="M500.0 0.0 L530.0 0.0 L601.0 100.0 L571.0 100.0 Z" fill="#FFFFFF"/></g></g></g></symbol></svg>
+  <div class="intro-door l"><div class="intro-logo"><svg viewBox="0 0 660 170" role="img" aria-label="Votan Dynamics"><use href="#vlogo"/></svg></div></div>
+  <div class="intro-door r"><div class="intro-logo"><svg viewBox="0 0 660 170" aria-hidden="true"><use href="#vlogo"/></svg></div></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+
+<a class="skip" href="#conteudo">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="top" id="topNav">
+  <a class="brand" href="#topo" aria-label="Votan Dynamics — home">
+    <img src="../midia/votan_logo_claro.svg" alt="Votan Dynamics">
+  </a>  <div class="links">
+    <a href="vt-01.html">VT-01</a>
+    <a href="#plataformas">Platforms</a>
+    <a href="#tecnologia">Technology</a>
+    <a href="#investimento">Investment</a>
+    <a href="#aplicacoes">Applications</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#contato">Contact ↗</a>
+  </div>
+    <nav class="lang-switch " aria-label="Language">
+      <a href="https://votandynamics.tech/" data-lang-link="pt">PT</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a href="https://votandynamics.tech/en/index.html" data-lang-link="en" aria-current="page">EN</a>
+    </nav>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+</nav>
+
+<div class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="vt-01.html">VT-01</a>
+  <a href="#plataformas">Platforms</a>
+  <a href="#tecnologia">Technology</a>
+  <a href="#investimento">Investment</a>
+  <a href="#aplicacoes">Applications</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contato">Contact</a>
+  <nav class="lang-switch drawer-lang" aria-label="Language">
+      <a href="https://votandynamics.tech/" data-lang-link="pt">PT</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a href="https://votandynamics.tech/en/index.html" data-lang-link="en" aria-current="page">EN</a>
+    </nav>
+</div>
+
+<header class="hero" id="topo">
+  <div class="hero-media">
+    <video id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" poster="../midia/hero-hud-poster.webp" aria-hidden="true">
+      <source src="../midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px), (max-height: 500px)">
+      <source src="../midia/hero-hud.webm" type="video/webm">
+      <source src="../midia/hero-hud.mp4" type="video/mp4">
+    </video>
+  </div>
+  <!-- HUD sobre o voo real: altura e velocidades vem da telemetria gravada no proprio voo; coordenadas ocultas -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <i class="hud-c tl"></i><i class="hud-c tr"></i><i class="hud-c bl"></i><i class="hud-c br"></i>
+    <div class="hud-hdg"><svg class="hud-ruler" viewBox="0 0 400 30"></svg><span class="rd">HDG <b>160°</b></span><span class="hud-tm">ALT <span data-hud="alt3">375.5</span> m · <span data-hud="hs2">9.7</span> m/s</span></div>
+    <dl class="hud-tel">
+      <dt>ALT</dt><dd><span data-hud="alt">375.5</span> m</dd>
+      <dt>H SPD</dt><dd><span data-hud="hs">9.7</span> m/s</dd>
+      <dt>V SPD</dt><dd><span data-hud="vs">0.0</span> m/s</dd>
+      <dt>POS</dt><dd class="x">POS HIDDEN</dd>
+    </dl>
+    <div class="hud-alt"><svg class="lad" viewBox="0 0 54 300" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="hud-alt-rd" data-hud="alt2">375.5</div>
+    <svg class="hud-pts"></svg>
+    <div class="hud-lock"><i></i><i></i><i></i><i></i><span>LOCKED</span></div>
+    <div class="hud-stat">
+      <span class="off">GNSS: OFF</span>
+      <span class="lk"><i></i>VISUAL NAV: LOCKED</span>
+    </div>
+  </div>
+  <div class="shell hero-inner">
+    <div class="hero-kicker"><i aria-hidden="true"></i>Votan Dynamics · Air defense · Brazil</div>
+    <h1>Autonomous flight where GPS cannot reach.</h1>
+    <p class="hero-sub">The VT-01 navigates with onboard computer vision. No satellite, no link, no ground infrastructure.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="vt-01.html">Explore the VT-01 <span class="arrow">→</span></a>
+      <a class="link-arrow" href="#investimento">Investment thesis <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="shell row">
+      <div class="cell"><small>Core product</small><b>VT-01</b></div>
+      <div class="cell"><small>Platforms</small><b>03 in development</b></div>
+      <div class="cell"><small>Navigation</small><b>Visual AI · no GNSS</b></div>
+      <div class="cell"><small>Capital</small><b>Seeking investors</b></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- Filosofia -->
+<section class="section" id="filosofia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">Our philosophy</div>
+      <h2>Sovereignty is seeing your own way.</h2>
+      <p>We believe true autonomy comes from its own eyes, not borrowed signals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Números -->
+<section class="numbers" id="numeros">
+  <div class="shell num-head reveal">
+    <div class="label">Field results</div>
+    <h2>Flight-tested. <span>No GPS.</span></h2>
+  </div>
+  <div class="shell row">
+    <div class="num reveal"><b><i class="n" data-to="0">0</i></b><h3>Fixes above 50 m</h3><p>In 1.035 frames</p></div>
+    <div class="num reveal"><b><i class="n" data-to="99">99</i><em>%</em></b><h3>Localized at 200 m</h3><p>93% at 500 m</p></div>
+    <div class="num reveal"><b><i class="n" data-to="1">1</i><span class="dash">–</span><i class="n" data-to="6">6</i><em>m</em></b><h3>Error returning without GPS</h3><p>Measured against the drone’s own GPS</p></div>
+    <div class="num reveal"><b><i class="n" data-to="88">88</i><em>%</em></b><h3>Localized at 200 m</h3><p>In search of 100 km²</p></div>
+  </div>
+  <div class="shell"><p class="numbers-note reveal">Real flights from 60 to 500 m · consumer-drone camera · offline processing · TRL 3. Errors measured against the drone’s own GPS.</p></div>
+</section>
+
+<!-- Platforms -->
+<section class="section" id="plataformas">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label">01 — Platforms</div>
+        <h2>Platforms built for the field, not the lab.</h2>
+      </div>
+      <div class="side">
+        <p>The VT-01 flies without GPS on Votan Autonomy Core. VT-02 and VT-03 remain in development, with computer vision, AI, and operator-in-the-loop.</p>
+        <a class="link-arrow" href="#contato" data-interest="Platforms">Talk about the platforms <span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="plats">
+      <a class="plat reveal" href="vt-01.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-01</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt01-480.webp 480w, ../midia/produto-vt01-720.webp 720w, ../midia/produto-vt01-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt01-1080.jpg" srcset="../midia/produto-vt01-720.jpg 720w, ../midia/produto-vt01-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-01, high-wing VTOL aircraft with four lift rotors, in studio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-01</h3>
+          <span class="role">Surveillance and reconnaissance</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+      <a class="plat reveal" href="vt-02.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-02</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt02-480.webp 480w, ../midia/produto-vt02-720.webp 720w, ../midia/produto-vt02-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt02-1080.jpg" srcset="../midia/produto-vt02-720.jpg 720w, ../midia/produto-vt02-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-02, anti-drone VTOL interceptor with conical fuselage and four rotors, in studio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-02</h3>
+          <span class="role">C-UAS interception · VTOL</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+      <a class="plat reveal" href="vt-03.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-03</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt03-480.webp 480w, ../midia/produto-vt03-720.webp 720w, ../midia/produto-vt03-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt03-1080.jpg" srcset="../midia/produto-vt03-720.jpg 720w, ../midia/produto-vt03-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-03, four-rotor multicopter with carbon-fiber structure, in studio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-03</h3>
+          <span class="role">Modular precision · 10K / 15K</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+    </div>
+    <p class="plat-note reveal">All platforms are in development. Performance data are project targets, not final specifications.</p>
+  </div>
+</section>
+
+<!-- Technology -->
+<section class="section" id="tecnologia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">02 — Technology</div>
+      <h2>The map is onboard.</h2>
+      <p>The camera recognizes terrain by comparing it with maps loaded before flight. The&nbsp;same computer-vision foundation is applied differently on each platform, according to its mission.</p>
+    </div>
+
+    <figure class="vision reveal" id="vision" aria-label="Illustration: camera imagery is compared with the onboard map to estimate aircraft position">
+      <div class="vz-panel vz-cam">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Nadir camera</span>
+        <span class="vz-tag r">Live</span>
+        <span class="vz-tag b" data-vz="cam">Keypoints</span>
+      </div>
+      <div class="vz-panel vz-map">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Onboard map · offline</span>
+        <span class="vz-tag r">N ↑</span>
+        <span class="vz-tag b" data-vz="map">Estimated position</span>
+        <div class="vz-lock" aria-hidden="true"><small>Estimated position</small><b><i></i>LOCKED</b></div>
+      </div>
+      <svg class="vz-over" aria-hidden="true"></svg>
+      <figcaption>Frame from a real test flight. The markings illustrate the principle of visual correlation.</figcaption>
+    </figure>
+
+    <div class="diagram reveal">
+      <svg viewBox="0 0 1200 210" role="img" aria-label="Visual-navigation flow: nadir camera, onboard visual correlation, and autopilot">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#8e9291"/>
+          </marker>
+        </defs>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2">
+          <text x="0" y="14">POSITION FLOW</text>
+          <text x="1200" y="14" text-anchor="end">NO RF EMISSION · PASSIVE</text>
+        </g>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1">
+          <line x1="0" y1="34" x2="1200" y2="34"/>
+          <line x1="300" y1="114" x2="412" y2="114" marker-end="url(#ar)"/>
+          <line x1="788" y1="114" x2="892" y2="114" marker-end="url(#ar)"/>
+        </g>
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
+          <rect class="fbox" x="0" y="64" width="300" height="100"/>
+          <rect class="fbox" x="420" y="64" width="360" height="100" stroke="rgba(242,102,28,.85)"/>
+          <rect class="fbox" x="900" y="64" width="300" height="100"/>
+        </g>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6">
+          <text class="fnum" x="20" y="88">01</text>
+          <text class="fnum" x="440" y="88">02</text>
+          <text class="fnum" x="920" y="88">03</text>
+        </g>
+        <g fill="#f4f3ef" font-family="General Sans, Inter, sans-serif" font-size="19">
+          <text x="20" y="114">Nadir camera</text>
+          <text x="440" y="114">Visual correlation</text>
+          <text x="920" y="114">Autopilot</text>
+        </g>
+        <g fill="#8e9291" font-family="Inter, sans-serif" font-size="11.5">
+          <text x="20" y="136">Daylight EO or thermal</text>
+          <text x="440" y="136">Ground features + offline maps</text>
+          <text x="440" y="152" fill="#c9c9c4">Position and confidence index</text>
+          <text x="920" y="136">Original avionics</text>
+        </g>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4">
+          <text x="350" y="106" text-anchor="middle">FRAMES</text>
+          <text x="844" y="106" text-anchor="middle">POSITION</text>
+          <text x="0" y="196">MAPS LOADED BEFORE FLIGHT</text>
+          <text x="1200" y="196" text-anchor="end">AMBIGUOUS FRAMES ARE DISCARDED</text>
+        </g>
+        <!-- linha de steps: desenhada pela rolagem (JS), cada no acende quando a linha chega -->
+        <g class="fline" aria-hidden="true">
+          <line x1="0" y1="179" x2="1200" y2="179" stroke="rgba(255,255,255,.1)"/>
+          <path d="M150 164V179M600 164V179M1050 164V179" stroke="rgba(255,255,255,.18)"/>
+          <line class="fdraw" x1="0" y1="179" x2="1200" y2="179" stroke="#f2661c" stroke-width="1.5"/>
+          <circle class="fnode" cx="150" cy="179" r="3.5"/>
+          <circle class="fnode" cx="600" cy="179" r="3.5"/>
+          <circle class="fnode" cx="1050" cy="179" r="3.5"/>
+        </g>
+      </svg>
+      <div class="flow-m">
+        <i class="fm-track" aria-hidden="true"></i><i class="fm-draw" aria-hidden="true"></i>
+        <div class="step"><small>01 — Sensor</small><b>Nadir camera</b><p>Continuous terrain capture in daylight EO or thermal.</p></div>
+        <div class="step"><small>02 — Onboard computer</small><b>Visual correlation</b><p>Compares imagery with offline maps and computes position with a confidence index.</p></div>
+        <div class="step"><small>03 — Flight control</small><b>Autopilot</b><p>Receives position like a standard navigation receiver, without changing avionics.</p></div>
+      </div>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar">
+        <small>01</small>
+        <h3>No external infrastructure</h3>
+        <p>Reference maps are loaded before takeoff. No step depends on satellite, cellular network, or a ground station.</p>
+      </div>
+      <div class="pillar">
+        <small>02</small>
+        <h3>Integrates like GNSS</h3>
+        <p>Position is output using standard autopilot protocols, enabling retrofit without rewriting avionics.</p>
+      </div>
+      <div class="pillar">
+        <small>03</small>
+        <h3>Knows when it does not know</h3>
+        <p>Every fix carries a confidence index. Ambiguous frames are silently discarded instead of propagating false position.</p>
+      </div>
+    </div>
+
+    <div class="compat reveal">
+      <span><b>Compatibility:</b> commercial flight controllers</span>
+      <span><b>Buses:</b> UART · CAN · Ethernet · Linux ARM64</span>
+    </div>
+  </div>
+</section>
+
+<!-- Investment -->
+<section class="section paper" id="investimento">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label plain">03 — Investment</div>
+        <h2>A defense thesis with software at the center.</h2>
+      </div>
+      <div class="side">
+        <p>Early-stage startup seeking capital to move the VT-01 from prototype to partnered operations. Two revenue streams: platforms and navigation-core licensing.</p>
+      </div>
+    </div>
+
+    <div class="invest-grid reveal">
+      <div class="invest">
+        <small>01 · Market</small>
+        <h3>Autonomy is the bottleneck</h3>
+        <p>Unmanned fleets depend on GNSS and open links. Low-cost jamming and spoofing defeat that dependency and create demand for passive, onboard navigation.</p>
+      </div>
+      <div class="invest">
+        <small>02 · Product and IP</small>
+        <h3>Proprietary software</h3>
+        <p>The computer-vision core is proprietary, onboard, and vendor-independent. It powers the VT-01 and can be licensed for third-party aircraft.</p>
+      </div>
+      <div class="invest">
+        <small>03 · Revenue model</small>
+        <h3>Platform + license</h3>
+        <p>Aircraft sales, core licensing for integrators, and support, training, and mission-map update contracts.</p>
+      </div>
+      <div class="invest">
+        <small>04 · Use of funds</small>
+        <h3>From prototype to field</h3>
+        <p>Engineering team, prototypes for all three platforms, test campaign, and preparation for certification and initial production.</p>
+      </div>
+    </div>
+
+    <div class="phases reveal">
+      <div class="phase">
+        <small>Phase 01</small>
+        <span class="stage now">In progress</span>
+        <h3>Simulation and core</h3>
+        <p>Visual-navigation core, map pipelines, and simulation validation.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 02</small>
+        <span class="stage now">In progress</span>
+        <h3>Prototypes</h3>
+        <p>Core integration with VT-01, VT-02 and VT-03 prototypes, and bench testing.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 03</small>
+        <span class="stage">Planned</span>
+        <h3>Test campaign</h3>
+        <p>Supervised flights and data collection under controlled conditions, with partners.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 04</small>
+        <span class="stage">Planned</span>
+        <h3>Pilots and production</h3>
+        <p>Assisted operations with partner institutions and preparation for initial production.</p>
+      </div>
+    </div>
+
+    <div class="ask reveal">
+      <p><b>We are seeking</b> strategic investors, test partners, and acceleration programs. Financial materials and test results available under NDA.</p>
+      <a class="btn ink" href="#contato">Talk to the team <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Applications -->
+<section class="section" id="aplicacoes">
+  <div class="shell">
+    <div class="apps-head reveal">
+      <div>
+        <div class="label">04 — Applications</div>
+        <h2>Where Votan operates.</h2>
+      </div>
+      <p class="mute" style="max-width:34ch;font-size:14px">Each mission uses the right aircraft. GPS-free navigation is specific to VT-01.</p>
+    </div>
+    <div class="app-list" id="apps"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label">Frequently asked questions</div>
+        <h2>Questions from investors and engineers.</h2>
+      </div>
+      <div class="side">
+        <p>Straight answers on technology, current stage, and business model. For details, talk to engineering.</p>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>How does VT-01 navigate without GPS?<span class="plus">+</span></summary>
+        <div class="a">A nadir camera captures terrain, and an onboard computer compares imagery with maps loaded before flight. Position is output in a standard navigation protocol without emitting radio frequency.</div>
+      </details>
+      <details>
+        <summary>Does it work at night or in bad weather?<span class="plus">+</span></summary>
+        <div class="a">The sensor can be daylight electro-optical or thermal. In low light, the thermal channel preserves visual correlation. Extreme conditions remain under test.</div>
+      </details>
+      <details>
+        <summary>Is it only for defense?<span class="plus">+</span></summary>
+        <div class="a">No. The platforms and VT-01 navigation core also serve public safety, critical infrastructure, environmental monitoring, and search and rescue.</div>
+      </details>
+      <details>
+        <summary>How does it integrate with existing aircraft?<span class="plus">+</span></summary>
+        <div class="a">The core delivers position like a GNSS receiver, enabling retrofit on aircraft with commercial flight controllers without rewriting avionics.</div>
+      </details>
+      <details>
+        <summary>What is the current stage of the program?<span class="plus">+</span></summary>
+        <div class="a">The navigation core has flown in real tests from 60 to 500 m (consumer-drone camera, offline processing), with results such as 99% of frames localized at 200 m. Platforms are in development at TRL 3: published results are real, and production values are targets to reach with partners.</div>
+      </details>
+      <details>
+        <summary>How does Votan generate revenue?<span class="plus">+</span></summary>
+        <div class="a">Platform sales, navigation-core licensing for integrators, and support, training, and mission-map update contracts.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="section" id="cta" style="border-bottom:0">
+  <div class="shell">
+    <div class="cta-band reveal">
+      <div class="label plain">Next step</div>
+      <h2>Building air sovereignty.</h2>
+      <p class="lead" style="max-width:56ch;margin:20px auto 0">We talk with investors, agencies, integrators, and acceleration programs. The next step is a conversation.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#contato">Talk to the team <span class="arrow">→</span></a>
+        <a class="btn" href="mailto:info@votandynamics.tech?subject=Deck%20Votan%20Dynamics">Request deck <span class="arrow">↗</span></a>
+      </div>
+      <a class="direct-link" href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contato" style="border-bottom:0">
+  <div class="shell contact">
+    <div class="reveal">
+      <div class="label">05 — Contact</div>
+      <h2>Talk to engineering.</h2>
+      <p class="lead" style="margin-top:22px;max-width:44ch">Organizations operating aerial systems, integrators, acceleration programs, and investors. The path is the same.</p>
+      <div class="direct">
+        <small>Direct channel</small>
+        <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+      </div>
+      <div class="steps">
+        <div><small>Step 01</small><p>Initial conversation and organizational context.</p></div>
+        <div><small>Step 02</small><p>Technical briefing on platforms and core.</p></div>
+        <div><small>Step 03</small><p>NDA and joint plan.</p></div>
+      </div>
+    </div>
+
+    <form id="f" class="reveal">
+      <div class="form-head"><span>Contact request</span><b>Direct response</b></div>
+      <div class="form-row">
+        <label>Name
+          <input id="fn" required autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Organization
+          <input id="fo" autocomplete="organization" placeholder="Company, agency, or fund">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Email
+          <input id="fe" type="email" required autocomplete="email" placeholder="name@organization.com">
+        </label>
+        <label>Interest
+          <select id="fi">
+            <option>VT-01 · ISR</option>
+            <option>VT-02 · C-UAS</option>
+            <option>VT-03 · SMRP</option>
+            <option>Votan Autonomy Core</option>
+            <option>Acceleration / Investment</option>
+            <option>Press</option>
+          </select>
+        </label>
+      </div>
+      <label>Message
+        <textarea id="fm" placeholder="Context, mission of interest, or partnership proposal."></textarea>
+      </label>
+      <button class="btn solid" type="submit" style="justify-self:start">Send message <span class="arrow">→</span></button>
+      <div id="ok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="foot">
+      <div class="foot-brand">
+        <a href="#topo" aria-label="Votan Dynamics — home">
+          <img src="../midia/votan_logo_completo_claro.png" alt="Votan Dynamics">
+        </a>
+        <p>Brazilian unmanned aerial systems and embedded autonomy startup for defense, security, and critical infrastructure.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Platforms</h4>
+        <ul>
+          <li><a href="vt-01.html">VT-01</a></li>
+          <li><a href="vt-02.html">VT-02 · C-UAS</a></li>
+          <li><a href="vt-03.html">VT-03 · SMRP</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#tecnologia">Technology</a></li>
+          <li><a href="#investimento">Investment</a></li>
+          <li><a href="#aplicacoes">Applications</a></li>
+          <li><a href="#contato">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a></li>
+          <li>Brazil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Votan Dynamics</span>
+      <span>Platforms in development · projected targets, not final specifications</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- Navigation ---------- */
+const topNav = document.getElementById('topNav');
+const progress = document.getElementById('progress');
+const menuBtn = document.getElementById('menuBtn');
+const drawer = document.getElementById('drawer');
+const autoHide = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastY = window.scrollY;
+const onScroll = () => {
+  const y = window.scrollY;
+  topNav.classList.toggle('scrolled', y > 24);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+  /* esconde so depois do hero curto e com folga de 8px, para nao piscar em micro-rolagens */
+  if (autoHide && Math.abs(y - lastY) > 8) {
+    topNav.classList.toggle('hide', y > lastY && y > 160 && !drawer.classList.contains('open') && !topNav.contains(document.activeElement));
+    lastY = y;
+  }
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+topNav.addEventListener('focusin', () => topNav.classList.remove('hide'));
+onScroll();
+const closeDrawer = () => {
+  drawer.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+  menuBtn.textContent = 'Menu';
+};
+menuBtn.addEventListener('click', () => {
+  const open = drawer.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+});
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+});
+document.addEventListener('click', e => {
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !menuBtn.contains(e.target)) closeDrawer();
+});
+
+const navLinks = [...document.querySelectorAll('.top .links a[href^="#"]')];
+const navSections = navLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = '#' + entry.target.id;
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+  });
+}, { rootMargin: '-42% 0px -52% 0px' });
+navSections.forEach(s => navObserver.observe(s));
+
+/* ---------- Pré-seleção de interesse ---------- */
+const interest = document.getElementById('fi');
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-interest]');
+  if (!link || !interest) return;
+  const wanted = link.dataset.interest.toLowerCase();
+  const opt = [...interest.options].find(o => wanted.includes(o.value.split(' ')[0].toLowerCase()));
+  if (opt) interest.value = opt.value;
+});
+
+/* ---------- Applications ---------- */
+const apps = [
+  ['Border patrol', 'Persistent coverage of extensive remote corridors, including under electromagnetic interference.', 'VT-01'],
+  ['Anti-drone defense', 'Protection of bases, convoys, and sensitive infrastructure against hostile threats.', 'VT-02'],
+  ['Modular precision employment', 'Tactical platform operated from a protected position, with payload and range configurations.', 'VT-03'],
+  ['Critical infrastructure', 'Autonomous patrols at power plants, ports, mines, and industrial facilities.', 'VT-01 · VT-02'],
+  ['Search and rescue', 'Operations in valleys, mountains, and dense forest where satellite signals degrade.', 'VT-01'],
+  ['Environmental monitoring', 'Continuous monitoring of large areas for fire hotspots and illegal incursions.', 'VT-01'],
+  ['Industrial inspection', 'Transmission lines, substations, and dams with strong electromagnetic interference.', 'Votan Autonomy Core'],
+  ['Mapping and reconnaissance', 'Terrain survey and reference-map updates for GPS-free operations.', 'Votan Autonomy Core']
+];
+const appsEl = document.getElementById('apps');
+if (appsEl) {
+  appsEl.innerHTML = apps.map((a, idx) =>
+    `<a class="app-row" href="#contato" data-interest="${a[2]}">
+      <span class="idx">${String(idx + 1).padStart(2, '0')}</span>
+      <h3>${a[0]}</h3>
+      <span class="sys">${a[2]} ↗</span>
+    </a>`
+  ).join('');
+}
+
+/* ---------- Formulário ---------- */
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = document.getElementById('fn').value.trim();
+  const org = document.getElementById('fo').value.trim();
+  const assunto = document.getElementById('fi').value;
+  const msg = document.getElementById('fm').value.trim();
+  const subject = encodeURIComponent(`[Votan] ${assunto}${org ? ' — ' + org : ''}`);
+  const body = encodeURIComponent(`Name: ${nome}\nOrganization: ${org || 'Not provided'}\nInterest: ${assunto}\n\n${msg}`);
+  document.getElementById('ok').innerHTML =
+    `Message prepared. <a href="mailto:info@votandynamics.tech?subject=${subject}&body=${body}">Open in your email client</a> or write to info@votandynamics.tech.`;
+});
+
+
+/* ---------- Números: contagem ---------- */
+const numSec = document.getElementById('numeros');
+const countEls = numSec.querySelectorAll('.n');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  countEls.forEach(el => { el.textContent = '0'; });
+  const countIo = new IntersectionObserver(([x]) => {
+    if (!x.isIntersecting) return;
+    countIo.disconnect();
+    const t0 = performance.now(), dur = 1600;
+    const tick = now => {
+      const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      countEls.forEach(el => { el.textContent = Math.round(el.dataset.to * e); });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: .4 });
+  countIo.observe(numSec.querySelector('.row'));
+}
+}
+</script>
+<script>
+/* ---------- Efeitos: rolagem suave, revelacao e parallax (a abertura vive no script da cabeca) ----------
+   Bloco proprio: se o script principal falhar, estes efeitos seguem de pe (e, sem JS, o conteudo ja esta visivel). */
+{
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Revelacao ao rolar: fade + leve subida; titulos e itens de grade em cascata */
+document.querySelectorAll('.app-list').forEach(el => el.classList.add('reveal'));
+document.querySelectorAll('.pillars, .invest-grid, .phases, .app-list, .faq').forEach(grid =>
+  [...grid.children].forEach((c, i) => { c.classList.add('rise'); c.style.setProperty('--i', i); }));
+const io = new IntersectionObserver(entries => entries.forEach(x => {
+  if (x.isIntersecting) {
+    x.target.classList.add('in');
+    io.unobserve(x.target);
+  }
+}), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+if (!reduce) {
+  /* Parallax leve nas fotos dos cards (translate em px, sem reflow) */
+  const imgs = [...document.querySelectorAll('.plat-img img')];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight;
+    imgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      img.style.setProperty('--py', (p * -14).toFixed(1) + 'px');
+    });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  /* Linha de steps do fluxo: desenhada pela rolagem, cada step acende quando a linha chega nela */
+  const flow = document.querySelector('.diagram');
+  if (flow) {
+    const draw = flow.querySelector('.fdraw');
+    const mDraw = flow.querySelector('.fm-draw');
+    const mTrack = flow.querySelector('.fm-track');
+    const svgSteps = [0, 1, 2].map(k => ['.fbox', '.fnum', '.fnode'].map(c => flow.querySelectorAll('svg ' + c)[k]));
+    const mSteps = [...flow.querySelectorAll('.flow-m .step')];
+    flow.classList.add('flow-on');
+    const drawFlow = () => {
+      const r = flow.getBoundingClientRect(), vh = innerHeight;
+      /* 0 quando o topo do bloco entra a 85% da tela, 1 quando o fim dele passa de 45% */
+      const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .4)));
+      if (getComputedStyle(draw.ownerSVGElement).display !== 'none') {
+        draw.setAttribute('x2', (p * 1200).toFixed(1));
+        [.125, .5, .875].forEach((t, k) => svgSteps[k].forEach(el => el.classList.toggle('lit', p >= t)));
+      } else {
+        const len = mSteps[mSteps.length - 1].offsetTop;
+        mTrack.style.bottom = mDraw.style.bottom = 'auto';
+        mTrack.style.height = mDraw.style.height = len + 'px';
+        mDraw.style.transform = 'scaleY(' + p.toFixed(3) + ')';
+        mSteps.forEach(st => st.classList.toggle('lit', p > 0 && p * len >= st.offsetTop * .94));
+      }
+    };
+    let fq = false;
+    addEventListener('scroll', () => { if (!fq) { fq = true; requestAnimationFrame(() => { fq = false; drawFlow(); }); } }, { passive: true });
+    addEventListener('resize', drawFlow);
+    drawFlow();
+  }
+
+  /* Brilho dos cards segue o cursor */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.plat').forEach(card => card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    }));
+  }
+
+  /* Rolagem suave nos links internos: easing proprio, compensa o header fixo.
+     A rolagem por roda/trackpad continua nativa (inercia do Mac intacta). */
+  const nav = document.getElementById('topNav');
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); root.style.scrollBehavior = ''; };
+  const glide = y => {
+    stop();
+    const from = scrollY, dist = y - from;
+    if (Math.abs(dist) < 2) return;
+    const dur = Math.min(1200, Math.max(550, Math.abs(dist) * .4));
+    const t0 = performance.now();
+    root.style.scrollBehavior = 'auto';
+    const step = now => {
+      const k = Math.min((now - t0) / dur, 1);
+      scrollTo(0, from + dist * ease(k));
+      if (k < 1) raf = requestAnimationFrame(step); else stop();
+    };
+    raf = requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const id = a.getAttribute('href');
+    const target = id.length > 1 ? document.getElementById(decodeURIComponent(id.slice(1))) : null;
+    if (!target) return;
+    e.preventDefault();
+    const max = root.scrollHeight - innerHeight;
+    glide(Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - (id === '#topo' ? 0 : nav.offsetHeight))));
+    history.pushState(null, '', id);
+  });
+}
+}
+</script>
+<script>
+/* ---------- Visao da maquina: camera x mapa embarcado ----------
+   Os pontos-chave sao detectados de verdade no quadro (Shi-Tomasi simples); a pegada no mapa
+   sai da mesma geometria que gera a vista da camera, entao as linhas ligam pontos correspondentes. */
+{
+const vz = document.getElementById('vision');
+if (vz) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const camP = vz.querySelector('.vz-cam'), mapP = vz.querySelector('.vz-map');
+  const cam = camP.querySelector('canvas'), map = mapP.querySelector('canvas');
+  const over = vz.querySelector('.vz-over'), lock = vz.querySelector('.vz-lock');
+  const tagCam = vz.querySelector('[data-vz="cam"]'), tagMap = vz.querySelector('[data-vz="map"]');
+  const NS = 'http://www.w3.org/2000/svg';
+  /* imagem 1600x900: o mapa mostra a faixa central 1200x900 (norte para cima);
+     a camera ve uma pegada de 500x375 px da mesma imagem, girada conforme o rumo (graus) */
+  const MX0 = 200, MW = 1200, FW = 500;
+  const poses = [[600, 350, -16], [800, 470, 9], [990, 360, -22], [840, 600, 14], [580, 560, -6]];
+  const kps = [], visited = [0];
+  let pose = 0, img = null, timers = [], running = false, paused = false;
+
+  const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const fit = c => {
+    const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+    return [r.width, r.height, d];
+  };
+  const camToImg = (u, v, W, H, p) => {
+    const s = FW / W, a = p[2] * Math.PI / 180, x = (u - W / 2) * s, y = (v - H / 2) * s;
+    return [p[0] + x * Math.cos(a) - y * Math.sin(a), p[1] + x * Math.sin(a) + y * Math.cos(a)];
+  };
+  const drawMap = () => {
+    const [W, , d] = fit(map), k = d * W / MW;
+    map.getContext('2d').setTransform(k, 0, 0, k, -MX0 * k, 0);
+    map.getContext('2d').drawImage(img, 0, 0);
+  };
+  const drawCam = p => {
+    const [W, H, d] = fit(cam), g = cam.getContext('2d'), k = W / FW;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.translate(W / 2, H / 2); g.scale(k, k); g.rotate(-p[2] * Math.PI / 180); g.translate(-p[0], -p[1]);
+    g.drawImage(img, 0, 0);
+  };
+  const detect = () => {
+    const w = 160, h = 120, o = document.createElement('canvas');
+    o.width = w; o.height = h;
+    const g = o.getContext('2d', { willReadFrequently: true });
+    g.drawImage(cam, 0, 0, w, h);
+    let px;
+    try { px = g.getImageData(0, 0, w, h).data; } catch (e) {
+      /* canvas bloqueado (ex.: aberto via file://): grade pseudoaleatoria */
+      return Array.from({ length: 22 }, (_, i) => [.12 + ((i * 37) % 76) / 100, .2 + ((i * 53) % 60) / 100]);
+    }
+    const L = new Float32Array(w * h), S = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) L[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      let xx = 0, yy = 0, xy = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        const q = (y + j) * w + x + i, gx = L[q + 1] - L[q - 1], gy = L[q + w] - L[q - w];
+        xx += gx * gx; yy += gy * gy; xy += gx * gy;
+      }
+      S[y * w + x] = (xx + yy) / 2 - Math.sqrt(((xx - yy) / 2) ** 2 + xy * xy);
+    }
+    /* fora das faixas dos rotulos (topo/base), ate 2 pontos por celula de uma grade 5x3
+       (espalha pelo quadro em vez de concentrar na mata) e espacamento minimo entre pontos */
+    const cand = [];
+    for (let y = 18; y < h - 20; y++) for (let x = 8; x < w - 8; x++) if (S[y * w + x] > 0) cand.push([S[y * w + x], x, y]);
+    cand.sort((a, b) => b[0] - a[0]);
+    const pts = [], cell = {};
+    for (const [, x, y] of cand) {
+      const c = Math.min(4, Math.floor((x - 8) / 28.8)) + 5 * Math.min(2, Math.floor((y - 18) / 27.3));
+      if ((cell[c] || 0) >= 2 || !pts.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 > 120)) continue;
+      cell[c] = (cell[c] || 0) + 1;
+      pts.push([x, y]);
+      if (pts.length >= 26) break;
+    }
+    /* aparecem em varredura, da esquerda para a direita */
+    return pts.sort((p, q) => p[0] - q[0]).map(([x, y]) => [x / w, y / h]);
+  };
+
+  const build = () => {
+    const vr = vz.getBoundingClientRect(), cr = cam.getBoundingClientRect(), mr = map.getBoundingClientRect();
+    const cx = cr.left - vr.left, cy = cr.top - vr.top, mx = mr.left - vr.left, my = mr.top - vr.top;
+    const toMap = (u, v, p = poses[pose]) => {
+      const [X, Y] = camToImg(u, v, cr.width, cr.height, p), k = mr.width / MW;
+      return [mx + (X - MX0) * k, my + Y * k];
+    };
+    over.setAttribute('viewBox', `0 0 ${vr.width.toFixed(1)} ${vr.height.toFixed(1)}`);
+    over.textContent = '';
+    const gTrail = el('g', {}), gMain = el('g', {});
+    /* rastro das posicoes anteriores no mapa */
+    const trail = visited.map(i => toMap(cr.width / 2, cr.height / 2, poses[i]));
+    if (trail.length > 1) gTrail.append(el('polyline', { class: 'vz-trail', points: trail.map(t => t.map(n => n.toFixed(1)).join(',')).join(' ') }));
+    trail.slice(0, -1).forEach(([a, b]) => gTrail.append(el('circle', { class: 'vz-tr', cx: a, cy: b, r: 2 })));
+    kps[pose].forEach(([nu, nv], i) => {
+      const u = nu * cr.width, v = nv * cr.height, X = cx + u, Y = cy + v;
+      gMain.append(el('rect', { class: 'vz-kp', x: (X - 3).toFixed(1), y: (Y - 3).toFixed(1), width: 6, height: 6, style: `--d:${(.2 + i * .045).toFixed(2)}s` }));
+      if (i % 2) return;
+      const [M, N] = toMap(u, v), d = 1.3 + i * .055;
+      gMain.append(el('line', { class: 'vz-ln', x1: X.toFixed(1), y1: Y.toFixed(1), x2: M.toFixed(1), y2: N.toFixed(1), style: `--len:${Math.hypot(M - X, N - Y).toFixed(1)};--d:${d.toFixed(2)}s` }));
+      gMain.append(el('circle', { class: 'vz-mp', cx: M.toFixed(1), cy: N.toFixed(1), r: 2.2, style: `--d:${(d + .55).toFixed(2)}s` }));
+    });
+    const fp = [[0, 0], [cr.width, 0], [cr.width, cr.height], [0, cr.height]].map(([u, v]) => toMap(u, v));
+    gMain.append(el('polygon', { class: 'vz-fp', points: fp.map(t => t.map(n => n.toFixed(1)).join(',')).join(' ') }));
+    const [RX, RY] = toMap(cr.width / 2, cr.height / 2), r = 15, b = 6;
+    gMain.append(el('path', { class: 'vz-rt', d: `M${RX - r} ${RY - r + b}V${RY - r}H${RX - r + b}M${RX + r - b} ${RY - r}H${RX + r}V${RY - r + b}M${RX + r} ${RY + r - b}V${RY + r}H${RX + r - b}M${RX - r + b} ${RY + r}H${RX - r}V${RY + r - b}M${RX - 5} ${RY}H${RX + 5}M${RX} ${RY - 5}V${RY + 5}` }));
+    over.append(gTrail, gMain);
+    /* rotulo ao lado da mira, sem sair do painel */
+    lock.style.left = '0px'; lock.style.top = '0px';
+    const lw = lock.offsetWidth, lh = lock.offsetHeight;
+    let lx = RX - mx + r + 10;
+    if (lx + lw > mr.width - 8) lx = RX - mx - r - 10 - lw;
+    const ly = Math.min(Math.max(RY - my - r - 6, 36), mr.height - lh - 40);
+    lock.style.left = lx.toFixed(0) + 'px'; lock.style.top = ly.toFixed(0) + 'px';
+  };
+
+  const status = (cam, map, hot) => {
+    tagCam.textContent = cam; tagMap.textContent = map;
+    tagCam.classList.toggle('hot', hot === 'cam'); tagMap.classList.toggle('hot', hot === 'map');
+  };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const next = () => {
+    over.classList.add('out'); vz.classList.add('out'); camP.classList.add('swap');
+    later(() => {
+      pose = (pose + 1) % poses.length;
+      visited.push(pose); if (visited.length > 4) visited.shift();
+      drawCam(poses[pose]);
+      if (!kps[pose]) kps[pose] = detect();
+      camP.classList.remove('swap');
+      cycle();
+    }, 550);
+  };
+  const cycle = () => {
+    timers.forEach(clearTimeout); timers = [];
+    vz.classList.remove('vz-anim', 'out'); over.classList.remove('out');
+    build();
+    void vz.offsetWidth; /* reinicia as animacoes CSS do rotulo */
+    vz.classList.add('vz-anim');
+    status('Keypoints · detecting', 'Finding matches', 'cam');
+    later(() => status('Keypoints', 'Correlating'), 1400);
+    later(() => status('Keypoints', 'Estimated position · locked', 'map'), 4200);
+    later(() => { if (running) next(); else paused = true; }, 8200);
+  };
+  const settle = () => { vz.classList.remove('vz-anim', 'out'); over.classList.remove('out'); build(); status('Keypoints', 'Estimated position · locked', 'map'); };
+
+  const start = () => {
+    drawMap(); drawCam(poses[pose]); kps[pose] = detect();
+    if (reduce) return settle();
+    cycle();
+  };
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    img = new Image();
+    img.decoding = 'async';
+    img.onload = start;
+    img.src = '../midia/visao-voo.webp';
+  }, { rootMargin: '300px 0px' });
+  near.observe(vz);
+  if (!reduce) new IntersectionObserver(([e]) => {
+    running = e.isIntersecting;
+    if (running && paused) { paused = false; next(); }
+  }, { threshold: .2 }).observe(vz);
+  let rz = 0, lastW = innerWidth;
+  addEventListener('resize', () => {
+    if (!img || !img.complete || innerWidth === lastW) return;
+    clearTimeout(rz);
+    rz = setTimeout(() => { lastW = innerWidth; drawMap(); drawCam(poses[pose]); settle(); }, 150);
+  });
+}
+}
+</script>
+<script>
+/* ---------- Hero: video do voo real + HUD ----------
+   O loop (13 s) sai do trecho 48,2-62,7 s do voo de 11/10/2026: 0-11,5 s = fonte 49,7-61,2 s e os
+   ultimos 1,5 s fundem 61,2-62,7 s com 48,2-49,7 s (por isso nao ha pulo). ALTura relativa e
+   velocidades vem da telemetria DJI gravada no video (1 Hz); o rumo (160 graus) e o curso medio
+   no solo pelo GPS do mesmo trecho. Coordenadas nao sao mostradas. */
+{
+const hero = document.getElementById('topo');
+const hud = document.getElementById('hud');
+const video = document.getElementById('heroVideo');
+if (hero && hud && video) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
+
+  /* telemetria por segundo da fonte (48..63): altura relativa (m), vel. horizontal (m/s); vel. vertical foi 0,0 */
+  const T0 = 48, H = [375.5, 375.5, 375.4, 375.3, 375.3, 375.3, 375.3, 375.2, 375.2, 375.1, 375.2, 375.2, 375.3, 375.3, 375.3, 375.2];
+  const HS = [9.48, 9.72, 9.77, 9.86, 9.95, 9.9, 9.99, 9.92, 9.97, 9.94, 10.0, 9.96, 10.02, 9.99, 9.99, 9.9];
+  const at = (arr, s) => { const x = Math.min(arr.length - 1.001, Math.max(0, s - T0 - .5)); const i = Math.floor(x); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+  const sample = (arr, t) => {
+    const a = at(arr, 49.7 + Math.min(t, 13));
+    if (t < 11.5) return a;
+    const w = (t - 11.5) / 1.5;
+    return a * (1 - w) + at(arr, 48.2 + t - 11.5) * w;
+  };
+
+  /* regua de rumo: 135-185 graus, centro 160 */
+  const ruler = hud.querySelector('.hud-ruler');
+  for (let d = 135; d <= 185; d += 5) {
+    const x = 200 + (d - 160) * 7.6, big = d % 10 === 0;
+    ruler.append(el('line', { x1: x, x2: x, y1: big ? 16 : 20, y2: 26 }));
+    if (big) { const t = el('text', { x, y: 11, 'text-anchor': 'middle' }); t.textContent = String(d).padStart(3, '0'); ruler.append(t); }
+  }
+  ruler.append(el('path', { d: 'M10 26 H390' }), el('path', { class: 'caret', d: 'M200 29 l-4 -5 h8 z' }));
+
+  /* escada de altitude: 1 risco por metro, rotulo a cada 5 m; 20 px por metro, centro = 375 m */
+  const lad = hud.querySelector('.hud-alt .lad');
+  const g = el('g', {});
+  for (let m = 360; m <= 390; m++) {
+    const y = 150 - (m - 375) * 20, big = m % 5 === 0;
+    g.append(el('line', { x1: 0, x2: big ? 20 : 10, y1: y, y2: y }));
+    if (big) { const t = el('text', { x: 27, y: y + 3 }); t.textContent = m; g.append(t); }
+  }
+  lad.append(g);
+
+  const out = {};
+  hud.querySelectorAll('[data-hud]').forEach(n => { out[n.dataset.hud] = n; });
+  const last = {};
+  const put = (k, v) => { if (out[k] && last[k] !== v) { out[k].textContent = v; last[k] = v; } };
+  const paint = t => {
+    const h = sample(H, t), hs = sample(HS, t);
+    const hTxt = h.toFixed(1), sTxt = hs.toFixed(1);
+    put('alt', hTxt); put('alt2', hTxt); put('alt3', hTxt); put('hs', sTxt); put('hs2', sTxt);
+    g.setAttribute('transform', 'translate(0 ' + ((h - 375) * 20).toFixed(2) + ')');
+  };
+  paint(0);
+
+  /* a faixa de rodape do hero muda de altura (2 linhas no celular): o HUD se apoia nela */
+  const foot = hero.querySelector('.hero-foot');
+  const fit = () => hud.style.setProperty('--foot', foot.offsetHeight + 'px');
+  fit();
+  addEventListener('resize', fit, { passive: true });
+
+  /* pontos-chave e trava: so nas faixas laterais (o centro e do texto); derivam com o terreno,
+     ~0,6% da largura e ~2,2% da altura por segundo (fluxo medido no proprio video) */
+  const pts = hud.querySelector('.hud-pts'), lock = hud.querySelector('.hud-lock');
+  const live = [];
+  let lockAt = null, lockT = 0;
+  const box = () => hud.getBoundingClientRect();
+  /* nada do HUD pousa sobre texto: areas proibidas = titulo, subtitulo, botoes, kicker,
+     os rotulos do proprio HUD (GNSS/nav visual, regua, telemetria, leitura de altitude) e a faixa de rodape; ocultos (display:none) nao contam */
+  const keepOut = [...hero.querySelectorAll('.hero-kicker, .hero h1, .hero-sub, .hero-cta > *, .hud-stat > *, .hud-hdg, .hud-tel, .hud-alt-rd, .hero-foot')];
+  const clear = (x, y, dx, dy, pad) => {
+    const b = box();
+    return keepOut.every(e => {
+      const r = e.getBoundingClientRect();
+      if (!r.width || !r.height) return true;
+      const L = r.left - b.left - pad, T = r.top - b.top - pad;
+      return Math.max(x, x + dx) < L || Math.min(x, x + dx) > L + r.width + 2 * pad || Math.max(y, y + dy) < T || Math.min(y, y + dy) > T + r.height + 2 * pad;
+    });
+  };
+  const spawn = now => {
+    const b = box(), life = 1400 + Math.random() * 1300;
+    let x, y, ok = false;
+    for (let k = 0; k < 8 && !ok; k++) {
+      const side = Math.random() < .5;
+      x = (side ? .05 + Math.random() * .16 : .79 + Math.random() * .16) * b.width;
+      y = (.24 + Math.random() * .5) * b.height;
+      /* confere o caminho todo da deriva durante a vida do ponto */
+      ok = clear(x, y, .006 * b.width * life / 1000, .022 * b.height * life / 1000, 10);
+    }
+    if (!ok) return;
+    const k = el('rect', { class: 'kp', width: 7, height: 7, x: -3.5, y: -3.5, opacity: 0 });
+    pts.append(k);
+    live.push({ k, x, y, born: now, life });
+  };
+  const placeLock = now => {
+    const b = box();
+    for (let k = 0; k < 8; k++) {
+      lockAt = { x: (.77 + Math.random() * .07) * b.width, y: (.58 + Math.random() * .13) * b.height };
+      if (clear(lockAt.x - 40, lockAt.y - 40, 80 + .006 * b.width * 3.6 + 90, 80 + .022 * b.height * 3.6, 6)) break;
+    }
+    lockT = now;
+    lock.classList.remove('lock');
+    lock.style.opacity = 1;
+  };
+  let prev = 0, nextSpawn = 0, lines = [];
+  const frame = now => {
+    const dt = prev ? Math.min(.1, (now - prev) / 1000) : 0;
+    prev = now;
+    const b = box();
+    const vx = .006 * b.width * dt, vy = .022 * b.height * dt;
+    paint(video.currentTime || 0);
+    if (now > nextSpawn && live.length < (b.width < 720 ? 5 : 11)) { spawn(now); nextSpawn = now + 140 + Math.random() * 260; }
+    for (let i = live.length - 1; i >= 0; i--) {
+      const p = live[i], age = now - p.born;
+      p.x += vx; p.y += vy;
+      p.k.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      p.k.setAttribute('opacity', age < 250 ? '.9' : age > p.life ? '0' : '.75');
+      if (age > p.life + 500) { p.k.remove(); live.splice(i, 1); }
+    }
+    /* a mira (e suas linhas) so existe onde o CSS a mostra: nao no celular nem deitado */
+    if (lock.offsetWidth) {
+      if (!lockAt || now - lockT > 3600) placeLock(now);
+      lockAt.x += vx; lockAt.y += vy;
+      lock.style.transform = 'translate(' + lockAt.x.toFixed(1) + 'px,' + lockAt.y.toFixed(1) + 'px)';
+      const locked = now - lockT > 900;
+      if (locked && !lock.classList.contains('lock')) {
+        lock.classList.add('lock');
+        /* linhas de correspondencia: dos pontos vivos da mesma faixa ate a mira travada */
+        lines = live.filter(p => p.x > b.width * .6 && Math.hypot(p.x - lockAt.x, p.y - lockAt.y) < 340).slice(0, 4).map(p => {
+          const l = el('line', { class: 'ln', x1: p.x, y1: p.y, x2: lockAt.x, y2: lockAt.y, opacity: 1 });
+          pts.prepend(l);
+          return { l, p };
+        });
+      }
+      lines.forEach(o => { o.l.setAttribute('x1', o.p.x); o.l.setAttribute('y1', o.p.y); o.l.setAttribute('x2', lockAt.x); o.l.setAttribute('y2', lockAt.y); });
+      if (now - lockT > 2900) { lock.style.opacity = 0; lines.forEach(o => o.l.setAttribute('opacity', 0)); }
+      if (now - lockT > 3500) { lines.forEach(o => o.l.remove()); lines = []; }
+    }
+    if (running) raf = requestAnimationFrame(frame);
+  };
+
+  let running = false, raf = 0, visible = true;
+  const start = () => {
+    if (running || reduce || !visible || document.hidden) return;
+    running = true; prev = 0;
+    video.play().catch(() => {});
+    raf = requestAnimationFrame(frame);
+  };
+  const stop = () => { running = false; cancelAnimationFrame(raf); video.pause(); };
+
+  if (reduce) {
+    /* quadro parado: poster, numeros do primeiro instante e a mira ja travada, sem movimento */
+    const b = box();
+    if (b.width >= 720) {
+      lock.classList.add('lock');
+      lock.style.transform = 'translate(' + (b.width * .84).toFixed(0) + 'px,' + (b.height * .62).toFixed(0) + 'px)';
+    }
+    hud.classList.add('on');
+  } else {
+    lock.style.opacity = 0;
+    video.preload = 'auto';
+    votanGate.then(() => hud.classList.add('on'));
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
+  }
+}
+}
+</script>
+<script>
+/* Titulos grandes: palavra por palavra sob mascara, uma vez ao entrar na tela */
+{
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const wrap = (node, words) => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return wrap(n, words);
+    if (n.nodeType !== 3) return;
+    const frag = document.createDocumentFragment();
+    /* so espaco comum separa palavras: &nbsp; continua colando */
+    n.textContent.split(/([ \t\n\r]+)/).forEach(t => {
+      if (!t) return;
+      if (!t.trim()) return frag.append(t);
+      const w = document.createElement('span');
+      const i = document.createElement('span');
+      w.className = 'w';
+      i.textContent = t;
+      w.append(i);
+      words.push(i);
+      frag.append(w);
+    });
+    n.replaceWith(frag);
+  });
+  /* na 1a visita da home o titulo do hero espera o portao abrir */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    (e.target.tagName === 'H1' ? votanGate : Promise.resolve()).then(() => e.target.classList.add('on'));
+  }), { threshold: .2 });
+  document.querySelectorAll('h1, h2').forEach(h => {
+    const label = h.textContent.replace(/\s+/g, ' ').trim();
+    const words = [];
+    wrap(h, words);
+    h.setAttribute('aria-label', label);
+    h.querySelectorAll('.w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+    const base = h.tagName === 'H1' ? 120 : 60;
+    words.forEach((s, k) => { s.style.transitionDelay = base + Math.min(k, 14) * 65 + 'ms'; });
+    h.classList.add('split');
+    io.observe(h);
+  });
+}
+}
+</script>
+</body>
+</html>
