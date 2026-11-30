@@ -789,6 +789,10 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 .flow-on .flow-m .step small { color: var(--mute); }
 .flow-on .flow-m .step.lit::before { background: var(--acc); transform: scale(1.15); }
 .flow-on .flow-m .step.lit small { color: var(--acc); }
+/* celular deitado: o texto do hero ocupa a tela toda; o HUD fica so com cantos, regua e pontos-chave */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud-tel, .hud-alt, .hud-alt-rd, .hud-lock, .hud-stat, .hud-hdg .rd { display: none; }
+}
 @media (max-width: 380px) {
   .top { height: 56px; }
   .brand img { height: 18px; }
@@ -897,7 +901,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 <header class="hero" id="topo">
   <div class="hero-media">
     <video id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" poster="midia/hero-hud-poster.webp" aria-hidden="true">
-      <source src="midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px), (max-height: 500px)">
       <source src="midia/hero-hud.webm" type="video/webm">
       <source src="midia/hero-hud.mp4" type="video/mp4">
     </video>
@@ -1866,17 +1870,36 @@ if (hero && hud && video) {
   const live = [];
   let lockAt = null, lockT = 0;
   const box = () => hud.getBoundingClientRect();
+  /* nada do HUD pousa sobre o texto do hero: areas proibidas = titulo, subtitulo, botoes, kicker */
+  const keepOut = [...hero.querySelectorAll('.hero-kicker, .hero h1, .hero-sub, .hero-cta > *')];
+  const clear = (x, y, dx, dy, pad) => {
+    const b = box();
+    return keepOut.every(e => {
+      const r = e.getBoundingClientRect(), L = r.left - b.left - pad, T = r.top - b.top - pad;
+      return Math.max(x, x + dx) < L || Math.min(x, x + dx) > L + r.width + 2 * pad || Math.max(y, y + dy) < T || Math.min(y, y + dy) > T + r.height + 2 * pad;
+    });
+  };
   const spawn = now => {
-    const b = box(), side = Math.random() < .5;
-    const x = (side ? .05 + Math.random() * .16 : .79 + Math.random() * .16) * b.width;
-    const y = (.24 + Math.random() * .5) * b.height;
+    const b = box(), life = 1400 + Math.random() * 1300;
+    let x, y, ok = false;
+    for (let k = 0; k < 8 && !ok; k++) {
+      const side = Math.random() < .5;
+      x = (side ? .05 + Math.random() * .16 : .79 + Math.random() * .16) * b.width;
+      y = (.24 + Math.random() * .5) * b.height;
+      /* confere o caminho todo da deriva durante a vida do ponto */
+      ok = clear(x, y, .006 * b.width * life / 1000, .022 * b.height * life / 1000, 10);
+    }
+    if (!ok) return;
     const k = el('rect', { class: 'kp', width: 7, height: 7, x: -3.5, y: -3.5, opacity: 0 });
     pts.append(k);
-    live.push({ k, x, y, born: now, life: 1400 + Math.random() * 1300 });
+    live.push({ k, x, y, born: now, life });
   };
   const placeLock = now => {
     const b = box();
-    lockAt = { x: (.77 + Math.random() * .07) * b.width, y: (.58 + Math.random() * .13) * b.height };
+    for (let k = 0; k < 8; k++) {
+      lockAt = { x: (.77 + Math.random() * .07) * b.width, y: (.58 + Math.random() * .13) * b.height };
+      if (clear(lockAt.x - 40, lockAt.y - 40, 80 + .006 * b.width * 3.6 + 90, 80 + .022 * b.height * 3.6, 6)) break;
+    }
     lockT = now;
     lock.classList.remove('lock');
     lock.style.opacity = 1;
@@ -1896,7 +1919,8 @@ if (hero && hud && video) {
       p.k.setAttribute('opacity', age < 250 ? '.9' : age > p.life ? '0' : '.75');
       if (age > p.life + 500) { p.k.remove(); live.splice(i, 1); }
     }
-    if (b.width >= 720) {
+    /* a mira (e suas linhas) so existe onde o CSS a mostra: nao no celular nem deitado */
+    if (lock.offsetWidth) {
       if (!lockAt || now - lockT > 3600) placeLock(now);
       lockAt.x += vx; lockAt.y += vy;
       lock.style.transform = 'translate(' + lockAt.x.toFixed(1) + 'px,' + lockAt.y.toFixed(1) + 'px)';
