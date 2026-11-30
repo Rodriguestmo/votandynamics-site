@@ -812,7 +812,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
         </g>
         <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4">
           <text x="350" y="106" text-anchor="middle">QUADROS</text>
-          <text x="844" y="106" text-anchor="middle">GNSS / NMEA</text>
+          <text x="844" y="106" text-anchor="middle">POSIÇÃO</text>
           <text x="0" y="196">MAPAS CARREGADOS PRÉ-VOO</text>
           <text x="1200" y="196" text-anchor="end">QUADROS AMBÍGUOS SÃO DESCARTADOS</text>
         </g>
@@ -820,7 +820,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       <div class="flow-m">
         <div class="step"><small>01 — Sensor</small><b>Câmera nadir</b><p>Captura contínua do terreno, em EO diurno ou térmico.</p></div>
         <div class="step"><small>02 — Computador embarcado</small><b>Correlação visual</b><p>Compara a imagem com mapas offline e calcula posição com índice de confiança.</p></div>
-        <div class="step"><small>03 — Controle de voo</small><b>Piloto automático</b><p>Recebe a posição em GNSS / MAVLink padrão, sem alterar a aviônica.</p></div>
+        <div class="step"><small>03 — Controle de voo</small><b>Piloto automático</b><p>Recebe a posição como um receptor de navegação padrão, sem alterar a aviônica.</p></div>
       </div>
     </div>
 
@@ -843,7 +843,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
     </div>
 
     <div class="compat reveal">
-      <span><b>Compatibilidade:</b> PX4 · ArduPilot · MAVLink 2 · NMEA-0183</span>
+      <span><b>Compatibilidade:</b> controladoras de voo de mercado</span>
       <span><b>Barramentos:</b> UART · CAN · Ethernet · Linux ARM64</span>
     </div>
   </div>
@@ -948,7 +948,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
     <div class="faq reveal">
       <details>
         <summary>Como a VT-01 navega sem GPS?<span class="plus">+</span></summary>
-        <div class="a">Uma câmera nadir captura o terreno, e um computador de bordo compara a imagem com mapas carregados antes do voo. A posição sai nos protocolos padrão (MAVLink / NMEA), sem emitir radiofrequência.</div>
+        <div class="a">Uma câmera nadir captura o terreno, e um computador de bordo compara a imagem com mapas carregados antes do voo. A posição sai em protocolo padrão de navegação, sem emitir radiofrequência.</div>
       </details>
       <details>
         <summary>Funciona à noite ou com mau tempo?<span class="plus">+</span></summary>
@@ -960,7 +960,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
       </details>
       <details>
         <summary>Como integra com aeronaves que já existem?<span class="plus">+</span></summary>
-        <div class="a">O núcleo entrega a posição como um receptor GNSS (MAVLink 2 / NMEA-0183), permitindo retrofit em aeronaves com PX4 ou ArduPilot sem reescrever a aviônica.</div>
+        <div class="a">O núcleo entrega a posição como um receptor GNSS, permitindo retrofit em aeronaves com controladoras de voo de mercado sem reescrever a aviônica.</div>
       </details>
       <details>
         <summary>Qual é o estágio atual do programa?<span class="plus">+</span></summary>
