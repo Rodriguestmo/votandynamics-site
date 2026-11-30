@@ -10,6 +10,8 @@
 <meta property="og:description" content="Brazilian startup building uncrewed aerial systems. The VT-01 navigates by computer vision, with no reliance on GPS. Built for the field.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://votandynamics.tech/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:image" content="https://votandynamics.tech/midia/og-votan.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -20,6 +22,11 @@
 <meta name="twitter:description" content="Brazilian startup building uncrewed aerial systems. The VT-01 navigates by computer vision, with no reliance on GPS. Built for the field.">
 <meta name="twitter:image" content="https://votandynamics.tech/midia/og-votan.jpg">
 <meta name="twitter:image:alt" content="Votan Dynamics logo over a black-and-white aerial image. Votan Dynamics, air defense, Brazil.">
+<link rel="canonical" href="https://votandynamics.tech/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://votandynamics.tech/">
+<link rel="alternate" hreflang="en" href="https://votandynamics.tech/en/">
+<link rel="alternate" hreflang="x-default" href="https://votandynamics.tech/en/">
+<script src="../assets/lang.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,6 +48,7 @@
 <link rel="preload" href="../midia/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/lang.css">
 </head>
 <body>
 
@@ -65,6 +73,7 @@
     <a href="#faq">FAQ</a>
     <a class="nav-cta" href="#contato">Contact ↗</a>
   </div>
+  <div class="lang-sw" role="group" aria-label="Language"><a href="../index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt" title="Português">PT</a><span class="sep" aria-hidden="true">/</span><a href="index.html" hreflang="en" lang="en" data-lang="en" title="English" aria-current="page">EN</a></div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
 </nav>
 
@@ -76,6 +85,7 @@
   <a href="#aplicacoes">Applications</a>
   <a href="#faq">FAQ</a>
   <a href="#contato">Contact</a>
+  <div class="lang-sw" role="group" aria-label="Language"><a href="../index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt" title="Português">PT</a><span class="sep" aria-hidden="true">/</span><a href="index.html" hreflang="en" lang="en" data-lang="en" title="English" aria-current="page">EN</a></div>
 </div>
 
 <header class="hero" id="topo">
@@ -89,20 +99,20 @@
   <!-- HUD sobre o voo real: altura e velocidades vem da telemetria gravada no proprio voo; coordenadas ocultas -->
   <div class="hud" id="hud" aria-hidden="true">
     <i class="hud-c tl"></i><i class="hud-c tr"></i><i class="hud-c bl"></i><i class="hud-c br"></i>
-    <div class="hud-hdg"><svg class="hud-ruler" viewBox="0 0 400 30"></svg><span class="rd">HDG <b>160°</b></span><span class="hud-tm">Alt <span data-hud="alt3">375.5</span> m · <span data-hud="hs2">9.7</span> m/s</span></div>
+    <div class="hud-hdg"><svg class="hud-ruler" viewBox="0 0 400 30"></svg><span class="rd">HDG <b>160°</b></span><span class="hud-tm">ALT <span data-hud="alt3">375.5</span> m · <span data-hud="hs2">9.7</span> m/s</span></div>
     <dl class="hud-tel">
-      <dt>Rel alt</dt><dd><span data-hud="alt">375.5</span> m</dd>
-      <dt>H spd</dt><dd><span data-hud="hs">9.7</span> m/s</dd>
-      <dt>V spd</dt><dd><span data-hud="vs">0.0</span> m/s</dd>
-      <dt>Pos</dt><dd class="x">Hidden</dd>
+      <dt>ALT</dt><dd><span data-hud="alt">375.5</span> m</dd>
+      <dt>H SPD</dt><dd><span data-hud="hs">9.7</span> m/s</dd>
+      <dt>V SPD</dt><dd><span data-hud="vs">0.0</span> m/s</dd>
+      <dt>POS</dt><dd class="x">POS HIDDEN</dd>
     </dl>
     <div class="hud-alt"><svg class="lad" viewBox="0 0 54 300" preserveAspectRatio="xMidYMid slice"></svg></div>
     <div class="hud-alt-rd" data-hud="alt2">375.5</div>
     <svg class="hud-pts"></svg>
-    <div class="hud-lock"><i></i><i></i><i></i><i></i><span>Locked</span></div>
+    <div class="hud-lock"><i></i><i></i><i></i><i></i><span>LOCKED</span></div>
     <div class="hud-stat">
       <span class="off">GNSS: OFF</span>
-      <span class="lk"><i></i>Visual nav: locked</span>
+      <span class="lk"><i></i>VISUAL NAV: LOCKED</span>
     </div>
   </div>
   <div class="shell hero-inner">
@@ -144,7 +154,7 @@
     <h2>Flight-tested. <span>No GPS.</span></h2>
   </div>
   <div class="shell row">
-    <div class="num reveal"><b><i class="n" data-to="0">0</i></b><h3>Fixes off by more than 50 m</h3><p>Across 1,035 frames</p></div>
+    <div class="num reveal"><b><i class="n" data-to="0">0</i></b><h3>Fixes above 50 m</h3><p>Across 1.035 frames</p></div>
     <div class="num reveal"><b><i class="n" data-to="99">99</i><em>%</em></b><h3>Frames localized at 200 m</h3><p>93% at 500 m</p></div>
     <div class="num reveal"><b><i class="n" data-to="1">1</i><span class="dash">–</span><i class="n" data-to="6">6</i><em>m</em></b><h3>Return error without GPS</h3><p>Measured against the drone’s own GPS</p></div>
     <div class="num reveal"><b><i class="n" data-to="88">88</i><em>%</em></b><h3>Frames localized at 200 m</h3><p>Across a 100 km² search area</p></div>
@@ -161,7 +171,7 @@
         <h2>Platforms built for the field, not the lab.</h2>
       </div>
       <div class="side">
-        <p>The VT-01 flies without GPS on the visual navigation core. VT-02 and VT-03 remain in development, built on computer vision, AI and a human in the loop.</p>
+        <p>The VT-01 flies without GPS on Votan Autonomy Core. VT-02 and VT-03 remain in development, built on computer vision, AI and a human in the loop.</p>
         <a class="link-arrow" href="#contato" data-interest="Platforms">Talk to us about the platforms <span class="arrow">↗</span></a>
       </div>
     </div>

@@ -1,0 +1,60 @@
+/* Seletor de idioma do topo (PT / EN) e aviso de idioma da 1a visita. Usado por todas as paginas. */
+.lang-sw { display: flex; align-items: center; margin-left: auto; font: 400 10.5px/1 var(--mono); letter-spacing: .16em; color: var(--mute); white-space: nowrap; }
+.lang-sw a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 5px; color: var(--mute); text-decoration: none; transition: color .2s; }
+.lang-sw a:hover { color: var(--white); }
+/* idioma atual: branco com o sublinhado laranja dos links ativos do menu */
+.lang-sw a[aria-current] { color: var(--white); text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.lang-sw .sep { color: rgba(255, 255, 255, .28); }
+@media (min-width: 901px) {
+  .top .links { margin-left: auto; }
+  .lang-sw { margin-left: 0; }
+  .lang-sw::before { content: ""; width: 1px; height: 14px; margin-right: clamp(8px, 1.2vw, 16px); background: var(--line); }
+}
+@media (max-width: 900px) {
+  .top { gap: 12px; }
+  .lang-sw { margin-right: 2px; }
+}
+
+.lang-hint {
+  position: fixed;
+  z-index: 85;
+  right: var(--pad);
+  bottom: 20px;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 2 * var(--pad)));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 14px 48px 14px 18px;
+  background: rgba(8, 8, 8, .92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--acc);
+  font: 400 10.5px/1.6 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .4s ease, transform .5s cubic-bezier(.22, .61, .36, 1);
+}
+.lang-hint.on { opacity: 1; transform: none; pointer-events: auto; }
+.lang-hint p { margin: 0; }
+.lang-hint-go { color: var(--white); text-decoration: none; border-bottom: 1px solid var(--acc); padding: 4px 0 2px; white-space: nowrap; transition: color .2s; }
+.lang-hint-go:hover { color: var(--acc); }
+.lang-hint-x { position: absolute; top: 50%; right: 4px; translate: 0 -50%; width: 40px; height: 40px; background: none; border: 0; color: var(--mute); font: 400 18px/1 var(--sans); cursor: pointer; transition: color .2s; }
+.lang-hint-x:hover { color: var(--white); }
+.drawer .lang-sw { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.drawer .lang-sw a { min-height: 44px; padding: 0 5px; font-size: 10.5px; letter-spacing: .16em; border-bottom: 1px solid transparent; }
+.drawer .lang-sw a[aria-current] { border-bottom-color: var(--acc); }
+@media (max-width: 720px) {
+  .lang-hint { left: var(--pad); right: var(--pad); bottom: 14px; width: auto; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-hint { transform: none; transition: none; }
+}
+/* troca automatica para o idioma salvo: nada aparece antes do redirect */
+html.lang-go { visibility: hidden; }

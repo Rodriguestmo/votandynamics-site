@@ -7,7 +7,7 @@
   var open;
   w.votanGate = new Promise(function (r) { open = r; });
   try {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('votan-intro')) return open();
+    if (d.classList.contains('lang-go') || matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('votan-intro')) return open();
     d.classList.add('intro-on');
     var t = [];
     var end = function () {
