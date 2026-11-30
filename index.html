@@ -33,16 +33,47 @@
 }
 </script>
 <script>
-/* Marca JS ativo (os efeitos de revelacao so escondem conteudo quando ha JS) e decide se a abertura roda: 1a visita da sessao, sem prefers-reduced-motion. */
-(function (d) {
+/* Marca JS ativo (os efeitos de revelacao so escondem conteudo quando ha JS) e decide se a abertura roda: 1a visita da sessao, sem prefers-reduced-motion.
+   A sequencia (CSS) fica parada ate o primeiro quadro pintado de uma aba visivel: com a aba aberta em segundo plano ou a
+   pagina pre-carregada (o celular pre-carrega o que se digita na barra), ela terminava escondida e o 'visto' ja ficava gravado.
+   window.votanGate resolve quando o portao abre (ou na hora, sem abertura): o titulo e o HUD do hero esperam por ela. */
+(function (d, w) {
   d.classList.add('js');
+  var open;
+  w.votanGate = new Promise(function (r) { open = r; });
   try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('votan-intro')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('votan-intro')) return open();
+    d.classList.add('intro-on');
+    var t = [];
+    var end = function () {
+      t.forEach(clearTimeout);
+      d.classList.remove('intro-on', 'intro-run', 'intro-skip');
+      open();
+    };
+    var run = function () {
+      if (!d.classList.contains('intro-on') || d.classList.contains('intro-run')) return;
       sessionStorage.setItem('votan-intro', '1');
-      d.classList.add('intro-on');
-    }
-  } catch (e) {}
-})(document.documentElement);
+      d.classList.add('intro-run');
+      t.push(setTimeout(open, 1050), setTimeout(end, 2000));
+    };
+    var go = function () {
+      if (document.hidden || document.prerendering) return;
+      requestAnimationFrame(function () { requestAnimationFrame(run); });
+      /* rede de seguranca: se nenhum quadro sair, a camada nunca fica presa sobre o site */
+      t.push(setTimeout(function () { if (!d.classList.contains('intro-run')) end(); }, 3000));
+    };
+    var skip = function () {
+      if (!d.classList.contains('intro-on')) return;
+      d.classList.add('intro-skip');
+      t.push(setTimeout(end, 320));
+    };
+    document.addEventListener('visibilitychange', go);
+    document.addEventListener('prerenderingchange', go);
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#intro')) skip(); });
+    document.addEventListener('keydown', skip, { once: true });
+    go();
+  } catch (e) { d.classList.remove('intro-on'); open(); }
+})(document.documentElement, window);
 </script>
 <link rel="icon" type="image/svg+xml" href="midia/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="midia/favicon_32.png">
@@ -669,11 +700,13 @@ footer { padding: 64px 0 40px; background: var(--black); }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #6f7371; }
 
 /* ---------- Abertura (portao) ----------
-   So existe com html.intro-on (1a visita da sessao). Toda a sequencia roda em CSS e termina sozinha:
-   se o JS falhar, a camada some no fim da animacao e o site ja esta por baixo. */
+   So existe com html.intro-on (1a visita da sessao). A sequencia roda em CSS a partir de html.intro-run
+   e termina sozinha: a camada some no fim da animacao e o site ja esta por baixo. */
 .intro { display: none; }
 html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 1000; cursor: pointer; animation: introEnd 0s linear 1.9s forwards; }
 html.intro-skip .intro { animation: introSkip .3s ease forwards; }
+/* parada no primeiro quadro (camada preta) ate o JS da cabeca marcar intro-run */
+html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { animation-play-state: paused; }
 @keyframes introEnd { to { visibility: hidden; pointer-events: none; } }
 @keyframes introSkip { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .intro-door { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #000; overflow: hidden; will-change: transform; animation: gate .85s cubic-bezier(.76, 0, .2, 1) 1s both; }
@@ -1536,24 +1569,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 </script>
 <script>
-/* ---------- Efeitos: abertura, rolagem suave, revelacao e parallax ----------
+/* ---------- Efeitos: rolagem suave, revelacao e parallax (a abertura vive no script da cabeca) ----------
    Bloco proprio: se o script principal falhar, estes efeitos seguem de pe (e, sem JS, o conteudo ja esta visivel). */
 {
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Abertura: pular com clique, botao ou qualquer tecla; limpa a classe ao terminar */
-if (root.classList.contains('intro-on')) {
-  const end = () => root.classList.remove('intro-on', 'intro-skip');
-  const skip = () => {
-    root.classList.add('intro-skip');
-    setTimeout(end, 320);
-  };
-  const intro = document.getElementById('intro');
-  intro.addEventListener('click', skip);
-  document.addEventListener('keydown', skip, { once: true });
-  setTimeout(end, 2000);
-}
 
 /* Revelacao ao rolar: fade + leve subida; titulos e itens de grade em cascata */
 document.querySelectorAll('.app-list').forEach(el => el.classList.add('reveal'));
@@ -1992,8 +2012,7 @@ if (hero && hud && video) {
   } else {
     lock.style.opacity = 0;
     video.preload = 'auto';
-    const intro = document.documentElement.classList.contains('intro-on') ? 1100 : 0;
-    setTimeout(() => hud.classList.add('on'), intro);
+    votanGate.then(() => hud.classList.add('on'));
     new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
     start();
@@ -2024,11 +2043,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     n.replaceWith(frag);
   });
   /* na 1a visita da home o titulo do hero espera o portao abrir */
-  const intro = document.documentElement.classList.contains('intro-on') ? 1150 : 0;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    e.target.classList.add('on');
     io.unobserve(e.target);
+    (e.target.tagName === 'H1' ? votanGate : Promise.resolve()).then(() => e.target.classList.add('on'));
   }), { threshold: .2 });
   document.querySelectorAll('h1, h2').forEach(h => {
     const label = h.textContent.replace(/\s+/g, ' ').trim();
@@ -2036,7 +2054,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
     wrap(h, words);
     h.setAttribute('aria-label', label);
     h.querySelectorAll('.w').forEach(w => w.setAttribute('aria-hidden', 'true'));
-    const base = h.tagName === 'H1' ? intro + 120 : 60;
+    const base = h.tagName === 'H1' ? 120 : 60;
     words.forEach((s, k) => { s.style.transitionDelay = base + Math.min(k, 14) * 65 + 'ms'; });
     h.classList.add('split');
     io.observe(h);
