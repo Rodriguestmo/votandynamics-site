@@ -27,6 +27,18 @@
   "address": { "@type": "PostalAddress", "addressCountry": "BR" }
 }
 </script>
+<script>
+/* Marca JS ativo (os efeitos de revelacao so escondem conteudo quando ha JS) e decide se a abertura roda: 1a visita da sessao, sem prefers-reduced-motion. */
+(function (d) {
+  d.classList.add('js');
+  try {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('votan-intro')) {
+      sessionStorage.setItem('votan-intro', '1');
+      d.classList.add('intro-on');
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
 <link rel="icon" type="image/svg+xml" href="midia/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="midia/favicon_32.png">
 <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
@@ -366,8 +378,9 @@ p { margin: 0; }
 .plats { margin-top: clamp(44px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--line-soft); }
 .plat { position: relative; background: var(--near); overflow: hidden; display: block; text-decoration: none; }
 .plat-img { position: relative; aspect-ratio: 3 / 3.4; overflow: hidden; }
-.plat-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) contrast(1.06) brightness(.8); transition: transform .8s ease, filter .4s; }
-.plat:hover .plat-img img { transform: scale(1.04); filter: saturate(.7) contrast(1.06) brightness(.9); }
+/* scale/translate individuais: o zoom do hover transiciona, o parallax (--py, via JS) acompanha o scroll sem atraso */
+.plat-img img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; translate: 0 var(--py, 0px); filter: saturate(.55) contrast(1.06) brightness(.8); transition: scale .9s cubic-bezier(.22, .61, .36, 1), filter .4s; }
+.plat:hover .plat-img img { scale: 1.14; filter: saturate(.7) contrast(1.06) brightness(.9); }
 .plat-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .12) 0%, transparent 40%, rgba(0, 0, 0, .88) 100%); }
 .plat-tag {
   position: absolute;
@@ -508,14 +521,44 @@ footer { padding: 64px 0 40px; background: var(--black); }
 .foot-col a:hover { color: var(--white); }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line-soft); font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #6f7371; }
 
+/* ---------- Abertura (portao) ----------
+   So existe com html.intro-on (1a visita da sessao). Toda a sequencia roda em CSS e termina sozinha:
+   se o JS falhar, a camada some no fim da animacao e o site ja esta por baixo. */
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 1000; cursor: pointer; animation: introEnd 0s linear 1.9s forwards; }
+html.intro-skip .intro { animation: introSkip .3s ease forwards; }
+@keyframes introEnd { to { visibility: hidden; pointer-events: none; } }
+@keyframes introSkip { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.intro-door { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #000; overflow: hidden; will-change: transform; animation: gate .85s cubic-bezier(.76, 0, .2, 1) 1s both; }
+.intro-door.l { left: 0; --x: -101%; }
+.intro-door.r { right: 0; --x: 101%; }
+@keyframes gate { to { transform: translateX(var(--x)); } }
+/* o logo vive nas duas portas (largura = a da camada) e se parte junto com elas */
+.intro-logo { position: absolute; top: 0; bottom: 0; width: 199.2%; display: grid; place-items: center; }
+.intro-door.l .intro-logo { left: 0; }
+.intro-door.r .intro-logo { right: 0; }
+.intro-logo svg { width: min(58vw, 400px); height: auto; animation: logoIn .7s cubic-bezier(.22, .61, .36, 1) .1s both; }
+@keyframes logoIn { from { opacity: 0; transform: scale(.97); } }
+.intro-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: linear-gradient(transparent, var(--acc) 50%, transparent); transform-origin: 50% 50%; animation: seam 1.2s ease .2s both; }
+@keyframes seam { 0% { transform: scaleY(0); opacity: 1; } 40% { transform: scaleY(1); opacity: 1; } 75% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.intro-skip { position: absolute; right: var(--pad); bottom: 28px; background: none; border: 0; padding: 8px 4px; color: var(--mute); font: 400 10.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; animation: logoIn .5s ease .5s both; }
+.intro-skip:hover { color: var(--white); }
+
 /* Reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
-.reveal.in { opacity: 1; transform: none; }
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+/* Titulos e itens de grade entram um instante depois do bloco, em cascata */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.js .reveal.in .rise { animation: rise .8s cubic-bezier(.22, .61, .36, 1) backwards; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
 .numbers .num:nth-child(2), .plats .plat:nth-child(2) { transition-delay: .08s; }
 .numbers .num:nth-child(3), .plats .plat:nth-child(3) { transition-delay: .16s; }
 .numbers .num:nth-child(4) { transition-delay: .24s; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal.in .rise { animation: none; }
+  .intro { display: none !important; }
+  .plat-img img { translate: none; scale: 1; }
+  .plat:hover .plat-img img { scale: 1; }
   html { scroll-behavior: auto; }
   .hero-media img, .hero-kicker i, .scroll-hint::after { animation: none; }
   .btn .arrow, .link-arrow .arrow, .plat-cta { transition: none; }
@@ -599,30 +642,24 @@ footer { padding: 64px 0 40px; background: var(--black); }
 .numbers { position: relative; padding-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); counter-reset: n; }
 .num-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 4.4vw, 64px); }
 .num-head h2 { font-size: clamp(28px, 3.8vw, 54px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-.num-head h2 span { color: var(--mute); }
+.num-head h2 span { color: var(--acc); }
 /* Colunas 2-4 ganham 28px de padding ao lado da divisoria; o 1o track e 28px menor para o texto de cada coluna ficar a intervalos iguais e a grade fechar no container */
 .numbers .row { display: grid; grid-template-columns: calc((100% + 28px) / 4 - 28px) repeat(3, minmax(0, calc((100% + 28px) / 4))); }
-.num { position: relative; padding: 36px 0 40px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); counter-increment: n; }
+.num { position: relative; padding: 36px 0 40px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line-soft); counter-increment: n; }
 .num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
 .num:not(:last-child) { padding-right: 20px; }
-.num::before { content: ""; position: absolute; top: -1px; left: 0; width: 28px; height: 2px; background: var(--acc); }
-.num:not(:first-child)::before { left: -1px; }
+.num::before { content: counter(n, decimal-leading-zero); margin-bottom: 20px; font: 400 10px/1 var(--mono); letter-spacing: .24em; color: var(--acc); opacity: .75; }
 .num b { display: flex; align-items: baseline; font: 400 clamp(40px, 4.6vw, 68px)/1 var(--disp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.num b em { font-style: normal; font-size: .42em; letter-spacing: -.01em; margin-left: .1em; color: var(--acc); }
+.num b em { font-style: normal; font-size: .42em; letter-spacing: -.01em; margin-left: .1em; color: var(--mute); }
 .num b i { font-style: normal; }
 .num b .dash { padding-inline: .02em; }
 .num h3 { margin-top: 18px; font: 400 clamp(14px, 1.1vw, 15.5px)/1.35 var(--sans); color: var(--soft); }
 .num p { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--mute); }
 .numbers-note { padding: 36px 0 40px; max-width: 120ch; font-size: 12.5px; line-height: 1.7; color: var(--mute); }
 
-/* Variante B: painel com brilho, indice e marcas de mira */
-.numbers[data-v="b"] { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .04), transparent 70%), #060606; }
-.numbers[data-v="b"] .num-head h2 span { color: var(--acc); }
-.numbers[data-v="b"] .num { border-top-color: var(--line-soft); }
-.numbers[data-v="b"] .num::before { content: counter(n, decimal-leading-zero); position: static; width: auto; height: auto; background: none; margin-bottom: 20px; font: 400 10px/1 var(--mono); letter-spacing: .24em; color: var(--acc); opacity: .75; }
-.numbers[data-v="b"] .num::after { content: "+"; position: absolute; top: -7px; left: -3px; font: 300 11px/1 var(--mono); color: rgba(255, 255, 255, .32); }
-.numbers[data-v="b"] .num:first-child::after { left: -3px; }
-.numbers[data-v="b"] .num b em { color: var(--mute); }
+/* Painel com brilho sutil e marcas de mira nas divisorias */
+.numbers { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .04), transparent 70%), #060606; }
+.num::after { content: "+"; position: absolute; top: -7px; left: -3px; font: 300 11px/1 var(--mono); color: rgba(255, 255, 255, .32); }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
@@ -646,20 +683,25 @@ footer { padding: 64px 0 40px; background: var(--black); }
   .num:not(:last-child) { padding-right: 12px; }
   .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 20px; padding-right: 0; }
   .num:nth-child(3) { border-left: 0; padding-left: 0; }
-  .num:nth-child(even)::before { left: -1px; }
-  .num:nth-child(odd)::before { left: 0; }
   .num b { font-size: clamp(36px, 11.5vw, 48px); }
   .num h3 { margin-top: 14px; font-size: 13.5px; }
   .num p { font-size: 12px; }
-  .numbers[data-v="b"] .num::before { margin-bottom: 14px; }
-  .numbers[data-v="b"] .num:nth-child(odd)::after { left: -3px; }
-  .numbers[data-v="b"] .num:nth-child(even)::after { left: -4px; }
+  .num::before { margin-bottom: 14px; }
+  .num:nth-child(even)::after { left: -4px; }
   .numbers-note { font-size: 12px; padding: 28px 0 32px; }
   .faq summary { font-size: 15.5px; }
 }
 </style>
 </head>
 <body>
+
+<div class="intro" id="intro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vlogo" viewBox="-10 -66 660 170"><g transform="skewX(-6)"><g><path d="M0.0 -42.0 L55.0 -42.0 L102.0 43.0 L135.0 -15.0 L183.0 -29.0 L119.0 100.0 L79.0 100.0 Z" fill="#FFFFFF"/><path d="M140.0 -25.0 L187.0 -39.0 L200.0 -62.0 L153.0 -49.0 Z" fill="#F2661C"/></g><g transform="translate(10,0)"><g transform="translate(10,0)"><path d="M193 0 H266 Q282 0 282 16 V84 Q282 100 266 100 H193 Q177 100 177 84 V16 Q177 0 193 0 Z M214 24 Q210 24 210 28 V72 Q210 76 214 76 H245 Q249 76 249 72 V28 Q249 24 245 24 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M292.0 0.0 L384.0 0.0 L384.0 25.0 L351.0 25.0 L351.0 100.0 L326.0 100.0 L326.0 25.0 L292.0 25.0 Z" fill="#FFFFFF"/><path d="M365.0 100.0 L412.0 0.0 L444.0 0.0 L491.0 100.0 L462.0 100.0 L454.0 82.0 L402.0 82.0 L394.0 100.0 Z M428.0 32.0 L442.0 62.0 L414.0 62.0 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M500.0 0.0 L525.0 0.0 L525.0 100.0 L500.0 100.0 Z" fill="#FFFFFF"/><path d="M576.0 0.0 L601.0 0.0 L601.0 100.0 L576.0 100.0 Z" fill="#FFFFFF"/><path d="M500.0 0.0 L530.0 0.0 L601.0 100.0 L571.0 100.0 Z" fill="#FFFFFF"/></g></g></g></symbol></svg>
+  <div class="intro-door l"><div class="intro-logo"><svg viewBox="0 0 660 170" role="img" aria-label="Votan Dynamics"><use href="#vlogo"/></svg></div></div>
+  <div class="intro-door r"><div class="intro-logo"><svg viewBox="0 0 660 170" aria-hidden="true"><use href="#vlogo"/></svg></div></div>
+  <div class="intro-seam" aria-hidden="true"></div>
+  <button class="intro-skip" id="introSkip" type="button">Pular</button>
+</div>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <nav class="top" id="topNav">
@@ -724,7 +766,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 </section>
 
 <!-- Números -->
-<section class="numbers" id="numeros" data-v="a">
+<section class="numbers" id="numeros">
   <div class="shell num-head reveal">
     <div class="label">Resultados de campo</div>
     <h2>Testado em voo real. <span>Sem GPS.</span></h2>
@@ -1206,18 +1248,9 @@ document.getElementById('f').addEventListener('submit', e => {
     `Mensagem preparada. <a href="mailto:info@votandynamics.tech?subject=${subject}&body=${body}">Abrir no seu cliente de e-mail</a> ou escrever para info@votandynamics.tech.`;
 });
 
-/* ---------- Reveal ---------- */
-const io = new IntersectionObserver(entries => entries.forEach(x => {
-  if (x.isIntersecting) {
-    x.target.classList.add('in');
-    io.unobserve(x.target);
-  }
-}), { threshold: .08 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* ---------- Números: variante visual (?v=a | ?v=b) e contagem ---------- */
+/* ---------- Números: contagem ---------- */
 const numSec = document.getElementById('numeros');
-if (new URLSearchParams(location.search).get('v') === 'b') numSec.dataset.v = 'b';
 const countEls = numSec.querySelectorAll('.n');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   countEls.forEach(el => { el.textContent = '0'; });
@@ -1233,6 +1266,92 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     requestAnimationFrame(tick);
   }, { threshold: .4 });
   countIo.observe(numSec.querySelector('.row'));
+}
+}
+</script>
+<script>
+/* ---------- Efeitos: abertura, rolagem suave, revelacao e parallax ----------
+   Bloco proprio: se o script principal falhar, estes efeitos seguem de pe (e, sem JS, o conteudo ja esta visivel). */
+{
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Abertura: pular com clique, botao ou qualquer tecla; limpa a classe ao terminar */
+if (root.classList.contains('intro-on')) {
+  const end = () => root.classList.remove('intro-on', 'intro-skip');
+  const skip = () => {
+    root.classList.add('intro-skip');
+    setTimeout(end, 320);
+  };
+  const intro = document.getElementById('intro');
+  intro.addEventListener('click', skip);
+  document.addEventListener('keydown', skip, { once: true });
+  setTimeout(end, 2000);
+}
+
+/* Revelacao ao rolar: fade + leve subida; titulos e itens de grade em cascata */
+document.querySelectorAll('.app-list').forEach(el => el.classList.add('reveal'));
+document.querySelectorAll('.reveal h2').forEach(h => h.classList.add('rise'));
+document.querySelectorAll('.pillars, .invest-grid, .phases, .app-list, .faq').forEach(grid =>
+  [...grid.children].forEach((c, i) => { c.classList.add('rise'); c.style.setProperty('--i', i); }));
+const io = new IntersectionObserver(entries => entries.forEach(x => {
+  if (x.isIntersecting) {
+    x.target.classList.add('in');
+    io.unobserve(x.target);
+  }
+}), { threshold: .08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+if (!reduce) {
+  /* Parallax leve nas fotos dos cards (translate em px, sem reflow) */
+  const imgs = [...document.querySelectorAll('.plat-img img')];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight;
+    imgs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      img.style.setProperty('--py', (p * -14).toFixed(1) + 'px');
+    });
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  /* Rolagem suave nos links internos: easing proprio, compensa o header fixo.
+     A rolagem por roda/trackpad continua nativa (inercia do Mac intacta). */
+  const nav = document.getElementById('topNav');
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); root.style.scrollBehavior = ''; };
+  const glide = y => {
+    stop();
+    const from = scrollY, dist = y - from;
+    if (Math.abs(dist) < 2) return;
+    const dur = Math.min(1200, Math.max(550, Math.abs(dist) * .4));
+    const t0 = performance.now();
+    root.style.scrollBehavior = 'auto';
+    const step = now => {
+      const k = Math.min((now - t0) / dur, 1);
+      scrollTo(0, from + dist * ease(k));
+      if (k < 1) raf = requestAnimationFrame(step); else stop();
+    };
+    raf = requestAnimationFrame(step);
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const id = a.getAttribute('href');
+    const target = id.length > 1 ? document.getElementById(decodeURIComponent(id.slice(1))) : null;
+    if (!target) return;
+    e.preventDefault();
+    const max = root.scrollHeight - innerHeight;
+    glide(Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - (id === '#topo' ? 0 : nav.offsetHeight))));
+    history.pushState(null, '', id);
+  });
 }
 }
 </script>
