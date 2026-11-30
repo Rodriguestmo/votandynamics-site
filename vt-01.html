@@ -172,7 +172,7 @@ p { margin: 0; }
   text-transform: uppercase;
   text-decoration: none;
   color: var(--white);
-  padding-bottom: 4px;
+  padding: 6px 0 4px;
   border-bottom: 1px solid var(--line);
   transition: border-color .2s, color .2s;
 }
@@ -212,6 +212,8 @@ p { margin: 0; }
 .split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .12em 0 .16em; margin: -.12em 0 -.16em; }
 .split .w > span { display: inline-block; transform: translateY(112%); transition: transform 1s cubic-bezier(.19, 1, .22, 1); }
 .split.on .w > span { transform: none; }
+/* alvo de toque de 44px sem mudar o tamanho da marca */
+.brand { display: inline-flex; align-items: center; min-height: 44px; }
 .brand img { height: 22px; width: auto; }
 .top .links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
 .top .links a {
