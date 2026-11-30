@@ -1894,8 +1894,8 @@ if (hero && hud && video) {
   let lockAt = null, lockT = 0;
   const box = () => hud.getBoundingClientRect();
   /* nada do HUD pousa sobre texto: areas proibidas = titulo, subtitulo, botoes, kicker,
-     os rotulos do proprio HUD (GNSS/nav visual, regua) e a faixa de rodape; ocultos (display:none) nao contam */
-  const keepOut = [...hero.querySelectorAll('.hero-kicker, .hero h1, .hero-sub, .hero-cta > *, .hud-stat > *, .hud-hdg, .hero-foot')];
+     os rotulos do proprio HUD (GNSS/nav visual, regua, telemetria, leitura de altitude) e a faixa de rodape; ocultos (display:none) nao contam */
+  const keepOut = [...hero.querySelectorAll('.hero-kicker, .hero h1, .hero-sub, .hero-cta > *, .hud-stat > *, .hud-hdg, .hud-tel, .hud-alt-rd, .hero-foot')];
   const clear = (x, y, dx, dy, pad) => {
     const b = box();
     return keepOut.every(e => {
