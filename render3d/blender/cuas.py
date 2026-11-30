@@ -164,10 +164,10 @@ def build(P):
         # stands on its tail legs (the vertical-launch stand): real contact shadow
         floor_gap=0.0,
         wire=0.0010,
-        shadow=0.65,
-        soft=0.85,
-        hero={'4x5': dict(az=90, el=16, pose=(0, -90, 0), fill=(0.70, 0.84), lens=110),
-              '16x10': dict(az=62, el=22, pose=(0, -90, 0), fill=(0.70, 0.84), lens=110)},
+        shadow=0.60,
+        soft=1.4,
+        hero={'4x5': dict(az=68, el=14, pose=(0, -90, 0), fill=(0.72, 0.84), lens=120),
+              '16x10': dict(az=38, el=18, pose=(0, -90, 0), fill=(0.70, 0.84), lens=120)},
     )
 
 

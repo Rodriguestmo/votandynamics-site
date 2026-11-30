@@ -73,7 +73,9 @@ def studio(floor_z, focus=(0, 0, 0), scale=1.0, power=1.0, world=0.45, floor_siz
     f = Vector(focus)
     k = power * s * s * 0.45
     # large overhead softbox: soft shadow + long top reflection
-    area('sb_top', (0.2 * s, 0.0, 3.2 * s), f, (3.6 * s * soft, 2.0 * s * soft), 520 * k)
+    # overhead softbox: kept small in angle (~0.35 rad) so the cast shadow on the card is a
+    # short, crisp contact shadow instead of a wide blur; the world dome gives the soft fill
+    area('sb_top', (0.15 * s, 0.0, 4.2 * s), f, (1.5 * s * soft, 1.0 * s * soft), 520 * k * 1.7)
     # key softbox high on the left side (out of the camera's mirror angle)
     key = area('sb_key', (0.9 * s, 3.0 * s, 2.6 * s), f, (2.6 * s, 0.9 * s), 420 * k)
     # rim from behind-right to separate the silhouette from the white card
@@ -86,6 +88,15 @@ def studio(floor_z, focus=(0, 0, 0), scale=1.0, power=1.0, world=0.45, floor_siz
                 lo.light_linking.receiver_collection = subject
             except Exception as e:
                 print('[studio] light linking unavailable:', e)
+    # the shadow catcher still picks up shadows from linked lights in Cycles: rim and fill
+    # must not cast any (they only shape the subject), or long side shadows smear the card
+    import os
+    for nm in os.environ.get('STUDIO_OFF', '').split(','):
+        if nm and bpy.data.objects.get(nm):
+            bpy.data.objects[nm].data.energy = 0.0
+    for lo in (rim, fill):
+        lo.data.use_shadow = False
+        lo.visible_shadow = False
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=floor_size * s / 2)
     me = bpy.data.meshes.new('floor')
