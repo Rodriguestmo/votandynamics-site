@@ -597,9 +597,11 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 /* ---------- Números ---------- */
 .numbers { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.numbers .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Colunas 2-4 ganham 28px de padding ao lado da divisoria; o 1o track e 28px menor para o texto de cada coluna ficar a intervalos iguais e a grade fechar no container */
+.numbers .row { display: grid; grid-template-columns: calc((100% + 28px) / 4 - 28px) repeat(3, minmax(0, calc((100% + 28px) / 4))); }
 .num { padding: 34px 0; display: grid; gap: 6px; align-content: start; }
 .num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
+.num:not(:last-child) { padding-right: 20px; }
 .num b { font: 400 clamp(34px, 4.5vw, 54px)/1 var(--disp); letter-spacing: -.02em; }
 .num span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .numbers-note { padding-bottom: 30px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); line-height: 1.7; }
@@ -623,6 +625,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
 @media (max-width: 720px) {
   .numbers .row { grid-template-columns: 1fr 1fr; }
   .num { padding: 26px 0; }
+  .num:not(:last-child) { padding-right: 0; }
   .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 24px; }
   .num:nth-child(3) { border-left: 0; padding-left: 0; }
   .num:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
@@ -702,7 +705,7 @@ footer { padding: 64px 0 40px; background: var(--black); }
     <div class="num reveal"><b>1–6 m</b><span>erro ao retornar sem GPS</span></div>
     <div class="num reveal"><b>88%</b><span>localizados a 200 m em busca de 100 km²</span></div>
   </div>
-  <p class="numbers-note reveal">Voos reais de 60 a 500 m · câmera de drone de consumo · processamento offline · TRL 3. Erros medidos contra o GPS do próprio drone.</p>
+  <div class="shell"><p class="numbers-note reveal">Voos reais de 60 a 500 m · câmera de drone de consumo · processamento offline · TRL 3. Erros medidos contra o GPS do próprio drone.</p></div>
 </section>
 
 <!-- Plataformas -->
