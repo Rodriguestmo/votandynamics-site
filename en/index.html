@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Votan Dynamics — Platforms built for the field, not the lab.</title>
+<meta name="description" content="Brazilian startup building uncrewed aerial systems. The VT-01 navigates by computer vision, with no reliance on GPS. Built for the field.">
+<meta property="og:title" content="Votan Dynamics — Platforms built for the field, not the lab.">
+<meta property="og:description" content="Brazilian startup building uncrewed aerial systems. The VT-01 navigates by computer vision, with no reliance on GPS. Built for the field.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://votandynamics.tech/en/">
+<meta property="og:image" content="https://votandynamics.tech/midia/og-votan.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Votan Dynamics logo over a black-and-white aerial image. Votan Dynamics, air defense, Brazil.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Votan Dynamics — Platforms built for the field, not the lab.">
+<meta name="twitter:description" content="Brazilian startup building uncrewed aerial systems. The VT-01 navigates by computer vision, with no reliance on GPS. Built for the field.">
+<meta name="twitter:image" content="https://votandynamics.tech/midia/og-votan.jpg">
+<meta name="twitter:image:alt" content="Votan Dynamics logo over a black-and-white aerial image. Votan Dynamics, air defense, Brazil.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Votan Dynamics",
+  "url": "https://votandynamics.tech/",
+  "logo": "https://votandynamics.tech/midia/votan_logo_completo_claro.png",
+  "email": "info@votandynamics.tech",
+  "description": "Brazilian startup building uncrewed aerial systems and onboard autonomy for defense, security and critical infrastructure.",
+  "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+}
+</script>
+<script src="../assets/gate.js"></script>
+<link rel="icon" type="image/svg+xml" href="../midia/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../midia/favicon_32.png">
+<link rel="apple-touch-icon" href="../midia/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="../midia/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="vlogo" viewBox="-10 -66 660 170"><g transform="skewX(-6)"><g><path d="M0.0 -42.0 L55.0 -42.0 L102.0 43.0 L135.0 -15.0 L183.0 -29.0 L119.0 100.0 L79.0 100.0 Z" fill="#FFFFFF"/><path d="M140.0 -25.0 L187.0 -39.0 L200.0 -62.0 L153.0 -49.0 Z" fill="#F2661C"/></g><g transform="translate(10,0)"><g transform="translate(10,0)"><path d="M193 0 H266 Q282 0 282 16 V84 Q282 100 266 100 H193 Q177 100 177 84 V16 Q177 0 193 0 Z M214 24 Q210 24 210 28 V72 Q210 76 214 76 H245 Q249 76 249 72 V28 Q249 24 245 24 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M292.0 0.0 L384.0 0.0 L384.0 25.0 L351.0 25.0 L351.0 100.0 L326.0 100.0 L326.0 25.0 L292.0 25.0 Z" fill="#FFFFFF"/><path d="M365.0 100.0 L412.0 0.0 L444.0 0.0 L491.0 100.0 L462.0 100.0 L454.0 82.0 L402.0 82.0 L394.0 100.0 Z M428.0 32.0 L442.0 62.0 L414.0 62.0 Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M500.0 0.0 L525.0 0.0 L525.0 100.0 L500.0 100.0 Z" fill="#FFFFFF"/><path d="M576.0 0.0 L601.0 0.0 L601.0 100.0 L576.0 100.0 Z" fill="#FFFFFF"/><path d="M500.0 0.0 L530.0 0.0 L601.0 100.0 L571.0 100.0 Z" fill="#FFFFFF"/></g></g></g></symbol></svg>
+  <div class="intro-door l"><div class="intro-logo"><svg viewBox="0 0 660 170" role="img" aria-label="Votan Dynamics"><use href="#vlogo"/></svg></div></div>
+  <div class="intro-door r"><div class="intro-logo"><svg viewBox="0 0 660 170" aria-hidden="true"><use href="#vlogo"/></svg></div></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+
+<a class="skip" href="#conteudo">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav class="top" id="topNav">
+  <a class="brand" href="#topo" aria-label="Votan Dynamics — home">
+    <img src="../midia/votan_logo_claro.svg" alt="Votan Dynamics">
+  </a>  <div class="links">
+    <a href="vt-01.html">VT-01</a>
+    <a href="#plataformas">Platforms</a>
+    <a href="#tecnologia">Technology</a>
+    <a href="#investimento">Investment</a>
+    <a href="#aplicacoes">Applications</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#contato">Contact ↗</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+</nav>
+
+<div class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="vt-01.html">VT-01</a>
+  <a href="#plataformas">Platforms</a>
+  <a href="#tecnologia">Technology</a>
+  <a href="#investimento">Investment</a>
+  <a href="#aplicacoes">Applications</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contato">Contact</a>
+</div>
+
+<header class="hero" id="topo">
+  <div class="hero-media">
+    <video id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" poster="../midia/hero-hud-poster.webp" aria-hidden="true">
+      <source src="../midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px), (max-height: 500px)">
+      <source src="../midia/hero-hud.webm" type="video/webm">
+      <source src="../midia/hero-hud.mp4" type="video/mp4">
+    </video>
+  </div>
+  <!-- HUD sobre o voo real: altura e velocidades vem da telemetria gravada no proprio voo; coordenadas ocultas -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <i class="hud-c tl"></i><i class="hud-c tr"></i><i class="hud-c bl"></i><i class="hud-c br"></i>
+    <div class="hud-hdg"><svg class="hud-ruler" viewBox="0 0 400 30"></svg><span class="rd">HDG <b>160°</b></span><span class="hud-tm">Alt <span data-hud="alt3">375.5</span> m · <span data-hud="hs2">9.7</span> m/s</span></div>
+    <dl class="hud-tel">
+      <dt>Rel alt</dt><dd><span data-hud="alt">375.5</span> m</dd>
+      <dt>H spd</dt><dd><span data-hud="hs">9.7</span> m/s</dd>
+      <dt>V spd</dt><dd><span data-hud="vs">0.0</span> m/s</dd>
+      <dt>Pos</dt><dd class="x">Hidden</dd>
+    </dl>
+    <div class="hud-alt"><svg class="lad" viewBox="0 0 54 300" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="hud-alt-rd" data-hud="alt2">375.5</div>
+    <svg class="hud-pts"></svg>
+    <div class="hud-lock"><i></i><i></i><i></i><i></i><span>Locked</span></div>
+    <div class="hud-stat">
+      <span class="off">GNSS: OFF</span>
+      <span class="lk"><i></i>Visual nav: locked</span>
+    </div>
+  </div>
+  <div class="shell hero-inner">
+    <div class="hero-kicker"><i aria-hidden="true"></i>Votan Dynamics · Air defense · Brazil</div>
+    <h1>Autonomous flight where GPS can’t reach.</h1>
+    <p class="hero-sub">The VT-01 navigates with onboard computer vision. No satellites, no datalink, no ground infrastructure.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="vt-01.html">Explore the VT-01 <span class="arrow">→</span></a>
+      <a class="link-arrow" href="#investimento">Investment thesis <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="shell row">
+      <div class="cell"><small>Flagship product</small><b>VT-01</b></div>
+      <div class="cell"><small>Platforms</small><b>03 in development</b></div>
+      <div class="cell"><small>Navigation</small><b>Visual AI · no GNSS</b></div>
+      <div class="cell"><small>Capital</small><b>Raising capital</b></div>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- Filosofia -->
+<section class="section" id="filosofia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">Our philosophy</div>
+      <h2>Sovereignty is seeing your own way.</h2>
+      <p>We believe true autonomy comes from your own eyes, not from someone else’s signals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Números -->
+<section class="numbers" id="numeros">
+  <div class="shell num-head reveal">
+    <div class="label">Field results</div>
+    <h2>Flight-tested. <span>No GPS.</span></h2>
+  </div>
+  <div class="shell row">
+    <div class="num reveal"><b><i class="n" data-to="0">0</i></b><h3>Fixes off by more than 50 m</h3><p>Across 1,035 frames</p></div>
+    <div class="num reveal"><b><i class="n" data-to="99">99</i><em>%</em></b><h3>Frames localized at 200 m</h3><p>93% at 500 m</p></div>
+    <div class="num reveal"><b><i class="n" data-to="1">1</i><span class="dash">–</span><i class="n" data-to="6">6</i><em>m</em></b><h3>Return error without GPS</h3><p>Measured against the drone’s own GPS</p></div>
+    <div class="num reveal"><b><i class="n" data-to="88">88</i><em>%</em></b><h3>Frames localized at 200 m</h3><p>Across a 100 km² search area</p></div>
+  </div>
+  <div class="shell"><p class="numbers-note reveal">Real flights from 60 to 500 m · consumer drone camera · offline processing · TRL 3. Errors measured against the drone’s own GPS.</p></div>
+</section>
+
+<!-- Plataformas -->
+<section class="section" id="plataformas">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label">01 — Platforms</div>
+        <h2>Platforms built for the field, not the lab.</h2>
+      </div>
+      <div class="side">
+        <p>The VT-01 flies without GPS on the visual navigation core. VT-02 and VT-03 remain in development, built on computer vision, AI and a human in the loop.</p>
+        <a class="link-arrow" href="#contato" data-interest="Platforms">Talk to us about the platforms <span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="plats">
+      <a class="plat reveal" href="vt-01.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-01</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt01-480.webp 480w, ../midia/produto-vt01-720.webp 720w, ../midia/produto-vt01-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt01-1080.jpg" srcset="../midia/produto-vt01-720.jpg 720w, ../midia/produto-vt01-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-01, high-wing VTOL aircraft with four lift rotors, studio shot" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-01</h3>
+          <span class="role">Surveillance and reconnaissance</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+      <a class="plat reveal" href="vt-02.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-02</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt02-480.webp 480w, ../midia/produto-vt02-720.webp 720w, ../midia/produto-vt02-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt02-1080.jpg" srcset="../midia/produto-vt02-720.jpg 720w, ../midia/produto-vt02-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-02, counter-drone VTOL interceptor with a conical fuselage and four rotors, studio shot" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-02</h3>
+          <span class="role">C-UAS interception · VTOL</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+      <a class="plat reveal" href="vt-03.html">
+        <div class="plat-img">
+          <span class="plat-tag">VT-03</span>
+          <picture>
+            <source type="image/webp" srcset="../midia/produto-vt03-480.webp 480w, ../midia/produto-vt03-720.webp 720w, ../midia/produto-vt03-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="../midia/produto-vt03-1080.jpg" srcset="../midia/produto-vt03-720.jpg 720w, ../midia/produto-vt03-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-03, four-propeller multirotor with a carbon-fiber frame, studio shot" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-03</h3>
+          <span class="role">Modular precision · 10K / 15K</span>
+          <span class="st"><i></i>In development</span>
+          <span class="plat-cta">View details <span class="arrow">↗</span></span>
+        </div>
+      </a>
+    </div>
+    <p class="plat-note reveal">All platforms are in development. Performance figures are design targets, not final specifications.</p>
+  </div>
+</section>
+
+<!-- Tecnologia -->
+<section class="section" id="tecnologia">
+  <div class="shell">
+    <div class="tech-head reveal">
+      <div class="label plain">02 — Technology</div>
+      <h2>The map is on board.</h2>
+      <p>The camera recognizes the terrain by matching it against maps loaded before flight. The&nbsp;same computer vision foundation is applied differently on each platform, according to the mission it was built for.</p>
+    </div>
+
+    <figure class="vision reveal" id="vision" aria-label="Illustration: the camera image is matched against the onboard map to estimate the aircraft’s position">
+      <div class="vz-panel vz-cam">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Nadir camera</span>
+        <span class="vz-tag r">Live</span>
+        <span class="vz-tag b" data-vz="cam">Keypoints</span>
+      </div>
+      <div class="vz-panel vz-map">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Onboard map · offline</span>
+        <span class="vz-tag r">N ↑</span>
+        <span class="vz-tag b" data-vz="map">Position estimate</span>
+        <div class="vz-lock" aria-hidden="true"><small>Position estimate</small><b><i></i>Locked</b></div>
+      </div>
+      <svg class="vz-over" aria-hidden="true"></svg>
+      <figcaption>Frame from a real test flight. The markings illustrate the visual correlation principle.</figcaption>
+    </figure>
+
+    <div class="diagram reveal">
+      <svg viewBox="0 0 1200 210" role="img" aria-label="Visual navigation flow: nadir camera, onboard visual correlation and autopilot">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#8e9291"/>
+          </marker>
+        </defs>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2">
+          <text x="0" y="14">POSITION FLOW</text>
+          <text x="1200" y="14" text-anchor="end">NO RF EMISSIONS · PASSIVE</text>
+        </g>
+        <g stroke="rgba(255,255,255,.22)" stroke-width="1">
+          <line x1="0" y1="34" x2="1200" y2="34"/>
+          <line x1="300" y1="114" x2="412" y2="114" marker-end="url(#ar)"/>
+          <line x1="788" y1="114" x2="892" y2="114" marker-end="url(#ar)"/>
+        </g>
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
+          <rect class="fbox" x="0" y="64" width="300" height="100"/>
+          <rect class="fbox" x="420" y="64" width="360" height="100" stroke="rgba(242,102,28,.85)"/>
+          <rect class="fbox" x="900" y="64" width="300" height="100"/>
+        </g>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6">
+          <text class="fnum" x="20" y="88">01</text>
+          <text class="fnum" x="440" y="88">02</text>
+          <text class="fnum" x="920" y="88">03</text>
+        </g>
+        <g fill="#f4f3ef" font-family="General Sans, Inter, sans-serif" font-size="19">
+          <text x="20" y="114">Nadir camera</text>
+          <text x="440" y="114">Visual correlation</text>
+          <text x="920" y="114">Autopilot</text>
+        </g>
+        <g fill="#8e9291" font-family="Inter, sans-serif" font-size="11.5">
+          <text x="20" y="136">Daylight EO or thermal</text>
+          <text x="440" y="136">Ground features + offline maps</text>
+          <text x="440" y="152" fill="#c9c9c4">Position and confidence score</text>
+          <text x="920" y="136">Stock avionics</text>
+        </g>
+        <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4">
+          <text x="350" y="106" text-anchor="middle">FRAMES</text>
+          <text x="844" y="106" text-anchor="middle">POSITION</text>
+          <text x="0" y="196">MAPS LOADED PRE-FLIGHT</text>
+          <text x="1200" y="196" text-anchor="end">AMBIGUOUS FRAMES ARE DISCARDED</text>
+        </g>
+        <!-- linha de etapas: desenhada pela rolagem (JS), cada no acende quando a linha chega -->
+        <g class="fline" aria-hidden="true">
+          <line x1="0" y1="179" x2="1200" y2="179" stroke="rgba(255,255,255,.1)"/>
+          <path d="M150 164V179M600 164V179M1050 164V179" stroke="rgba(255,255,255,.18)"/>
+          <line class="fdraw" x1="0" y1="179" x2="1200" y2="179" stroke="#f2661c" stroke-width="1.5"/>
+          <circle class="fnode" cx="150" cy="179" r="3.5"/>
+          <circle class="fnode" cx="600" cy="179" r="3.5"/>
+          <circle class="fnode" cx="1050" cy="179" r="3.5"/>
+        </g>
+      </svg>
+      <div class="flow-m">
+        <i class="fm-track" aria-hidden="true"></i><i class="fm-draw" aria-hidden="true"></i>
+        <div class="step"><small>01 — Sensor</small><b>Nadir camera</b><p>Continuous terrain capture, in daylight EO or thermal.</p></div>
+        <div class="step"><small>02 — Onboard computer</small><b>Visual correlation</b><p>Matches the image against offline maps and computes position with a confidence score.</p></div>
+        <div class="step"><small>03 — Flight control</small><b>Autopilot</b><p>Takes the position like a standard navigation receiver, with no changes to the avionics.</p></div>
+      </div>
+    </div>
+
+    <div class="pillars reveal">
+      <div class="pillar">
+        <small>01</small>
+        <h3>No external infrastructure</h3>
+        <p>Reference maps are loaded on board before takeoff. No step depends on satellites, cellular networks or ground stations.</p>
+      </div>
+      <div class="pillar">
+        <small>02</small>
+        <h3>Integrates like a GNSS</h3>
+        <p>Position is output in the autopilot’s standard protocols, enabling retrofit without rewriting the avionics.</p>
+      </div>
+      <div class="pillar">
+        <small>03</small>
+        <h3>Knows when it doesn’t know</h3>
+        <p>Every fix carries a confidence score. Ambiguous frames are silently discarded instead of propagating a false position.</p>
+      </div>
+    </div>
+
+    <div class="compat reveal">
+      <span><b>Compatibility:</b> off-the-shelf flight controllers</span>
+      <span><b>Interfaces:</b> UART · CAN · Ethernet · Linux ARM64</span>
+    </div>
+  </div>
+</section>
+
+<!-- Investimento -->
+<section class="section paper" id="investimento">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label plain">03 — Investment</div>
+        <h2>A defense thesis with software at its core.</h2>
+      </div>
+      <div class="side">
+        <p>Early-stage startup raising capital to take the VT-01 from prototype to operations with partners. Two revenue streams: platforms and licensing of the navigation core.</p>
+      </div>
+    </div>
+
+    <div class="invest-grid reveal">
+      <div class="invest">
+        <small>01 · Market</small>
+        <h3>Autonomy is the bottleneck</h3>
+        <p>Uncrewed fleets depend on GNSS and open datalinks. Low-cost jamming and spoofing turn that dependency into a weakness and drive demand for passive, onboard navigation.</p>
+      </div>
+      <div class="invest">
+        <small>02 · Product and IP</small>
+        <h3>Proprietary software</h3>
+        <p>The computer vision core is built in-house, runs on board and is vendor-independent. It powers the VT-01 and can be licensed for third-party aircraft.</p>
+      </div>
+      <div class="invest">
+        <small>03 · Revenue model</small>
+        <h3>Platform + license</h3>
+        <p>Aircraft sales, core licensing for integrators, and contracts for support, training and mission-map updates.</p>
+      </div>
+      <div class="invest">
+        <small>04 · Use of funds</small>
+        <h3>From prototype to field</h3>
+        <p>Engineering team, prototypes of all three platforms, a test campaign, and groundwork for certification and initial production.</p>
+      </div>
+    </div>
+
+    <div class="phases reveal">
+      <div class="phase">
+        <small>Phase 01</small>
+        <span class="stage now">In progress</span>
+        <h3>Simulation and core</h3>
+        <p>Visual navigation core, map pipelines and validation in simulation.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 02</small>
+        <span class="stage now">In progress</span>
+        <h3>Prototypes</h3>
+        <p>Core integration into the VT-01, VT-02 and VT-03 prototypes, and bench testing.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 03</small>
+        <span class="stage">Planned</span>
+        <h3>Test campaign</h3>
+        <p>Supervised flights and data collection under controlled conditions, with partners.</p>
+      </div>
+      <div class="phase">
+        <small>Phase 04</small>
+        <span class="stage">Planned</span>
+        <h3>Pilots and production</h3>
+        <p>Assisted operations with partner institutions and preparation for initial production.</p>
+      </div>
+    </div>
+
+    <div class="ask reveal">
+      <p><b>We’re looking for</b> strategic investors, test partners and acceleration programs. Financials and test results available under NDA.</p>
+      <a class="btn ink" href="#contato">Talk to the team <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Aplicações -->
+<section class="section" id="aplicacoes">
+  <div class="shell">
+    <div class="apps-head reveal">
+      <div>
+        <div class="label">04 — Applications</div>
+        <h2>Where Votan operates.</h2>
+      </div>
+      <p class="mute" style="max-width:34ch;font-size:14px">Every mission gets the right aircraft. GPS-free navigation is the VT-01’s domain.</p>
+    </div>
+    <div class="app-list" id="apps"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head reveal">
+      <div>
+        <div class="label">Frequently asked questions</div>
+        <h2>Questions from investors and engineers.</h2>
+      </div>
+      <div class="side">
+        <p>Straight answers on the technology, the current stage and the business model. For more detail, talk to engineering.</p>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>How does the VT-01 navigate without GPS?<span class="plus">+</span></summary>
+        <div class="a">A nadir camera captures the terrain, and an onboard computer matches the image against maps loaded before flight. Position is output over a standard navigation protocol, with no radio-frequency emissions.</div>
+      </details>
+      <details>
+        <summary>Does it work at night or in bad weather?<span class="plus">+</span></summary>
+        <div class="a">The sensor can be daylight electro-optical or thermal. In low light, the thermal channel keeps the visual correlation going. Extreme conditions are still being covered by the test campaign.</div>
+      </details>
+      <details>
+        <summary>Is it only for defense?<span class="plus">+</span></summary>
+        <div class="a">No. The platforms and the VT-01 navigation core also serve public safety, critical infrastructure, environmental monitoring and search and rescue.</div>
+      </details>
+      <details>
+        <summary>How does it integrate with existing aircraft?<span class="plus">+</span></summary>
+        <div class="a">The core delivers position like a GNSS receiver, enabling retrofit on aircraft with off-the-shelf flight controllers without rewriting the avionics.</div>
+      </details>
+      <details>
+        <summary>What stage is the program at?<span class="plus">+</span></summary>
+        <div class="a">The navigation core has already flown in real tests from 60 to 500 m (consumer drone camera, offline processing), with results such as 99% of frames localized at 200 m. The platforms are in development at TRL 3: published results are real, and production figures are targets to be reached with partners.</div>
+      </details>
+      <details>
+        <summary>How does Votan make money?<span class="plus">+</span></summary>
+        <div class="a">Platform sales, navigation core licensing for integrators, and contracts for support, training and mission-map updates.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="section" id="cta" style="border-bottom:0">
+  <div class="shell">
+    <div class="cta-band reveal">
+      <div class="label plain">Next step</div>
+      <h2>Let’s build air sovereignty.</h2>
+      <p class="lead" style="max-width:56ch;margin:20px auto 0">We work with investors, government agencies, integrators and acceleration programs. The next step is a conversation.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#contato">Talk to the team <span class="arrow">→</span></a>
+        <a class="btn" href="mailto:info@votandynamics.tech?subject=Votan%20Dynamics%20Deck">Request the deck <span class="arrow">↗</span></a>
+      </div>
+      <a class="direct-link" href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contato -->
+<section class="section" id="contato" style="border-bottom:0">
+  <div class="shell contact">
+    <div class="reveal">
+      <div class="label">05 — Contact</div>
+      <h2>Talk to engineering.</h2>
+      <p class="lead" style="margin-top:22px;max-width:44ch">Institutions that operate aerial systems, integrators, acceleration programs and investors. Same path for everyone.</p>
+      <div class="direct">
+        <small>Direct line</small>
+        <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+      </div>
+      <div class="steps">
+        <div><small>Step 01</small><p>Intro call and context on your organization.</p></div>
+        <div><small>Step 02</small><p>Technical briefing on the platforms and the core.</p></div>
+        <div><small>Step 03</small><p>NDA and a joint plan.</p></div>
+      </div>
+    </div>
+
+    <form id="f" class="reveal">
+      <div class="form-head"><span>Contact request</span><b>Direct reply</b></div>
+      <div class="form-row">
+        <label>Name
+          <input id="fn" required autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Organization
+          <input id="fo" autocomplete="organization" placeholder="Company, agency or fund">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Email
+          <input id="fe" type="email" required autocomplete="email" placeholder="name@organization.com">
+        </label>
+        <label>Interest
+          <select id="fi">
+            <option>VT-01 · ISR</option>
+            <option>VT-02 · C-UAS</option>
+            <option>VT-03 · SMRP</option>
+            <option>Visual navigation core</option>
+            <option>Acceleration / Investment</option>
+            <option>Press</option>
+          </select>
+        </label>
+      </div>
+      <label>Message
+        <textarea id="fm" placeholder="Context, mission of interest or partnership proposal."></textarea>
+      </label>
+      <button class="btn solid" type="submit" style="justify-self:start">Send message <span class="arrow">→</span></button>
+      <div id="ok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="shell">
+    <div class="foot">
+      <div class="foot-brand">
+        <a href="#topo" aria-label="Votan Dynamics — home">
+          <img src="../midia/votan_logo_completo_claro.png" alt="Votan Dynamics">
+        </a>
+        <p>Brazilian startup building uncrewed aerial systems and onboard autonomy for defense, security and critical infrastructure.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Platforms</h4>
+        <ul>
+          <li><a href="vt-01.html">VT-01</a></li>
+          <li><a href="vt-02.html">VT-02 · C-UAS</a></li>
+          <li><a href="vt-03.html">VT-03 · SMRP</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#tecnologia">Technology</a></li>
+          <li><a href="#investimento">Investment</a></li>
+          <li><a href="#aplicacoes">Applications</a></li>
+          <li><a href="#contato">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a></li>
+          <li>Brazil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Votan Dynamics</span>
+      <span>Platforms in development · design target values</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/home.js"></script>
+</body>
+</html>
