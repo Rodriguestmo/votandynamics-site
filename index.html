@@ -385,11 +385,13 @@ p { margin: 0; }
 /* Plataformas */
 .plats { margin-top: clamp(44px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--line-soft); }
 .plat { position: relative; background: var(--near); overflow: hidden; display: block; text-decoration: none; }
-.plat-img { position: relative; aspect-ratio: 3 / 3.4; overflow: hidden; }
+/* Fotos de produto em estudio: a area da imagem fica com o cinza do estudio e o texto do card vai abaixo dela */
+.plat-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #d6d6d4; }
+.plat-img picture { position: absolute; inset: 0; }
 /* scale/translate individuais: o zoom do hover transiciona, o parallax (--py, via JS) acompanha o scroll sem atraso */
-.plat-img img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; translate: 0 var(--py, 0px); filter: saturate(.55) contrast(1.06) brightness(.8); transition: scale .9s cubic-bezier(.22, .61, .36, 1), filter .4s; }
-.plat:hover .plat-img img { scale: 1.14; filter: saturate(.7) contrast(1.06) brightness(.9); }
-.plat-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .12) 0%, transparent 40%, rgba(0, 0, 0, .88) 100%); }
+.plat-img img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; translate: 0 var(--py, 0px); filter: saturate(.8) contrast(1.03) brightness(.93); transition: scale .9s cubic-bezier(.22, .61, .36, 1), filter .4s; }
+.plat:hover .plat-img img { scale: 1.13; filter: saturate(.9) contrast(1.03) brightness(1); }
+.plat-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 42%, transparent 58%, rgba(0, 0, 0, .2) 100%); pointer-events: none; }
 .plat-tag {
   position: absolute;
   top: 16px;
@@ -399,9 +401,9 @@ p { margin: 0; }
   font-size: 10px;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--paper-ink);
 }
-.plat-content { position: absolute; inset: auto 16px 16px; z-index: 2; display: grid; gap: 8px; }
+.plat-content { position: relative; z-index: 2; display: grid; gap: 8px; padding: 20px 18px 24px; }
 .plat-content h3 { font-size: clamp(19px, 1.8vw, 26px); text-transform: uppercase; letter-spacing: -.01em; }
 .plat-content .role { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .plat-content .st { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 4px; }
@@ -644,6 +646,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .plats { grid-template-columns: 1fr 1fr; }
   .plats .plat:first-child { grid-column: 1 / -1; }
   .plats .plat:first-child .plat-img { aspect-ratio: 16 / 8; }
+  .plats .plat:first-child .plat-img img { object-position: 50% 58%; }
   .section-head { grid-template-columns: 1fr; align-items: start; }
   .section-head .side { max-width: 560px; }
   .invest-grid { grid-template-columns: 1fr; }
@@ -679,7 +682,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .spec-list div { flex-wrap: wrap; row-gap: 4px; }
   .spec-list dd { text-align: left; flex-basis: 100%; }
   .plats { grid-template-columns: 1fr; }
-  .plat-img, .plats .plat:first-child .plat-img { aspect-ratio: 4 / 3.4; }
+  .plat-img, .plats .plat:first-child .plat-img { aspect-ratio: 5 / 4; }
   .plat-content h3 { font-size: 22px; }
   .plat-note { font-size: 11.5px; }
   .pillars, .phases, .form-row { grid-template-columns: 1fr; }
@@ -893,37 +896,46 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
       <a class="plat reveal" href="vt-01.html">
         <div class="plat-img">
           <span class="plat-tag">VT-01</span>
-          <img src="midia/foto-vt01.jpg" alt="VT-01, aeronave de asa fixa para vigilância" decoding="async">
-          <div class="plat-content">
-            <h3>VT-01</h3>
-            <span class="role">Vigilância e reconhecimento</span>
-            <span class="st"><i></i>Em desenvolvimento</span>
-            <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
-          </div>
+          <picture>
+            <source type="image/webp" srcset="midia/produto-vt01-480.webp 480w, midia/produto-vt01-720.webp 720w, midia/produto-vt01-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="midia/produto-vt01-1080.jpg" srcset="midia/produto-vt01-720.jpg 720w, midia/produto-vt01-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-01, aeronave VTOL de asa alta com quatro rotores de sustentação, em estúdio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-01</h3>
+          <span class="role">Vigilância e reconhecimento</span>
+          <span class="st"><i></i>Em desenvolvimento</span>
+          <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
         </div>
       </a>
       <a class="plat reveal" href="vt-02.html">
         <div class="plat-img">
           <span class="plat-tag">VT-02</span>
-          <img src="midia/foto-vt02.jpg" alt="VT-02, interceptador VTOL anti-drone" decoding="async">
-          <div class="plat-content">
-            <h3>VT-02</h3>
-            <span class="role">Interceptação C-UAS · VTOL</span>
-            <span class="st"><i></i>Em desenvolvimento</span>
-            <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
-          </div>
+          <picture>
+            <source type="image/webp" srcset="midia/produto-vt02-480.webp 480w, midia/produto-vt02-720.webp 720w, midia/produto-vt02-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="midia/produto-vt02-1080.jpg" srcset="midia/produto-vt02-720.jpg 720w, midia/produto-vt02-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-02, interceptador VTOL anti-drone de fuselagem cônica com quatro rotores, em estúdio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-02</h3>
+          <span class="role">Interceptação C-UAS · VTOL</span>
+          <span class="st"><i></i>Em desenvolvimento</span>
+          <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
         </div>
       </a>
       <a class="plat reveal" href="vt-03.html">
         <div class="plat-img">
           <span class="plat-tag">VT-03</span>
-          <img src="midia/foto-vt03.jpg" alt="VT-03, vetor modular de precisão" decoding="async">
-          <div class="plat-content">
-            <h3>VT-03</h3>
-            <span class="role">Precisão modular · 10K / 15K</span>
-            <span class="st"><i></i>Em desenvolvimento</span>
-            <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
-          </div>
+          <picture>
+            <source type="image/webp" srcset="midia/produto-vt03-480.webp 480w, midia/produto-vt03-720.webp 720w, midia/produto-vt03-1080.webp 1080w" sizes="(max-width: 1080px) 100vw, 33vw">
+            <img src="midia/produto-vt03-1080.jpg" srcset="midia/produto-vt03-720.jpg 720w, midia/produto-vt03-1080.jpg 1080w" sizes="(max-width: 1080px) 100vw, 33vw" alt="VT-03, multirrotor de quatro hélices com estrutura em fibra de carbono, em estúdio" width="1080" height="1080" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="plat-content">
+          <h3>VT-03</h3>
+          <span class="role">Precisão modular · 10K / 15K</span>
+          <span class="st"><i></i>Em desenvolvimento</span>
+          <span class="plat-cta">Ver detalhes <span class="arrow">↗</span></span>
         </div>
       </a>
     </div>

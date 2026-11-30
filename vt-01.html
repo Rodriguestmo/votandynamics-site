@@ -10,11 +10,11 @@
 <meta property="og:description" content="A VT-01 é a aeronave não tripulada que navega sem GPS usando IA de visão computacional embarcada.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://votandynamics.tech/">
-<meta property="og:image" content="https://votandynamics.tech/midia/foto-vt01.jpg">
+<meta property="og:image" content="https://votandynamics.tech/midia/produto-vt01-1080.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Votan Dynamics — Plataformas projetadas para o campo, não para o laboratório.">
 <meta name="twitter:description" content="Startup brasileira de sistemas aéreos não tripulados. A VT-01 navega por visão computacional, sem depender de GPS. Projetada para o campo.">
-<meta name="twitter:image" content="https://votandynamics.tech/midia/foto-vt01.jpg">
+<meta name="twitter:image" content="https://votandynamics.tech/midia/produto-vt01-1080.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -604,11 +604,19 @@ footer { padding: 64px 0 40px; background: var(--black); }
 }
 </style>
 <style>
-.detail-hero { position: relative; min-height: 62vh; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line-soft); }
-.detail-media { position: absolute; inset: 0; }
-.detail-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.55) contrast(1.06) brightness(.6); }
-.detail-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 42%, rgba(0,0,0,.88) 100%); }
-.detail-hero .shell { position: relative; z-index: 2; padding-top: 150px; padding-bottom: 60px; display: grid; gap: 20px; }
+/* Topo: texto no fundo escuro a esquerda, foto de produto em estudio a direita (no mobile, foto em cima).
+   A foto comeca abaixo do menu fixo para os links nunca ficarem sobre o cinza claro. */
+.detail-hero { position: relative; border-bottom: 1px solid var(--line-soft); }
+.detail-hero .shell { position: relative; padding-top: calc(64px + clamp(28px, 4vw, 56px)); padding-bottom: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.detail-copy { display: grid; gap: 20px; align-content: end; }
+.detail-media { position: relative; aspect-ratio: 5 / 4; overflow: hidden; background: #d6d6d4; }
+.detail-media picture { position: absolute; inset: 0; }
+.detail-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.03); }
+.detail-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 45%, transparent 60%, rgba(0, 0, 0, .18) 100%); pointer-events: none; }
+@media (max-width: 900px) {
+  .detail-hero .shell { grid-template-columns: 1fr; }
+  .detail-media { order: -1; aspect-ratio: 4 / 3; }
+}
 .detail-hero h1 { font-size: clamp(44px, 7vw, 96px); }
 .detail-hero .role { color: var(--soft); font-size: clamp(15px, 1.4vw, 18px); max-width: 56ch; }
 .detail-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
@@ -646,12 +654,19 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 
 <header class="detail-hero" id="topo">
-  <div class="detail-media"><img src="midia/foto-vt01.jpg" alt="VT-01, Vigilância e reconhecimento persistente"></div>
   <div class="shell">
-    <div class="label">VT-01 · Vigilância e reconhecimento persistente</div>
-    <h1>VT-01</h1>
-    <p class="role">A VT-01 combina uma câmera nadir e um computador de bordo com IA de visão computacional. A aeronave reconhece o terreno, estima a própria posição e segue a missão onde o GNSS não existe.</p>
-    <span class="detail-status"><i></i>TRL 3 · Em desenvolvimento</span>
+    <div class="detail-copy">
+      <div class="label">VT-01 · Vigilância e reconhecimento persistente</div>
+      <h1>VT-01</h1>
+      <p class="role">A VT-01 combina uma câmera nadir e um computador de bordo com IA de visão computacional. A aeronave reconhece o terreno, estima a própria posição e segue a missão onde o GNSS não existe.</p>
+      <span class="detail-status"><i></i>TRL 3 · Em desenvolvimento</span>
+    </div>
+    <div class="detail-media">
+      <picture>
+        <source type="image/webp" srcset="midia/produto-vt01-720.webp 720w, midia/produto-vt01-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 52vw">
+        <img src="midia/produto-vt01-1080.jpg" srcset="midia/produto-vt01-720.jpg 720w, midia/produto-vt01-1080.jpg 1080w" sizes="(max-width: 900px) 100vw, 52vw" alt="VT-01, aeronave VTOL de asa alta com quatro rotores de sustentação, em estúdio" width="1080" height="1080" fetchpriority="high">
+      </picture>
+    </div>
   </div>
 </header>
 
