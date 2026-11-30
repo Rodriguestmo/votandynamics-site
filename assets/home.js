@@ -1,5 +1,37 @@
 /* Scripts da home (PT e EN). Cada bloco fica isolado: se um falhar, os outros seguem de pe. */
 const votanRoot = new URL('..', document.currentScript.src).href;
+/* textos gerados pelo JS, no idioma da pagina (html lang) */
+const votanT = document.documentElement.lang === 'en' ? {
+  menu: 'Menu', close: 'Close',
+  apps: [
+    ['Border patrol', 'Persistent coverage of long, remote stretches, including under electromagnetic interference.', 'VT-01'],
+    ['Counter-drone defense', 'Protection of bases, convoys and sensitive infrastructure against hostile drones.', 'VT-02'],
+    ['Modular precision employment', 'Tactical vector operated from a protected position, with payload and range configurations.', 'VT-03'],
+    ['Critical infrastructure', 'Autonomous patrols over power plants, ports, mines and industrial sites.', 'VT-01 · VT-02'],
+    ['Search and rescue', 'Operations in valleys, ridgelines and dense forest where satellite signal degrades.', 'VT-01'],
+    ['Environmental monitoring', 'Continuous surveillance of large areas against wildfires and illegal incursions.', 'VT-01'],
+    ['Industrial inspection', 'Power lines, substations and dams under heavy electromagnetic interference.', 'Visual core'],
+    ['Mapping and reconnaissance', 'Terrain survey and reference-map updates for GNSS-free operations.', 'Visual core']
+  ],
+  name: 'Name', org: 'Organization', none: 'Not provided', interest: 'Interest',
+  ready: (href, mail) => `Message ready. <a href="${href}">Open it in your email client</a> or write to ${mail}.`,
+  kpDetect: 'Keypoints · detecting', searching: 'Searching for matches', kp: 'Keypoints', correlating: 'Correlating', locked: 'Position estimate · locked'
+} : {
+  menu: 'Menu', close: 'Fechar',
+  apps: [
+    ['Patrulha de fronteira', 'Cobertura persistente de faixas extensas e remotas, inclusive sob interferência eletromagnética.', 'VT-01'],
+    ['Defesa anti-drone', 'Proteção de bases, comboios e infraestruturas sensíveis contra vetores hostis.', 'VT-02'],
+    ['Emprego modular de precisão', 'Vetor tático operado de posição protegida, com configurações de carga e alcance.', 'VT-03'],
+    ['Infraestrutura crítica', 'Rondas autônomas em usinas, portos, mineradoras e plantas industriais.', 'VT-01 · VT-02'],
+    ['Busca e resgate', 'Operação em vales, serras e mata fechada onde o sinal de satélite degrada.', 'VT-01'],
+    ['Monitoramento ambiental', 'Vigilância contínua de grandes áreas contra focos de incêndio e incursões ilegais.', 'VT-01'],
+    ['Inspeção industrial', 'Linhas de transmissão, subestações e barragens com forte interferência eletromagnética.', 'Núcleo visual'],
+    ['Mapeamento e reconhecimento', 'Levantamento de terreno e atualização de mapas de referência para operação sem GNSS.', 'Núcleo visual']
+  ],
+  name: 'Nome', org: 'Organização', none: 'Não informada', interest: 'Interesse',
+  ready: (href, mail) => `Mensagem preparada. <a href="${href}">Abrir no seu cliente de e-mail</a> ou escrever para ${mail}.`,
+  kpDetect: 'Pontos-chave · detectando', searching: 'Buscando correspondências', kp: 'Pontos-chave', correlating: 'Correlacionando', locked: 'Posição estimada · travada'
+};
 
 try {
 /* ---------- Navegação ---------- */
@@ -26,12 +58,12 @@ onScroll();
 const closeDrawer = () => {
   drawer.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
-  menuBtn.textContent = 'Menu';
+  menuBtn.textContent = votanT.menu;
 };
 menuBtn.addEventListener('click', () => {
   const open = drawer.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Fechar' : 'Menu';
+  menuBtn.textContent = open ? votanT.close : votanT.menu;
 });
 drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 document.addEventListener('keydown', e => {
@@ -65,16 +97,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Aplicações ---------- */
-const apps = [
-  ['Patrulha de fronteira', 'Cobertura persistente de faixas extensas e remotas, inclusive sob interferência eletromagnética.', 'VT-01'],
-  ['Defesa anti-drone', 'Proteção de bases, comboios e infraestruturas sensíveis contra vetores hostis.', 'VT-02'],
-  ['Emprego modular de precisão', 'Vetor tático operado de posição protegida, com configurações de carga e alcance.', 'VT-03'],
-  ['Infraestrutura crítica', 'Rondas autônomas em usinas, portos, mineradoras e plantas industriais.', 'VT-01 · VT-02'],
-  ['Busca e resgate', 'Operação em vales, serras e mata fechada onde o sinal de satélite degrada.', 'VT-01'],
-  ['Monitoramento ambiental', 'Vigilância contínua de grandes áreas contra focos de incêndio e incursões ilegais.', 'VT-01'],
-  ['Inspeção industrial', 'Linhas de transmissão, subestações e barragens com forte interferência eletromagnética.', 'Núcleo visual'],
-  ['Mapeamento e reconhecimento', 'Levantamento de terreno e atualização de mapas de referência para operação sem GNSS.', 'Núcleo visual']
-];
+const apps = votanT.apps;
 const appsEl = document.getElementById('apps');
 if (appsEl) {
   appsEl.innerHTML = apps.map((a, idx) =>
@@ -94,9 +117,9 @@ document.getElementById('f').addEventListener('submit', e => {
   const assunto = document.getElementById('fi').value;
   const msg = document.getElementById('fm').value.trim();
   const subject = encodeURIComponent(`[Votan] ${assunto}${org ? ' — ' + org : ''}`);
-  const body = encodeURIComponent(`Nome: ${nome}\nOrganização: ${org || 'Não informada'}\nInteresse: ${assunto}\n\n${msg}`);
+  const body = encodeURIComponent(`${votanT.name}: ${nome}\n${votanT.org}: ${org || votanT.none}\n${votanT.interest}: ${assunto}\n\n${msg}`);
   document.getElementById('ok').innerHTML =
-    `Mensagem preparada. <a href="mailto:info@votandynamics.tech?subject=${subject}&body=${body}">Abrir no seu cliente de e-mail</a> ou escrever para info@votandynamics.tech.`;
+    votanT.ready(`mailto:info@votandynamics.tech?subject=${subject}&body=${body}`, 'info@votandynamics.tech');
 });
 
 
@@ -365,12 +388,12 @@ if (vz) {
     build();
     void vz.offsetWidth; /* reinicia as animacoes CSS do rotulo */
     vz.classList.add('vz-anim');
-    status('Pontos-chave · detectando', 'Buscando correspondências', 'cam');
-    later(() => status('Pontos-chave', 'Correlacionando'), 1400);
-    later(() => status('Pontos-chave', 'Posição estimada · travada', 'map'), 4200);
+    status(votanT.kpDetect, votanT.searching, 'cam');
+    later(() => status(votanT.kp, votanT.correlating), 1400);
+    later(() => status(votanT.kp, votanT.locked, 'map'), 4200);
     later(() => { if (running) next(); else paused = true; }, 8200);
   };
-  const settle = () => { vz.classList.remove('vz-anim', 'out'); over.classList.remove('out'); build(); status('Pontos-chave', 'Posição estimada · travada', 'map'); };
+  const settle = () => { vz.classList.remove('vz-anim', 'out'); over.classList.remove('out'); build(); status(votanT.kp, votanT.locked, 'map'); };
 
   const start = () => {
     drawMap(); drawCam(poses[pose]); kps[pose] = detect();

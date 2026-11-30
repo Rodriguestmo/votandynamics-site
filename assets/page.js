@@ -1,4 +1,5 @@
 /* Scripts das paginas internas (VT e privacidade, PT e EN). */
+const votanMenu = document.documentElement.lang === 'en' ? ['Menu', 'Close'] : ['Menu', 'Fechar'];
 try {
 const topNav = document.getElementById('topNav');
 const progress = document.getElementById('progress');
@@ -23,12 +24,12 @@ onScroll();
 const closeDrawer = () => {
   drawer.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
-  menuBtn.textContent = 'Menu';
+  menuBtn.textContent = votanMenu[0];
 };
 menuBtn.addEventListener('click', () => {
   const open = drawer.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Fechar' : 'Menu';
+  menuBtn.textContent = open ? votanMenu[1] : votanMenu[0];
 });
 drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 document.addEventListener('keydown', e => {
