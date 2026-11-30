@@ -795,6 +795,19 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 @media (max-height: 500px) and (orientation: landscape) {
   .hud-tel, .hud-alt, .hud-alt-rd, .hud-lock, .hud-stat, .hud-hdg .rd { display: none; }
 }
+/* deitado e largo (iPhone 12-16 e maiores): titulo, texto e botoes cabem na primeira tela (antes o botao ficava abaixo da dobra) */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 721px) {
+  .hud { --hud-top: 66px; }
+  .hero-inner { padding-block: 94px 70px; }
+  .hero-kicker { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(28px, 4vw, 36px); max-width: 24ch; }
+  .hero-sub { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .hero-cta { margin-top: 16px; }
+  .hero-foot .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-foot .cell { padding: 8px 0 10px; }
+  .hero-foot .cell:nth-child(3) { padding-left: 22px; border-left: 1px solid var(--line); border-top: 0; }
+  .hero-foot .cell:nth-child(4) { border-top: 0; }
+}
 @media (max-width: 380px) {
   .top { height: 56px; }
   .brand img { height: 18px; }
