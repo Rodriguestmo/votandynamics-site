@@ -451,6 +451,57 @@ p { margin: 0; }
 .compat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: clamp(40px, 5vw, 64px); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .compat b { color: var(--soft); font-weight: 400; }
 
+/* Visao da maquina: camera x mapa embarcado. Estado sem animacao (sem JS, reduced-motion,
+   ou durante resize) = quadro final estatico; .vz-anim liga a sequencia em CSS a cada ciclo. */
+.vision { position: relative; margin: clamp(40px, 5vw, 70px) 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(48px, 7vw, 120px); row-gap: 16px; }
+.vz-panel { position: relative; aspect-ratio: 4 / 3; background: #0b0b0b; border: 1px solid var(--line-soft); overflow: hidden; }
+.vz-panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s ease; }
+.vz-cam canvas { filter: saturate(.5) contrast(1.06) brightness(.74); }
+.vz-map canvas { filter: grayscale(1) contrast(1.3) brightness(.55); }
+.vz-panel.swap canvas { opacity: 0; }
+.vz-map::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 100% 16.667%, linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 12.5% 100%; }
+/* mira fixa no centro da camera: e o mesmo ponto que a reticula trava no mapa */
+.vz-cam::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; width: 22px; height: 22px; translate: -50% -50%; background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) center / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, .55)) center / 100% 1px no-repeat; }
+.vz-tag { position: absolute; z-index: 2; top: 10px; left: 10px; padding: 5px 8px; background: rgba(0, 0, 0, .6); font: 400 9.5px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+.vz-tag.r { left: auto; right: 10px; }
+.vz-tag.b { top: auto; bottom: 10px; color: var(--mute); transition: color .3s; }
+.vz-tag.b.hot { color: var(--acc); }
+.vz-over { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.vision figcaption { grid-column: 1 / -1; font-size: 12px; color: var(--mute); }
+.vz-kp { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 1; }
+.vz-mp { fill: var(--acc); }
+.vz-ln { stroke: rgba(242, 102, 28, .42); stroke-width: 1; fill: none; }
+.vz-fp { fill: rgba(242, 102, 28, .07); stroke: rgba(255, 255, 255, .55); stroke-width: 1; stroke-dasharray: 4 4; }
+.vz-trail { fill: none; stroke: rgba(242, 102, 28, .45); stroke-width: 1; stroke-dasharray: 2 4; }
+.vz-tr { fill: rgba(242, 102, 28, .55); }
+.vz-rt { fill: none; stroke: var(--acc); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+.vz-lock { position: absolute; z-index: 4; display: grid; gap: 4px; padding: 7px 9px; background: rgba(0, 0, 0, .72); border-left: 2px solid var(--acc); font-family: var(--mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.vz-lock small { font-size: 8.5px; color: var(--mute); }
+.vz-lock b { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 400; color: var(--acc); }
+.vz-lock b i { width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+.vz-lock:not([style]) { display: none; }
+/* sequencia de um ciclo: pontos -> linhas -> pegada -> mira trava -> rotulo */
+@keyframes vzPop { from { opacity: 0; transform: scale(2.4); } }
+@keyframes vzFade { from { opacity: 0; } }
+@keyframes vzDraw { from { stroke-dashoffset: var(--len); } }
+@keyframes vzAim { from { opacity: 0; transform: scale(3.2) rotate(45deg); } 70% { opacity: 1; } }
+@keyframes vzLock { from { stroke: rgba(255, 255, 255, .8); } }
+@keyframes vzBlink { 50% { opacity: .25; } }
+.vz-anim .vz-kp { transform-box: fill-box; transform-origin: center; animation: vzPop .45s cubic-bezier(.22, .61, .36, 1) both; animation-delay: var(--d); }
+.vz-anim .vz-ln { stroke-dasharray: var(--len); animation: vzDraw .7s cubic-bezier(.65, 0, .35, 1) both; animation-delay: var(--d); }
+.vz-anim .vz-mp { animation: vzFade .3s ease both; animation-delay: var(--d); }
+.vz-anim .vz-fp { animation: vzFade .6s ease 3.1s both; }
+.vz-anim .vz-rt { animation: vzAim .9s cubic-bezier(.19, 1, .22, 1) 3.3s both, vzLock .2s linear 4.15s both; }
+.vz-anim .vz-lock { animation: vzFade .35s ease 4.2s both; }
+.vz-anim .vz-lock b i { animation: vzBlink 1.1s steps(1) 4.2s 3; }
+.vz-over.out > g { opacity: 0; transition: opacity .45s ease; }
+.vision.out .vz-lock { opacity: 0; transition: opacity .3s ease; }
+@media (max-width: 720px) {
+  .vision { grid-template-columns: 1fr; row-gap: 40px; }
+  .vision figcaption { margin-top: -24px; }
+  .vz-tag { font-size: 8.5px; letter-spacing: .14em; }
+}
+
 /* Investimento (papel) */
 .paper { background: var(--paper); color: var(--paper-ink); border-bottom: 0; }
 .paper .label { color: #5d5c55; }
@@ -888,6 +939,24 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
       <h2>O mapa está a bordo.</h2>
       <p>A câmera reconhece o terreno comparando-o com mapas carregados antes do voo. A&nbsp;mesma base de visão computacional é aplicada de forma diferente em cada plataforma, de acordo com a missão para a qual ela foi projetada.</p>
     </div>
+
+    <figure class="vision reveal" id="vision" aria-label="Ilustração: a imagem da câmera é comparada com o mapa embarcado para estimar a posição da aeronave">
+      <div class="vz-panel vz-cam">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Câmera nadir</span>
+        <span class="vz-tag r">Ao vivo</span>
+        <span class="vz-tag b" data-vz="cam">Pontos-chave</span>
+      </div>
+      <div class="vz-panel vz-map">
+        <canvas aria-hidden="true"></canvas>
+        <span class="vz-tag">Mapa embarcado · offline</span>
+        <span class="vz-tag r">N ↑</span>
+        <span class="vz-tag b" data-vz="map">Posição estimada</span>
+        <div class="vz-lock" aria-hidden="true"><small>Posição estimada</small><b><i></i>Travada</b></div>
+      </div>
+      <svg class="vz-over" aria-hidden="true"></svg>
+      <figcaption>Quadro de um voo real de teste. As marcações ilustram o princípio da correlação visual.</figcaption>
+    </figure>
 
     <div class="diagram reveal">
       <svg viewBox="0 0 1200 210" role="img" aria-label="Fluxo de navegação visual: câmera nadir, correlação visual embarcada e piloto automático">
@@ -1452,6 +1521,176 @@ if (!reduce) {
     const max = root.scrollHeight - innerHeight;
     glide(Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - (id === '#topo' ? 0 : nav.offsetHeight))));
     history.pushState(null, '', id);
+  });
+}
+}
+</script>
+<script>
+/* ---------- Visao da maquina: camera x mapa embarcado ----------
+   Os pontos-chave sao detectados de verdade no quadro (Shi-Tomasi simples); a pegada no mapa
+   sai da mesma geometria que gera a vista da camera, entao as linhas ligam pontos correspondentes. */
+{
+const vz = document.getElementById('vision');
+if (vz) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const camP = vz.querySelector('.vz-cam'), mapP = vz.querySelector('.vz-map');
+  const cam = camP.querySelector('canvas'), map = mapP.querySelector('canvas');
+  const over = vz.querySelector('.vz-over'), lock = vz.querySelector('.vz-lock');
+  const tagCam = vz.querySelector('[data-vz="cam"]'), tagMap = vz.querySelector('[data-vz="map"]');
+  const NS = 'http://www.w3.org/2000/svg';
+  /* imagem 1600x900: o mapa mostra a faixa central 1200x900 (norte para cima);
+     a camera ve uma pegada de 500x375 px da mesma imagem, girada conforme o rumo (graus) */
+  const MX0 = 200, MW = 1200, FW = 500;
+  const poses = [[600, 350, -16], [800, 470, 9], [990, 360, -22], [840, 600, 14], [580, 560, -6]];
+  const kps = [], visited = [0];
+  let pose = 0, img = null, timers = [], running = false, paused = false;
+
+  const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const fit = c => {
+    const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    c.width = Math.round(r.width * d); c.height = Math.round(r.height * d);
+    return [r.width, r.height, d];
+  };
+  const camToImg = (u, v, W, H, p) => {
+    const s = FW / W, a = p[2] * Math.PI / 180, x = (u - W / 2) * s, y = (v - H / 2) * s;
+    return [p[0] + x * Math.cos(a) - y * Math.sin(a), p[1] + x * Math.sin(a) + y * Math.cos(a)];
+  };
+  const drawMap = () => {
+    const [W, , d] = fit(map), k = d * W / MW;
+    map.getContext('2d').setTransform(k, 0, 0, k, -MX0 * k, 0);
+    map.getContext('2d').drawImage(img, 0, 0);
+  };
+  const drawCam = p => {
+    const [W, H, d] = fit(cam), g = cam.getContext('2d'), k = W / FW;
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.translate(W / 2, H / 2); g.scale(k, k); g.rotate(-p[2] * Math.PI / 180); g.translate(-p[0], -p[1]);
+    g.drawImage(img, 0, 0);
+  };
+  const detect = () => {
+    const w = 160, h = 120, o = document.createElement('canvas');
+    o.width = w; o.height = h;
+    const g = o.getContext('2d', { willReadFrequently: true });
+    g.drawImage(cam, 0, 0, w, h);
+    let px;
+    try { px = g.getImageData(0, 0, w, h).data; } catch (e) {
+      /* canvas bloqueado (ex.: aberto via file://): grade pseudoaleatoria */
+      return Array.from({ length: 22 }, (_, i) => [.12 + ((i * 37) % 76) / 100, .2 + ((i * 53) % 60) / 100]);
+    }
+    const L = new Float32Array(w * h), S = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) L[i] = px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11;
+    for (let y = 2; y < h - 2; y++) for (let x = 2; x < w - 2; x++) {
+      let xx = 0, yy = 0, xy = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        const q = (y + j) * w + x + i, gx = L[q + 1] - L[q - 1], gy = L[q + w] - L[q - w];
+        xx += gx * gx; yy += gy * gy; xy += gx * gy;
+      }
+      S[y * w + x] = (xx + yy) / 2 - Math.sqrt(((xx - yy) / 2) ** 2 + xy * xy);
+    }
+    /* fora das faixas dos rotulos (topo/base), ate 2 pontos por celula de uma grade 5x3
+       (espalha pelo quadro em vez de concentrar na mata) e espacamento minimo entre pontos */
+    const cand = [];
+    for (let y = 18; y < h - 20; y++) for (let x = 8; x < w - 8; x++) if (S[y * w + x] > 0) cand.push([S[y * w + x], x, y]);
+    cand.sort((a, b) => b[0] - a[0]);
+    const pts = [], cell = {};
+    for (const [, x, y] of cand) {
+      const c = Math.min(4, Math.floor((x - 8) / 28.8)) + 5 * Math.min(2, Math.floor((y - 18) / 27.3));
+      if ((cell[c] || 0) >= 2 || !pts.every(p => (p[0] - x) ** 2 + (p[1] - y) ** 2 > 120)) continue;
+      cell[c] = (cell[c] || 0) + 1;
+      pts.push([x, y]);
+      if (pts.length >= 26) break;
+    }
+    /* aparecem em varredura, da esquerda para a direita */
+    return pts.sort((p, q) => p[0] - q[0]).map(([x, y]) => [x / w, y / h]);
+  };
+
+  const build = () => {
+    const vr = vz.getBoundingClientRect(), cr = cam.getBoundingClientRect(), mr = map.getBoundingClientRect();
+    const cx = cr.left - vr.left, cy = cr.top - vr.top, mx = mr.left - vr.left, my = mr.top - vr.top;
+    const toMap = (u, v, p = poses[pose]) => {
+      const [X, Y] = camToImg(u, v, cr.width, cr.height, p), k = mr.width / MW;
+      return [mx + (X - MX0) * k, my + Y * k];
+    };
+    over.setAttribute('viewBox', `0 0 ${vr.width.toFixed(1)} ${vr.height.toFixed(1)}`);
+    over.textContent = '';
+    const gTrail = el('g', {}), gMain = el('g', {});
+    /* rastro das posicoes anteriores no mapa */
+    const trail = visited.map(i => toMap(cr.width / 2, cr.height / 2, poses[i]));
+    if (trail.length > 1) gTrail.append(el('polyline', { class: 'vz-trail', points: trail.map(t => t.map(n => n.toFixed(1)).join(',')).join(' ') }));
+    trail.slice(0, -1).forEach(([a, b]) => gTrail.append(el('circle', { class: 'vz-tr', cx: a, cy: b, r: 2 })));
+    kps[pose].forEach(([nu, nv], i) => {
+      const u = nu * cr.width, v = nv * cr.height, X = cx + u, Y = cy + v;
+      gMain.append(el('rect', { class: 'vz-kp', x: (X - 3).toFixed(1), y: (Y - 3).toFixed(1), width: 6, height: 6, style: `--d:${(.2 + i * .045).toFixed(2)}s` }));
+      if (i % 2) return;
+      const [M, N] = toMap(u, v), d = 1.3 + i * .055;
+      gMain.append(el('line', { class: 'vz-ln', x1: X.toFixed(1), y1: Y.toFixed(1), x2: M.toFixed(1), y2: N.toFixed(1), style: `--len:${Math.hypot(M - X, N - Y).toFixed(1)};--d:${d.toFixed(2)}s` }));
+      gMain.append(el('circle', { class: 'vz-mp', cx: M.toFixed(1), cy: N.toFixed(1), r: 2.2, style: `--d:${(d + .55).toFixed(2)}s` }));
+    });
+    const fp = [[0, 0], [cr.width, 0], [cr.width, cr.height], [0, cr.height]].map(([u, v]) => toMap(u, v));
+    gMain.append(el('polygon', { class: 'vz-fp', points: fp.map(t => t.map(n => n.toFixed(1)).join(',')).join(' ') }));
+    const [RX, RY] = toMap(cr.width / 2, cr.height / 2), r = 15, b = 6;
+    gMain.append(el('path', { class: 'vz-rt', d: `M${RX - r} ${RY - r + b}V${RY - r}H${RX - r + b}M${RX + r - b} ${RY - r}H${RX + r}V${RY - r + b}M${RX + r} ${RY + r - b}V${RY + r}H${RX + r - b}M${RX - r + b} ${RY + r}H${RX - r}V${RY + r - b}M${RX - 5} ${RY}H${RX + 5}M${RX} ${RY - 5}V${RY + 5}` }));
+    over.append(gTrail, gMain);
+    /* rotulo ao lado da mira, sem sair do painel */
+    lock.style.left = '0px'; lock.style.top = '0px';
+    const lw = lock.offsetWidth, lh = lock.offsetHeight;
+    let lx = RX - mx + r + 10;
+    if (lx + lw > mr.width - 8) lx = RX - mx - r - 10 - lw;
+    const ly = Math.min(Math.max(RY - my - r - 6, 36), mr.height - lh - 40);
+    lock.style.left = lx.toFixed(0) + 'px'; lock.style.top = ly.toFixed(0) + 'px';
+  };
+
+  const status = (cam, map, hot) => {
+    tagCam.textContent = cam; tagMap.textContent = map;
+    tagCam.classList.toggle('hot', hot === 'cam'); tagMap.classList.toggle('hot', hot === 'map');
+  };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const next = () => {
+    over.classList.add('out'); vz.classList.add('out'); camP.classList.add('swap');
+    later(() => {
+      pose = (pose + 1) % poses.length;
+      visited.push(pose); if (visited.length > 4) visited.shift();
+      drawCam(poses[pose]);
+      if (!kps[pose]) kps[pose] = detect();
+      camP.classList.remove('swap');
+      cycle();
+    }, 550);
+  };
+  const cycle = () => {
+    timers.forEach(clearTimeout); timers = [];
+    vz.classList.remove('vz-anim', 'out'); over.classList.remove('out');
+    build();
+    void vz.offsetWidth; /* reinicia as animacoes CSS do rotulo */
+    vz.classList.add('vz-anim');
+    status('Pontos-chave · detectando', 'Buscando correspondências', 'cam');
+    later(() => status('Pontos-chave', 'Correlacionando'), 1400);
+    later(() => status('Pontos-chave', 'Posição estimada · travada', 'map'), 4200);
+    later(() => { if (running) next(); else paused = true; }, 8200);
+  };
+  const settle = () => { vz.classList.remove('vz-anim', 'out'); over.classList.remove('out'); build(); status('Pontos-chave', 'Posição estimada · travada', 'map'); };
+
+  const start = () => {
+    drawMap(); drawCam(poses[pose]); kps[pose] = detect();
+    if (reduce) return settle();
+    cycle();
+  };
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    img = new Image();
+    img.decoding = 'async';
+    img.onload = start;
+    img.src = 'midia/visao-voo.webp';
+  }, { rootMargin: '300px 0px' });
+  near.observe(vz);
+  if (!reduce) new IntersectionObserver(([e]) => {
+    running = e.isIntersecting;
+    if (running && paused) { paused = false; next(); }
+  }, { threshold: .2 }).observe(vz);
+  let rz = 0, lastW = innerWidth;
+  addEventListener('resize', () => {
+    if (!img || !img.complete || innerWidth === lastW) return;
+    clearTimeout(rz);
+    rz = setTimeout(() => { lastW = innerWidth; drawMap(); drawCam(poses[pose]); settle(); }, 150);
   });
 }
 }
