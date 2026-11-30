@@ -419,6 +419,22 @@ p { margin: 0; }
 .plat:hover .plat-cta, .plat:focus-visible .plat-cta { opacity: 1; transform: none; }
 @media (hover: none) { .plat-cta { opacity: 1; transform: none; } }
 .plat-note { margin-top: 18px; font-size: 12px; color: var(--mute); }
+/* Brilho que segue o cursor (so ponteiro fino; --mx/--my vem do JS) */
+@media (hover: hover) and (pointer: fine) {
+  .plat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 102, 28, .22), transparent 62%),
+      radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .09), transparent 70%);
+    opacity: 0;
+    transition: opacity .45s ease;
+  }
+  .plat:hover::after { opacity: 1; }
+}
 
 /* Tecnologia */
 .tech-head { text-align: center; display: grid; gap: 22px; justify-items: center; }
@@ -568,6 +584,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   html { scroll-behavior: auto; }
   .hero-media img, .hero-kicker i, .scroll-hint::after { animation: none; }
   .btn .arrow, .link-arrow .arrow, .plat-cta { transition: none; }
+  .plat::after { display: none; }
 }
 
 /* Responsivo */
@@ -1333,6 +1350,15 @@ if (!reduce) {
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
   update();
+
+  /* Brilho dos cards segue o cursor */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.plat').forEach(card => card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    }));
+  }
 
   /* Rolagem suave nos links internos: easing proprio, compensa o header fixo.
      A rolagem por roda/trackpad continua nativa (inercia do Mac intacta). */
