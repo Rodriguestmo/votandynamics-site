@@ -596,32 +596,32 @@ footer { padding: 64px 0 40px; background: var(--black); }
 }
 
 /* ---------- Números ---------- */
-.numbers { position: relative; padding-top: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); counter-reset: n; }
-.num-head { display: grid; gap: 22px; margin-bottom: clamp(36px, 5vw, 72px); }
-.num-head h2 { font-size: clamp(34px, 5.6vw, 84px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.numbers { position: relative; padding-top: clamp(56px, 6vw, 88px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); counter-reset: n; }
+.num-head { display: grid; gap: 18px; margin-bottom: clamp(36px, 4.4vw, 64px); }
+.num-head h2 { font-size: clamp(28px, 3.8vw, 54px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 .num-head h2 span { color: var(--mute); }
 /* Colunas 2-4 ganham 28px de padding ao lado da divisoria; o 1o track e 28px menor para o texto de cada coluna ficar a intervalos iguais e a grade fechar no container */
 .numbers .row { display: grid; grid-template-columns: calc((100% + 28px) / 4 - 28px) repeat(3, minmax(0, calc((100% + 28px) / 4))); }
-.num { position: relative; padding: 40px 0 44px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); counter-increment: n; }
+.num { position: relative; padding: 36px 0 40px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); counter-increment: n; }
 .num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
 .num:not(:last-child) { padding-right: 20px; }
-.num::before { content: ""; position: absolute; top: -1px; left: 0; width: 44px; height: 2px; background: var(--acc); }
+.num::before { content: ""; position: absolute; top: -1px; left: 0; width: 28px; height: 2px; background: var(--acc); }
 .num:not(:first-child)::before { left: -1px; }
-.num b { display: flex; align-items: baseline; font: 400 min(7.4vw, 120px)/.95 var(--disp); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.num b em { font-style: normal; font-size: .46em; letter-spacing: -.01em; margin-left: .12em; color: var(--acc); }
+.num b { display: flex; align-items: baseline; font: 400 clamp(40px, 4.6vw, 68px)/1 var(--disp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num b em { font-style: normal; font-size: .42em; letter-spacing: -.01em; margin-left: .1em; color: var(--acc); }
 .num b i { font-style: normal; }
 .num b .dash { padding-inline: .02em; }
-.num h3 { margin-top: 22px; font: 500 clamp(15px, 1.25vw, 18px)/1.3 var(--sans); letter-spacing: -.005em; color: var(--white); }
-.num p { margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
-.numbers-note { padding: 22px 0 30px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); line-height: 1.7; }
+.num h3 { margin-top: 18px; font: 400 clamp(14px, 1.1vw, 15.5px)/1.35 var(--sans); color: var(--soft); }
+.num p { margin-top: 4px; font-size: 12.5px; line-height: 1.5; color: var(--mute); }
+.numbers-note { padding: 36px 0 40px; margin-inline: auto; max-width: 120ch; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--mute); text-wrap: balance; }
 
 /* Variante B: painel com brilho, indice e marcas de mira */
-.numbers[data-v="b"] { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .09), transparent 70%), #070707; }
+.numbers[data-v="b"] { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .04), transparent 70%), #060606; }
 .numbers[data-v="b"] .num-head h2 span { color: var(--acc); }
 .numbers[data-v="b"] .num { border-top-color: var(--line-soft); }
-.numbers[data-v="b"] .num::before { content: counter(n, decimal-leading-zero); position: static; width: auto; height: auto; background: none; margin-bottom: 26px; font: 400 10.5px/1 var(--mono); letter-spacing: .24em; color: var(--acc); }
-.numbers[data-v="b"] .num::after { content: "+"; position: absolute; top: -9px; left: -5px; font: 400 14px/1 var(--mono); color: var(--mute); }
-.numbers[data-v="b"] .num:first-child::after { left: -4px; }
+.numbers[data-v="b"] .num::before { content: counter(n, decimal-leading-zero); position: static; width: auto; height: auto; background: none; margin-bottom: 20px; font: 400 10px/1 var(--mono); letter-spacing: .24em; color: var(--acc); opacity: .75; }
+.numbers[data-v="b"] .num::after { content: "+"; position: absolute; top: -7px; left: -3px; font: 300 11px/1 var(--mono); color: rgba(255, 255, 255, .32); }
+.numbers[data-v="b"] .num:first-child::after { left: -3px; }
 .numbers[data-v="b"] .num b em { color: var(--mute); }
 
 /* ---------- FAQ ---------- */
@@ -642,19 +642,19 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 @media (max-width: 720px) {
   .numbers .row { grid-template-columns: 1fr 1fr; }
-  .num { padding: 30px 0 32px; }
+  .num { padding: 26px 0 28px; }
   .num:not(:last-child) { padding-right: 12px; }
   .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 20px; padding-right: 0; }
   .num:nth-child(3) { border-left: 0; padding-left: 0; }
   .num:nth-child(even)::before { left: -1px; }
   .num:nth-child(odd)::before { left: 0; }
-  .num b { font-size: clamp(44px, 14.5vw, 72px); }
-  .num h3 { margin-top: 16px; font-size: 14.5px; }
-  .num p { font-size: 12.5px; }
-  .numbers[data-v="b"] .num::before { margin-bottom: 18px; }
-  .numbers[data-v="b"] .num:nth-child(odd)::after { left: -4px; }
-  .numbers[data-v="b"] .num:nth-child(even)::after { left: -5px; }
-  .numbers-note { font-size: 9.5px; }
+  .num b { font-size: clamp(36px, 11.5vw, 48px); }
+  .num h3 { margin-top: 14px; font-size: 13.5px; }
+  .num p { font-size: 12px; }
+  .numbers[data-v="b"] .num::before { margin-bottom: 14px; }
+  .numbers[data-v="b"] .num:nth-child(odd)::after { left: -3px; }
+  .numbers[data-v="b"] .num:nth-child(even)::after { left: -4px; }
+  .numbers-note { font-size: 12px; padding: 28px 0 32px; }
   .faq summary { font-size: 15.5px; }
 }
 </style>
