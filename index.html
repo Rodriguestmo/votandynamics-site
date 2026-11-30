@@ -442,6 +442,7 @@ p { margin: 0; }
 .tech-head p { max-width: 620px; color: var(--mute); font-size: 14.5px; }
 .diagram { margin: clamp(40px, 5vw, 70px) 0 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); padding: 34px 0; }
 .diagram svg { width: 100%; height: auto; }
+.diagram .flow-m { display: none; }
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 64px); }
 .pillar { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 12px; align-content: start; }
 .pillar small { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); }
@@ -642,7 +643,6 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .foot { grid-template-columns: 1fr; }
   .foot-bottom { flex-direction: column; }
 }
-.diagram .flow-m { display: none; }
 .diagram .step { padding: 16px 0; border-bottom: 1px solid var(--line-soft); display: grid; gap: 5px; }
 .diagram .step:last-child { border-bottom: 0; }
 .diagram .step small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
