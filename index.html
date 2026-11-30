@@ -648,6 +648,27 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 .diagram .step small { font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
 .diagram .step b { font: 400 17px/1.2 var(--disp); }
 .diagram .step p { font-size: 13px; color: var(--mute); }
+/* Linha de etapas. Estado padrao (sem JS / reduced-motion): linha inteira e etapas acesas.
+   Com .flow-on o JS desenha a linha conforme a rolagem e acende cada etapa (.lit) quando ela chega. */
+.diagram .fnode { fill: var(--acc); stroke: #000; stroke-width: 2; transition: fill .4s, r .4s; }
+.diagram .fbox, .diagram .fnum { transition: stroke .5s, fill .5s; }
+.diagram.flow-on .fbox { stroke: rgba(255, 255, 255, .28); }
+.diagram.flow-on .fnum { fill: #8e9291; }
+.diagram.flow-on .fnode { fill: #2a2a2a; }
+.diagram.flow-on .lit.fbox { stroke: rgba(242, 102, 28, .85); fill: rgba(242, 102, 28, .045); }
+.diagram.flow-on .lit.fnum, .diagram.flow-on .lit.fnode { fill: var(--acc); }
+.diagram.flow-on .lit.fnode { r: 4.5; }
+.flow-m { position: relative; padding-left: 26px; }
+/* altura = distancia entre o 1o e o ultimo no (JS); sem JS cobre as etapas */
+.flow-m .fm-track, .flow-m .fm-draw { position: absolute; left: 4px; top: 24px; bottom: 30px; width: 1px; background: rgba(255, 255, 255, .12); }
+.flow-m .fm-draw { background: var(--acc); transform-origin: 50% 0; }
+.flow-m .step { position: relative; }
+.flow-m .step::before { content: ""; position: absolute; left: -26px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px #000; transition: background .4s, transform .4s; }
+.flow-m .step small { transition: color .4s; }
+.flow-on .flow-m .step::before { background: #2a2a2a; }
+.flow-on .flow-m .step small { color: var(--mute); }
+.flow-on .flow-m .step.lit::before { background: var(--acc); transform: scale(1.15); }
+.flow-on .flow-m .step.lit small { color: var(--acc); }
 @media (max-width: 380px) {
   .top { height: 56px; }
   .brand img { height: 18px; }
@@ -885,14 +906,14 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
           <line x1="788" y1="114" x2="892" y2="114" marker-end="url(#ar)"/>
         </g>
         <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1">
-          <rect x="0" y="64" width="300" height="100"/>
-          <rect x="420" y="64" width="360" height="100" stroke="rgba(242,102,28,.85)"/>
-          <rect x="900" y="64" width="300" height="100"/>
+          <rect class="fbox" x="0" y="64" width="300" height="100"/>
+          <rect class="fbox" x="420" y="64" width="360" height="100" stroke="rgba(242,102,28,.85)"/>
+          <rect class="fbox" x="900" y="64" width="300" height="100"/>
         </g>
         <g fill="#8e9291" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.6">
-          <text x="20" y="88">01</text>
-          <text x="440" y="88">02</text>
-          <text x="920" y="88">03</text>
+          <text class="fnum" x="20" y="88">01</text>
+          <text class="fnum" x="440" y="88">02</text>
+          <text class="fnum" x="920" y="88">03</text>
         </g>
         <g fill="#f4f3ef" font-family="General Sans, Inter, sans-serif" font-size="19">
           <text x="20" y="114">Câmera nadir</text>
@@ -911,8 +932,18 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
           <text x="0" y="196">MAPAS CARREGADOS PRÉ-VOO</text>
           <text x="1200" y="196" text-anchor="end">QUADROS AMBÍGUOS SÃO DESCARTADOS</text>
         </g>
+        <!-- linha de etapas: desenhada pela rolagem (JS), cada no acende quando a linha chega -->
+        <g class="fline" aria-hidden="true">
+          <line x1="0" y1="179" x2="1200" y2="179" stroke="rgba(255,255,255,.1)"/>
+          <path d="M150 164V179M600 164V179M1050 164V179" stroke="rgba(255,255,255,.18)"/>
+          <line class="fdraw" x1="0" y1="179" x2="1200" y2="179" stroke="#f2661c" stroke-width="1.5"/>
+          <circle class="fnode" cx="150" cy="179" r="3.5"/>
+          <circle class="fnode" cx="600" cy="179" r="3.5"/>
+          <circle class="fnode" cx="1050" cy="179" r="3.5"/>
+        </g>
       </svg>
       <div class="flow-m">
+        <i class="fm-track" aria-hidden="true"></i><i class="fm-draw" aria-hidden="true"></i>
         <div class="step"><small>01 — Sensor</small><b>Câmera nadir</b><p>Captura contínua do terreno, em EO diurno ou térmico.</p></div>
         <div class="step"><small>02 — Computador embarcado</small><b>Correlação visual</b><p>Compara a imagem com mapas offline e calcula posição com índice de confiança.</p></div>
         <div class="step"><small>03 — Controle de voo</small><b>Piloto automático</b><p>Recebe a posição como um receptor de navegação padrão, sem alterar a aviônica.</p></div>
@@ -1350,6 +1381,36 @@ if (!reduce) {
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
   update();
+
+  /* Linha de etapas do fluxo: desenhada pela rolagem, cada etapa acende quando a linha chega nela */
+  const flow = document.querySelector('.diagram');
+  if (flow) {
+    const draw = flow.querySelector('.fdraw');
+    const mDraw = flow.querySelector('.fm-draw');
+    const mTrack = flow.querySelector('.fm-track');
+    const svgSteps = [0, 1, 2].map(k => ['.fbox', '.fnum', '.fnode'].map(c => flow.querySelectorAll('svg ' + c)[k]));
+    const mSteps = [...flow.querySelectorAll('.flow-m .step')];
+    flow.classList.add('flow-on');
+    const drawFlow = () => {
+      const r = flow.getBoundingClientRect(), vh = innerHeight;
+      /* 0 quando o topo do bloco entra a 85% da tela, 1 quando o fim dele passa de 45% */
+      const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .4)));
+      if (getComputedStyle(draw.ownerSVGElement).display !== 'none') {
+        draw.setAttribute('x2', (p * 1200).toFixed(1));
+        [.125, .5, .875].forEach((t, k) => svgSteps[k].forEach(el => el.classList.toggle('lit', p >= t)));
+      } else {
+        const len = mSteps[mSteps.length - 1].offsetTop;
+        mTrack.style.bottom = mDraw.style.bottom = 'auto';
+        mTrack.style.height = mDraw.style.height = len + 'px';
+        mDraw.style.transform = 'scaleY(' + p.toFixed(3) + ')';
+        mSteps.forEach(st => st.classList.toggle('lit', p > 0 && p * len >= st.offsetTop * .94));
+      }
+    };
+    let fq = false;
+    addEventListener('scroll', () => { if (!fq) { fq = true; requestAnimationFrame(() => { fq = false; drawFlow(); }); } }, { passive: true });
+    addEventListener('resize', drawFlow);
+    drawFlow();
+  }
 
   /* Brilho dos cards segue o cursor */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
