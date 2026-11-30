@@ -262,6 +262,10 @@ p { margin: 0; }
   background: #050505;
   border-bottom: 1px solid var(--line-soft);
   padding: 8px var(--pad) 28px;
+  /* celular deitado: a lista passa da altura da tela, entao o menu rola por dentro */
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .drawer.open { display: flex; }
 .drawer a {
@@ -813,6 +817,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 }
 @media (max-width: 380px) {
   .top { height: 56px; }
+  .drawer { top: 56px; max-height: calc(100dvh - 56px); }
   .brand img { height: 18px; }
   .hero-inner { padding-top: 116px; }
   .hud { --hud-top: 64px; }
