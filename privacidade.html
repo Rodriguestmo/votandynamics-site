@@ -32,8 +32,14 @@
 <link rel="apple-touch-icon" href="midia/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="midia/fonts/GeneralSans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* General Sans (Fontshare, ITF Free Font License), auto-hospedada para os titulos. */
+@font-face { font-family: "General Sans"; src: url("midia/fonts/GeneralSans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("midia/fonts/GeneralSans-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("midia/fonts/GeneralSans-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "General Sans"; src: url("midia/fonts/GeneralSans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 /* Votan Dynamics — sistema visual monocromático de alta densidade.
    Preto absoluto, mídia em fio de tela, tipografia display apertada,
    rótulos em mono e um único acento laranja. */
@@ -51,7 +57,7 @@
   --line-dark: rgba(0, 0, 0, .2);
   --acc: #f2661c;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --disp: "Inter", system-ui, -apple-system, sans-serif;
+  --disp: "General Sans", "Inter", system-ui, -apple-system, sans-serif;
   --sans: "Inter", system-ui, -apple-system, sans-serif;
   --pad: max(5vw, 20px);
   --max: 1440px;
