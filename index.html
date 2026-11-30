@@ -596,15 +596,33 @@ footer { padding: 64px 0 40px; background: var(--black); }
 }
 
 /* ---------- Números ---------- */
-.numbers { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.numbers { position: relative; padding-top: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); counter-reset: n; }
+.num-head { display: grid; gap: 22px; margin-bottom: clamp(36px, 5vw, 72px); }
+.num-head h2 { font-size: clamp(34px, 5.6vw, 84px); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.num-head h2 span { color: var(--mute); }
 /* Colunas 2-4 ganham 28px de padding ao lado da divisoria; o 1o track e 28px menor para o texto de cada coluna ficar a intervalos iguais e a grade fechar no container */
 .numbers .row { display: grid; grid-template-columns: calc((100% + 28px) / 4 - 28px) repeat(3, minmax(0, calc((100% + 28px) / 4))); }
-.num { padding: 34px 0; display: grid; gap: 6px; align-content: start; }
+.num { position: relative; padding: 40px 0 44px; display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); counter-increment: n; }
 .num:not(:first-child) { border-left: 1px solid var(--line-soft); padding-left: 28px; }
 .num:not(:last-child) { padding-right: 20px; }
-.num b { font: 400 clamp(34px, 4.5vw, 54px)/1 var(--disp); letter-spacing: -.02em; }
-.num span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.numbers-note { padding-bottom: 30px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); line-height: 1.7; }
+.num::before { content: ""; position: absolute; top: -1px; left: 0; width: 44px; height: 2px; background: var(--acc); }
+.num:not(:first-child)::before { left: -1px; }
+.num b { display: flex; align-items: baseline; font: 400 min(7.4vw, 120px)/.95 var(--disp); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num b em { font-style: normal; font-size: .46em; letter-spacing: -.01em; margin-left: .12em; color: var(--acc); }
+.num b i { font-style: normal; }
+.num b .dash { padding-inline: .02em; }
+.num h3 { margin-top: 22px; font: 500 clamp(15px, 1.25vw, 18px)/1.3 var(--sans); letter-spacing: -.005em; color: var(--white); }
+.num p { margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
+.numbers-note { padding: 22px 0 30px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); line-height: 1.7; }
+
+/* Variante B: painel com brilho, indice e marcas de mira */
+.numbers[data-v="b"] { background: radial-gradient(900px 340px at 12% 0%, rgba(242, 102, 28, .09), transparent 70%), #070707; }
+.numbers[data-v="b"] .num-head h2 span { color: var(--acc); }
+.numbers[data-v="b"] .num { border-top-color: var(--line-soft); }
+.numbers[data-v="b"] .num::before { content: counter(n, decimal-leading-zero); position: static; width: auto; height: auto; background: none; margin-bottom: 26px; font: 400 10.5px/1 var(--mono); letter-spacing: .24em; color: var(--acc); }
+.numbers[data-v="b"] .num::after { content: "+"; position: absolute; top: -9px; left: -5px; font: 400 14px/1 var(--mono); color: var(--mute); }
+.numbers[data-v="b"] .num:first-child::after { left: -4px; }
+.numbers[data-v="b"] .num b em { color: var(--mute); }
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line-soft); }
@@ -624,11 +642,19 @@ footer { padding: 64px 0 40px; background: var(--black); }
 
 @media (max-width: 720px) {
   .numbers .row { grid-template-columns: 1fr 1fr; }
-  .num { padding: 26px 0; }
-  .num:not(:last-child) { padding-right: 0; }
-  .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 24px; }
+  .num { padding: 30px 0 32px; }
+  .num:not(:last-child) { padding-right: 12px; }
+  .num:nth-child(even) { border-left: 1px solid var(--line-soft); padding-left: 20px; padding-right: 0; }
   .num:nth-child(3) { border-left: 0; padding-left: 0; }
-  .num:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+  .num:nth-child(even)::before { left: -1px; }
+  .num:nth-child(odd)::before { left: 0; }
+  .num b { font-size: clamp(44px, 14.5vw, 72px); }
+  .num h3 { margin-top: 16px; font-size: 14.5px; }
+  .num p { font-size: 12.5px; }
+  .numbers[data-v="b"] .num::before { margin-bottom: 18px; }
+  .numbers[data-v="b"] .num:nth-child(odd)::after { left: -4px; }
+  .numbers[data-v="b"] .num:nth-child(even)::after { left: -5px; }
+  .numbers-note { font-size: 9.5px; }
   .faq summary { font-size: 15.5px; }
 }
 </style>
@@ -698,12 +724,16 @@ footer { padding: 64px 0 40px; background: var(--black); }
 </section>
 
 <!-- Números -->
-<section class="numbers" id="numeros">
+<section class="numbers" id="numeros" data-v="a">
+  <div class="shell num-head reveal">
+    <div class="label">Resultados de campo</div>
+    <h2>Testado em voo real. <span>Sem GPS.</span></h2>
+  </div>
   <div class="shell row">
-    <div class="num reveal"><b>0</b><span>fixes acima de 50 m em 1.035 quadros</span></div>
-    <div class="num reveal"><b>99%</b><span>localizados a 200 m · 93% a 500 m</span></div>
-    <div class="num reveal"><b>1–6 m</b><span>erro ao retornar sem GPS</span></div>
-    <div class="num reveal"><b>88%</b><span>localizados a 200 m em busca de 100 km²</span></div>
+    <div class="num reveal"><b><i class="n" data-to="0">0</i></b><h3>Fixes acima de 50 m</h3><p>Em 1.035 quadros</p></div>
+    <div class="num reveal"><b><i class="n" data-to="99">99</i><em>%</em></b><h3>Localizados a 200 m</h3><p>93% a 500 m</p></div>
+    <div class="num reveal"><b><i class="n" data-to="1">1</i><span class="dash">–</span><i class="n" data-to="6">6</i><em>m</em></b><h3>Erro ao retornar sem GPS</h3><p>Medido contra o GPS do próprio drone</p></div>
+    <div class="num reveal"><b><i class="n" data-to="88">88</i><em>%</em></b><h3>Localizados a 200 m</h3><p>Em busca de 100 km²</p></div>
   </div>
   <div class="shell"><p class="numbers-note reveal">Voos reais de 60 a 500 m · câmera de drone de consumo · processamento offline · TRL 3. Erros medidos contra o GPS do próprio drone.</p></div>
 </section>
@@ -1184,6 +1214,26 @@ const io = new IntersectionObserver(entries => entries.forEach(x => {
   }
 }), { threshold: .08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Números: variante visual (?v=a | ?v=b) e contagem ---------- */
+const numSec = document.getElementById('numeros');
+if (new URLSearchParams(location.search).get('v') === 'b') numSec.dataset.v = 'b';
+const countEls = numSec.querySelectorAll('.n');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  countEls.forEach(el => { el.textContent = '0'; });
+  const countIo = new IntersectionObserver(([x]) => {
+    if (!x.isIntersecting) return;
+    countIo.disconnect();
+    const t0 = performance.now(), dur = 1600;
+    const tick = now => {
+      const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      countEls.forEach(el => { el.textContent = Math.round(el.dataset.to * e); });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: .4 });
+  countIo.observe(numSec.querySelector('.row'));
+}
 }
 </script>
 </body>
