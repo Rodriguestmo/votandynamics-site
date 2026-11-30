@@ -361,17 +361,11 @@ p { margin: 0; }
 }
 
 /* ---------- Hero: voo real com HUD ----------
-   Video em escala de cinza (voo real, trecho de cruzeiro nivelado); o tom vem de uma camada
-   mix-blend-mode: multiply (branco vira a cor do fosforo, sem estourar o gamut), entao as duas opcoes usam o mesmo arquivo. data-tone="verde" | "frio"
-   (?hud=frio na URL para comparar). Sem JS ou com reduced-motion o video nao toca: fica o poster. */
+   Video em preto e branco neutro (voo real, trecho de cruzeiro nivelado), com curva de contraste
+   de filme ja aplicada no arquivo; o escurecimento para o texto vem do degrade .hero::before.
+   Sem JS ou com reduced-motion o video nao toca: fica o poster. */
 .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-tint { position: absolute; inset: 0; mix-blend-mode: multiply; background: var(--tint); }
-.hero-media::after { content: ""; position: absolute; inset: 0; background: var(--lift); mix-blend-mode: screen; }
-.hero[data-tone="verde"] { --tint: #74ff9c; --lift: #031a08; --hud: rgba(196, 255, 210, .82); --hud-dim: rgba(196, 255, 210, .34); }
-.hero[data-tone="frio"] { --tint: #a8c0db; --lift: #05080c; --hud: rgba(226, 236, 246, .84); --hud-dim: rgba(226, 236, 246, .32); }
-.hero[data-tone="verde"] .hero-media { filter: brightness(1.32) contrast(1.05); }
-.hero[data-tone="frio"] .hero-media { filter: brightness(1.22); }
-.hero[data-tone="verde"]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); }
+.hero { --hud: rgba(244, 243, 239, .82); --hud-dim: rgba(244, 243, 239, .34); }
 .hud { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--hud); font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; --hud-top: 92px; --hud-bot: calc(var(--foot, 70px) + 26px); }
 .js .hud { opacity: 0; transition: opacity 1.4s ease .3s; }
 .js .hud.on { opacity: 1; }
@@ -898,14 +892,13 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   <a href="#contato">Contato</a>
 </div>
 
-<header class="hero" id="topo" data-tone="verde">
+<header class="hero" id="topo">
   <div class="hero-media">
     <video id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" poster="midia/hero-hud-poster.webp" aria-hidden="true">
       <source src="midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px)">
       <source src="midia/hero-hud.webm" type="video/webm">
       <source src="midia/hero-hud.mp4" type="video/mp4">
     </video>
-    <div class="hero-tint"></div>
   </div>
   <!-- HUD sobre o voo real: altura e velocidades vem da telemetria gravada no proprio voo; coordenadas ocultas -->
   <div class="hud" id="hud" aria-hidden="true">
@@ -1814,8 +1807,6 @@ const hud = document.getElementById('hud');
 const video = document.getElementById('heroVideo');
 if (hero && hud && video) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tone = new URLSearchParams(location.search).get('hud');
-  if (tone === 'verde' || tone === 'frio') hero.dataset.tone = tone;
   const NS = 'http://www.w3.org/2000/svg';
   const el = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
 
