@@ -284,8 +284,6 @@ p { margin: 0; }
   border-bottom: 1px solid var(--line-soft);
 }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; filter: saturate(.55) contrast(1.06) brightness(.62); animation: kenburns 26s ease-in-out infinite alternate; }
-@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
 .hero::before {
   content: "";
   position: absolute;
@@ -361,6 +359,69 @@ p { margin: 0; }
   0%, 100% { transform: scaleY(.35); opacity: .4; }
   50% { transform: scaleY(1); opacity: 1; }
 }
+
+/* ---------- Hero: voo real com HUD ----------
+   Video em escala de cinza (voo real, trecho de cruzeiro nivelado); o tom vem de uma camada
+   mix-blend-mode: multiply (branco vira a cor do fosforo, sem estourar o gamut), entao as duas opcoes usam o mesmo arquivo. data-tone="verde" | "frio"
+   (?hud=frio na URL para comparar). Sem JS ou com reduced-motion o video nao toca: fica o poster. */
+.hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-tint { position: absolute; inset: 0; mix-blend-mode: multiply; background: var(--tint); }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: var(--lift); mix-blend-mode: screen; }
+.hero[data-tone="verde"] { --tint: #74ff9c; --lift: #031a08; --hud: rgba(196, 255, 210, .82); --hud-dim: rgba(196, 255, 210, .34); }
+.hero[data-tone="frio"] { --tint: #a8c0db; --lift: #05080c; --hud: rgba(226, 236, 246, .84); --hud-dim: rgba(226, 236, 246, .32); }
+.hero[data-tone="verde"] .hero-media { filter: brightness(1.32) contrast(1.05); }
+.hero[data-tone="frio"] .hero-media { filter: brightness(1.22); }
+.hero[data-tone="verde"]::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); }
+.hud { position: absolute; inset: 0; z-index: -1; pointer-events: none; color: var(--hud); font: 400 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; --hud-top: 92px; --hud-bot: calc(var(--foot, 70px) + 26px); }
+.js .hud { opacity: 0; transition: opacity 1.4s ease .3s; }
+.js .hud.on { opacity: 1; }
+.hud-c { position: absolute; width: 26px; height: 26px; border: 0 solid var(--hud-dim); }
+.hud-c.tl { top: var(--hud-top); left: var(--pad); border-width: 1px 0 0 1px; }
+.hud-c.tr { top: var(--hud-top); right: var(--pad); border-width: 1px 1px 0 0; }
+.hud-c.bl { bottom: var(--hud-bot); left: var(--pad); border-width: 0 0 1px 1px; }
+.hud-c.br { bottom: var(--hud-bot); right: var(--pad); border-width: 0 1px 1px 0; }
+.hud-hdg { position: absolute; top: calc(var(--hud-top) - 4px); left: 50%; width: min(400px, 56vw); translate: -50% 0; text-align: center; }
+.hud-hdg svg, .hud-alt svg { width: 100%; height: auto; overflow: visible; }
+.hud-hdg b, .hud-alt b { font-weight: 400; color: var(--hud); }
+.hud-hdg .rd { display: inline-block; margin-top: 4px; padding: 2px 7px; border: 1px solid var(--hud-dim); }
+.hud svg line, .hud svg path { stroke: var(--hud-dim); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.hud svg text { fill: var(--hud-dim); font: 400 9px var(--mono); letter-spacing: .08em; }
+.hud svg .caret { fill: var(--acc); stroke: none; }
+.hud-tel { position: absolute; top: calc(var(--hud-top) + 40px); left: calc(var(--pad) + 14px); display: grid; grid-template-columns: auto auto; gap: 2px 18px; }
+.hud-tel dt { color: var(--hud-dim); }
+.hud-tel dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.hud-tel .x { color: var(--hud-dim); letter-spacing: .06em; }
+.hud-alt { position: absolute; right: calc(var(--pad) + 14px); top: 50%; width: 54px; height: min(40%, 300px); translate: 0 -50%; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.hud-alt .lad { position: absolute; inset: 0; }
+.hud-alt-rd { position: absolute; right: calc(var(--pad) + 78px); top: 50%; translate: 0 -50%; padding: 2px 7px; border: 1px solid var(--hud-dim); font-variant-numeric: tabular-nums; }
+.hud-alt-rd::after { content: ""; position: absolute; right: -6px; top: 50%; width: 0; height: 0; translate: 0 -50%; border: 5px solid transparent; border-right: 0; border-left-color: var(--acc); }
+.hud-stat { position: absolute; left: calc(var(--pad) + 14px); bottom: calc(var(--hud-bot) + 12px); display: grid; gap: 3px; }
+.hud-stat .off, .hud-tm { color: var(--hud-dim); }
+.hud-tm { display: none; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.hud-stat .lk { display: inline-flex; align-items: center; gap: 8px; color: var(--hud); }
+.hud-stat .lk i { width: 6px; height: 6px; background: var(--acc); animation: hudlk 2.4s steps(1) infinite; }
+@keyframes hudlk { 0%, 70% { opacity: 1; } 71%, 100% { opacity: .25; } }
+.hud-pts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hud-pts .kp { stroke: var(--hud); stroke-width: 1; fill: none; transition: opacity .45s ease; }
+.hud-pts .kp.hot { stroke: var(--acc); }
+.hud-pts .ln { stroke: var(--acc); stroke-width: 1; stroke-opacity: .55; transition: opacity .45s ease; }
+.hud-lock { position: absolute; left: 0; top: 0; width: 64px; height: 64px; margin: -32px 0 0 -32px; transition: opacity .4s ease; }
+.hud-lock i { position: absolute; width: 14px; height: 14px; border: 0 solid var(--hud); transition: inset .6s cubic-bezier(.2, .7, .2, 1), border-color .3s; }
+.hud-lock i:nth-child(1) { inset: -10px auto auto -10px; border-width: 1px 0 0 1px; }
+.hud-lock i:nth-child(2) { inset: -10px -10px auto auto; border-width: 1px 1px 0 0; }
+.hud-lock i:nth-child(3) { inset: auto auto -10px -10px; border-width: 0 0 1px 1px; }
+.hud-lock i:nth-child(4) { inset: auto -10px -10px auto; border-width: 0 1px 1px 0; }
+.hud-lock::before, .hud-lock::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--hud); translate: -50% -50%; transition: background .3s; }
+.hud-lock::before { width: 1px; height: 18px; }
+.hud-lock::after { width: 18px; height: 1px; }
+.hud-lock span { position: absolute; left: calc(100% + 12px); top: -2px; white-space: nowrap; color: var(--hud-dim); transition: color .3s; }
+.hud-lock.lock i:nth-child(1) { inset: 0 auto auto 0; }
+.hud-lock.lock i:nth-child(2) { inset: 0 0 auto auto; }
+.hud-lock.lock i:nth-child(3) { inset: auto auto 0 0; }
+.hud-lock.lock i:nth-child(4) { inset: auto 0 0 auto; }
+.hud-lock.lock i { border-color: var(--acc); }
+.hud-lock.lock::before, .hud-lock.lock::after { background: var(--acc); }
+.hud-lock.lock span { color: var(--acc); }
 
 /* ---------- Bandas de mídia ---------- */
 
@@ -636,7 +697,9 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .plat-img img { translate: none; scale: 1; }
   .plat:hover .plat-img img { scale: 1; }
   html { scroll-behavior: auto; }
-  .hero-media img, .hero-kicker i, .scroll-hint::after { animation: none; }
+  .hero-kicker i, .scroll-hint::after, .hud-stat .lk i { animation: none; }
+  .js .hud { opacity: 1; transition: none; }
+  .hud-lock i, .hud-lock::before, .hud-lock::after, .hud-lock span { transition: none; }
   .btn .arrow, .link-arrow .arrow, .plat-cta { transition: none; }
   .plat::after { display: none; }
 }
@@ -665,6 +728,7 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .hero-foot .cell:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .hero-foot .cell:nth-child(4) { border-top: 1px solid var(--line); }
   .scroll-hint { display: none; }
+  .hud-alt, .hud-alt-rd, .hud-lock { display: none; }
 }
 @media (max-width: 720px) {
   :root { --pad: 18px; }
@@ -676,6 +740,12 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { width: 100%; justify-content: center; }
   .hero-cta .link-arrow { align-self: center; }
+  .hero-inner { padding-block: 128px 214px; }
+  .hud { --hud-top: 72px; --hud-bot: calc(var(--foot, 160px) + 8px); font-size: 9px; letter-spacing: .12em; }
+  .hud-hdg { width: 72vw; }
+  .hud-hdg .rd, .hud-tel { display: none; }
+  .hud-tm { display: block; }
+  .hud-stat { display: flex; gap: 14px; bottom: calc(var(--hud-bot) + 10px); }
   .section { padding: 70px 0; }
   .section-head h2, .feature h2, .tech-head h2, .apps-head h2, .contact h2 { font-size: clamp(26px, 8vw, 40px); }
   .feature h2 { max-width: 18ch; }
@@ -726,7 +796,8 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
 @media (max-width: 380px) {
   .top { height: 56px; }
   .brand img { height: 18px; }
-  .hero-inner { padding-top: 96px; }
+  .hero-inner { padding-top: 116px; }
+  .hud { --hud-top: 64px; }
   .hero h1 { font-size: 29px; }
   .hero-kicker { font-size: 9px; letter-spacing: .2em; }
   .hero-foot .cell { padding: 12px 0 14px; }
@@ -827,9 +898,33 @@ html.intro-skip .intro { animation: introSkip .3s ease forwards; }
   <a href="#contato">Contato</a>
 </div>
 
-<header class="hero" id="topo">
+<header class="hero" id="topo" data-tone="verde">
   <div class="hero-media">
-    <img src="midia/hero-bg.jpg" alt="Aeronave não tripulada VT-01" fetchpriority="high">
+    <video id="heroVideo" muted loop playsinline disablepictureinpicture preload="none" poster="midia/hero-hud-poster.webp" aria-hidden="true">
+      <source src="midia/hero-hud-960.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="midia/hero-hud.webm" type="video/webm">
+      <source src="midia/hero-hud.mp4" type="video/mp4">
+    </video>
+    <div class="hero-tint"></div>
+  </div>
+  <!-- HUD sobre o voo real: altura e velocidades vem da telemetria gravada no proprio voo; coordenadas ocultas -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <i class="hud-c tl"></i><i class="hud-c tr"></i><i class="hud-c bl"></i><i class="hud-c br"></i>
+    <div class="hud-hdg"><svg class="hud-ruler" viewBox="0 0 400 30"></svg><span class="rd">Rumo <b>160°</b></span><span class="hud-tm">Alt <span data-hud="alt3">375.5</span> m · <span data-hud="hs2">9.7</span> m/s</span></div>
+    <dl class="hud-tel">
+      <dt>Alt rel</dt><dd><span data-hud="alt">375.5</span> m</dd>
+      <dt>Vel h</dt><dd><span data-hud="hs">9.7</span> m/s</dd>
+      <dt>Vel v</dt><dd><span data-hud="vs">0.0</span> m/s</dd>
+      <dt>Pos</dt><dd class="x">Oculta</dd>
+    </dl>
+    <div class="hud-alt"><svg class="lad" viewBox="0 0 54 300" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="hud-alt-rd" data-hud="alt2">375.5</div>
+    <svg class="hud-pts"></svg>
+    <div class="hud-lock"><i></i><i></i><i></i><i></i><span>Travado</span></div>
+    <div class="hud-stat">
+      <span class="off">GNSS: OFF</span>
+      <span class="lk"><i></i>Nav visual: travado</span>
+    </div>
   </div>
   <div class="shell hero-inner">
     <div class="hero-kicker"><i aria-hidden="true"></i>Votan Dynamics · Defesa aérea · Brasil</div>
@@ -1704,6 +1799,157 @@ if (vz) {
     clearTimeout(rz);
     rz = setTimeout(() => { lastW = innerWidth; drawMap(); drawCam(poses[pose]); settle(); }, 150);
   });
+}
+}
+</script>
+<script>
+/* ---------- Hero: video do voo real + HUD ----------
+   O loop (13 s) sai do trecho 48,2-62,7 s do voo de 11/10/2026: 0-11,5 s = fonte 49,7-61,2 s e os
+   ultimos 1,5 s fundem 61,2-62,7 s com 48,2-49,7 s (por isso nao ha pulo). Altura relativa e
+   velocidades vem da telemetria DJI gravada no video (1 Hz); o rumo (160 graus) e o curso medio
+   no solo pelo GPS do mesmo trecho. Coordenadas nao sao mostradas. */
+{
+const hero = document.getElementById('topo');
+const hud = document.getElementById('hud');
+const video = document.getElementById('heroVideo');
+if (hero && hud && video) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tone = new URLSearchParams(location.search).get('hud');
+  if (tone === 'verde' || tone === 'frio') hero.dataset.tone = tone;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); return n; };
+
+  /* telemetria por segundo da fonte (48..63): altura relativa (m), vel. horizontal (m/s); vel. vertical foi 0,0 */
+  const T0 = 48, H = [375.5, 375.5, 375.4, 375.3, 375.3, 375.3, 375.3, 375.2, 375.2, 375.1, 375.2, 375.2, 375.3, 375.3, 375.3, 375.2];
+  const HS = [9.48, 9.72, 9.77, 9.86, 9.95, 9.9, 9.99, 9.92, 9.97, 9.94, 10.0, 9.96, 10.02, 9.99, 9.99, 9.9];
+  const at = (arr, s) => { const x = Math.min(arr.length - 1.001, Math.max(0, s - T0 - .5)); const i = Math.floor(x); return arr[i] + (arr[i + 1] - arr[i]) * (x - i); };
+  const sample = (arr, t) => {
+    const a = at(arr, 49.7 + Math.min(t, 13));
+    if (t < 11.5) return a;
+    const w = (t - 11.5) / 1.5;
+    return a * (1 - w) + at(arr, 48.2 + t - 11.5) * w;
+  };
+
+  /* regua de rumo: 135-185 graus, centro 160 */
+  const ruler = hud.querySelector('.hud-ruler');
+  for (let d = 135; d <= 185; d += 5) {
+    const x = 200 + (d - 160) * 7.6, big = d % 10 === 0;
+    ruler.append(el('line', { x1: x, x2: x, y1: big ? 16 : 20, y2: 26 }));
+    if (big) { const t = el('text', { x, y: 11, 'text-anchor': 'middle' }); t.textContent = String(d).padStart(3, '0'); ruler.append(t); }
+  }
+  ruler.append(el('path', { d: 'M10 26 H390' }), el('path', { class: 'caret', d: 'M200 29 l-4 -5 h8 z' }));
+
+  /* escada de altitude: 1 risco por metro, rotulo a cada 5 m; 20 px por metro, centro = 375 m */
+  const lad = hud.querySelector('.hud-alt .lad');
+  const g = el('g', {});
+  for (let m = 360; m <= 390; m++) {
+    const y = 150 - (m - 375) * 20, big = m % 5 === 0;
+    g.append(el('line', { x1: 0, x2: big ? 20 : 10, y1: y, y2: y }));
+    if (big) { const t = el('text', { x: 27, y: y + 3 }); t.textContent = m; g.append(t); }
+  }
+  lad.append(g);
+
+  const out = {};
+  hud.querySelectorAll('[data-hud]').forEach(n => { out[n.dataset.hud] = n; });
+  const last = {};
+  const put = (k, v) => { if (out[k] && last[k] !== v) { out[k].textContent = v; last[k] = v; } };
+  const paint = t => {
+    const h = sample(H, t), hs = sample(HS, t);
+    const hTxt = h.toFixed(1), sTxt = hs.toFixed(1);
+    put('alt', hTxt); put('alt2', hTxt); put('alt3', hTxt); put('hs', sTxt); put('hs2', sTxt);
+    g.setAttribute('transform', 'translate(0 ' + ((h - 375) * 20).toFixed(2) + ')');
+  };
+  paint(0);
+
+  /* a faixa de rodape do hero muda de altura (2 linhas no celular): o HUD se apoia nela */
+  const foot = hero.querySelector('.hero-foot');
+  const fit = () => hud.style.setProperty('--foot', foot.offsetHeight + 'px');
+  fit();
+  addEventListener('resize', fit, { passive: true });
+
+  /* pontos-chave e trava: so nas faixas laterais (o centro e do texto); derivam com o terreno,
+     ~0,6% da largura e ~2,2% da altura por segundo (fluxo medido no proprio video) */
+  const pts = hud.querySelector('.hud-pts'), lock = hud.querySelector('.hud-lock');
+  const live = [];
+  let lockAt = null, lockT = 0;
+  const box = () => hud.getBoundingClientRect();
+  const spawn = now => {
+    const b = box(), side = Math.random() < .5;
+    const x = (side ? .05 + Math.random() * .16 : .79 + Math.random() * .16) * b.width;
+    const y = (.24 + Math.random() * .5) * b.height;
+    const k = el('rect', { class: 'kp', width: 7, height: 7, x: -3.5, y: -3.5, opacity: 0 });
+    pts.append(k);
+    live.push({ k, x, y, born: now, life: 1400 + Math.random() * 1300 });
+  };
+  const placeLock = now => {
+    const b = box();
+    lockAt = { x: (.77 + Math.random() * .07) * b.width, y: (.58 + Math.random() * .13) * b.height };
+    lockT = now;
+    lock.classList.remove('lock');
+    lock.style.opacity = 1;
+  };
+  let prev = 0, nextSpawn = 0, lines = [];
+  const frame = now => {
+    const dt = prev ? Math.min(.1, (now - prev) / 1000) : 0;
+    prev = now;
+    const b = box();
+    const vx = .006 * b.width * dt, vy = .022 * b.height * dt;
+    paint(video.currentTime || 0);
+    if (now > nextSpawn && live.length < (b.width < 720 ? 5 : 11)) { spawn(now); nextSpawn = now + 140 + Math.random() * 260; }
+    for (let i = live.length - 1; i >= 0; i--) {
+      const p = live[i], age = now - p.born;
+      p.x += vx; p.y += vy;
+      p.k.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      p.k.setAttribute('opacity', age < 250 ? '.9' : age > p.life ? '0' : '.75');
+      if (age > p.life + 500) { p.k.remove(); live.splice(i, 1); }
+    }
+    if (b.width >= 720) {
+      if (!lockAt || now - lockT > 3600) placeLock(now);
+      lockAt.x += vx; lockAt.y += vy;
+      lock.style.transform = 'translate(' + lockAt.x.toFixed(1) + 'px,' + lockAt.y.toFixed(1) + 'px)';
+      const locked = now - lockT > 900;
+      if (locked && !lock.classList.contains('lock')) {
+        lock.classList.add('lock');
+        /* linhas de correspondencia: dos pontos vivos da mesma faixa ate a mira travada */
+        lines = live.filter(p => p.x > b.width * .6 && Math.hypot(p.x - lockAt.x, p.y - lockAt.y) < 340).slice(0, 4).map(p => {
+          const l = el('line', { class: 'ln', x1: p.x, y1: p.y, x2: lockAt.x, y2: lockAt.y, opacity: 1 });
+          pts.prepend(l);
+          return { l, p };
+        });
+      }
+      lines.forEach(o => { o.l.setAttribute('x1', o.p.x); o.l.setAttribute('y1', o.p.y); o.l.setAttribute('x2', lockAt.x); o.l.setAttribute('y2', lockAt.y); });
+      if (now - lockT > 2900) { lock.style.opacity = 0; lines.forEach(o => o.l.setAttribute('opacity', 0)); }
+      if (now - lockT > 3500) { lines.forEach(o => o.l.remove()); lines = []; }
+    }
+    if (running) raf = requestAnimationFrame(frame);
+  };
+
+  let running = false, raf = 0, visible = true;
+  const start = () => {
+    if (running || reduce || !visible || document.hidden) return;
+    running = true; prev = 0;
+    video.play().catch(() => {});
+    raf = requestAnimationFrame(frame);
+  };
+  const stop = () => { running = false; cancelAnimationFrame(raf); video.pause(); };
+
+  if (reduce) {
+    /* quadro parado: poster, numeros do primeiro instante e a mira ja travada, sem movimento */
+    const b = box();
+    if (b.width >= 720) {
+      lock.classList.add('lock');
+      lock.style.transform = 'translate(' + (b.width * .84).toFixed(0) + 'px,' + (b.height * .62).toFixed(0) + 'px)';
+    }
+    hud.classList.add('on');
+  } else {
+    lock.style.opacity = 0;
+    video.preload = 'auto';
+    const intro = document.documentElement.classList.contains('intro-on') ? 1100 : 0;
+    setTimeout(() => hud.classList.add('on'), intro);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    start();
+  }
 }
 }
 </script>
