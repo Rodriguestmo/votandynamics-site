@@ -928,6 +928,64 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
   .numbers-note { font-size: 12px; padding: 28px 0 32px; }
   .faq summary { font-size: 15.5px; }
 }
+
+/* ---------- Investidores (chamada de rodada) ---------- */
+.investors { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(900px 420px at 88% 8%, rgba(242, 102, 28, .09), transparent 70%), #000; }
+.inv-fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* Radar: aneis fixos + varredura laranja girando (so transform) */
+.inv-radar { position: absolute; right: -14vw; top: 50%; width: min(78vw, 980px); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
+.inv-rings { position: absolute; inset: 0; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 calc(12.5% - 1px), rgba(244, 243, 239, .13) calc(12.5% - 1px) 12.5%), linear-gradient(rgba(244, 243, 239, .1), rgba(244, 243, 239, .1)) 50% 0 / 1px 100% no-repeat, linear-gradient(rgba(244, 243, 239, .1), rgba(244, 243, 239, .1)) 0 50% / 100% 1px no-repeat; }
+.inv-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 78%, rgba(242, 102, 28, .34) 99.4%, rgba(242, 102, 28, .9) 100%); animation: invSweep 9s linear infinite; }
+@keyframes invSweep { to { transform: rotate(360deg); } }
+
+.inv-frame { position: relative; padding: clamp(36px, 5vw, 84px) clamp(22px, 4vw, 72px); border: 1px solid var(--line-soft); background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .25)); overflow: hidden; }
+/* Cantos de mira (mesma linguagem do HUD do hero) */
+.inv-frame .c { position: absolute; width: 22px; height: 22px; border: 0 solid var(--acc); }
+.inv-frame .c.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.inv-frame .c.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.inv-frame .c.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.inv-frame .c.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+.inv-scan { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(242, 102, 28, .75), transparent) 0 0 / 100% 1px no-repeat; opacity: .7; pointer-events: none; animation: invScan 7s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes invScan { from { transform: translateY(0); } to { transform: translateY(100%); } }
+
+.inv-status { display: inline-flex; align-items: center; gap: 10px; font: 400 11px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); padding: 7px 12px; border: 1px solid var(--line); }
+.inv-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); animation: beacon 2.6s ease-in-out infinite; }
+.inv-title { margin-top: clamp(24px, 3vw, 40px); max-width: 17ch; font-size: clamp(36px, 6.6vw, 108px); line-height: .96; letter-spacing: -.04em; font-weight: 600; }
+.inv-title em { font-style: normal; color: var(--acc); }
+.inv-lead { margin-top: clamp(22px, 2.6vw, 34px); max-width: 34ch; font: 400 clamp(19px, 2vw, 28px)/1.3 var(--disp); letter-spacing: -.015em; color: var(--white); }
+.inv-lead span { color: var(--mute); }
+.inv-lead .nw { font-weight: 400; white-space: nowrap; }
+.inv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: clamp(28px, 3.4vw, 44px); }
+.inv-btn { min-height: 60px; padding-inline: 30px; font-size: 12px; position: relative; animation: invPulse 2.8s ease-out infinite; }
+.inv-btn:hover { animation: none; }
+@keyframes invPulse { 0% { box-shadow: 0 0 0 0 rgba(242, 102, 28, .55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(242, 102, 28, 0); } }
+.inv-cta .direct-link { margin-top: 0; }
+.inv-why { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.inv-why li { padding: 22px 24px 0 0; display: grid; gap: 8px; align-content: start; }
+.inv-why li + li { padding-left: 24px; border-left: 1px solid var(--line-soft); }
+.inv-why small { font: 400 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+.inv-why h3 { font-size: clamp(18px, 1.7vw, 24px); }
+.inv-why p { font-size: 14px; line-height: 1.55; color: var(--mute); max-width: 36ch; }
+.top .links a.nav-inv { color: var(--white); }
+.top .links a.nav-inv::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 7px; border-radius: 50%; background: var(--acc); vertical-align: 2px; }
+@media (max-width: 900px) {
+  .inv-why { grid-template-columns: 1fr; }
+  .inv-why li, .inv-why li + li { padding: 20px 0; border-left: 0; }
+  .inv-why li + li { border-top: 1px solid var(--line-soft); }
+  .inv-radar { right: -38vw; width: 112vw; }
+}
+@media (max-width: 720px) {
+  .inv-frame { padding: 34px 20px 8px; }
+  .inv-status { font-size: 10px; letter-spacing: .14em; }
+  .inv-title { font-size: clamp(32px, 10.4vw, 48px); }
+  .inv-cta { flex-direction: column; align-items: stretch; gap: 22px; }
+  .inv-btn { width: 100%; justify-content: space-between; padding-inline: 20px; font-size: 11px; letter-spacing: .1em; }
+  .inv-cta .direct-link { align-self: flex-start; font-size: clamp(17px, 5.4vw, 22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inv-sweep, .inv-scan, .inv-btn, .inv-status i { animation: none; }
+  .inv-scan { display: none; }
+}
 </style>
 <script defer src="../midia/language.js"></script>
 </head>
@@ -950,6 +1008,7 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
     <a href="#plataformas">Platforms</a>
     <a href="#tecnologia">Technology</a>
     <a href="#investimento">Investment</a>
+    <a class="nav-inv" href="#investidores">Investors</a>
     <a href="#aplicacoes">Applications</a>
     <a href="#faq">FAQ</a>
     <a class="nav-cta" href="#contato">Contact ↗</a>
@@ -967,6 +1026,7 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
   <a href="#plataformas">Platforms</a>
   <a href="#tecnologia">Technology</a>
   <a href="#investimento">Investment</a>
+  <a href="#investidores">Investors</a>
   <a href="#aplicacoes">Applications</a>
   <a href="#faq">FAQ</a>
   <a href="#contato">Contact</a>
@@ -1295,6 +1355,29 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
     <div class="ask reveal">
       <p><b>We are seeking</b> strategic investors, test partners, and acceleration programs. Financial materials and test results available under NDA.</p>
       <a class="btn ink" href="#contato">Talk to the team <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Investidores -->
+<section class="section investors" id="investidores" aria-labelledby="inv-title">
+  <div class="inv-fx" aria-hidden="true"><div class="inv-radar"><span class="inv-rings"></span><span class="inv-sweep"></span></div></div>
+  <div class="shell">
+    <div class="inv-frame reveal" id="invFrame">
+      <i class="c tl" aria-hidden="true"></i><i class="c tr" aria-hidden="true"></i><i class="c bl" aria-hidden="true"></i><i class="c br" aria-hidden="true"></i>
+      <span class="inv-scan" aria-hidden="true"></span>
+      <div class="inv-status"><i aria-hidden="true"></i>Pre-seed · Now opening</div>
+      <h2 class="inv-title" id="inv-title">Want to be part of building <em>Brazil’s defense</em>?</h2>
+      <p class="inv-lead">We are opening our <b class="nw">pre-seed</b> round. <span>Talk directly to the founding team.</span></p>
+      <div class="inv-cta">
+        <a class="btn solid inv-btn" href="mailto:info@votandynamics.tech?subject=Investing%20in%20Votan%20Dynamics">Talk to the founding team <span class="arrow">↗</span></a>
+        <a class="direct-link" href="mailto:info@votandynamics.tech?subject=Investing%20in%20Votan%20Dynamics">info@votandynamics.tech</a>
+      </div>
+      <ul class="inv-why">
+        <li><small>01 · Technology</small><h3>VT-01 flies without GPS</h3><p>Computer-vision navigation validated in real flights, at TRL 3.</p></li>
+        <li><small>02 · Origin</small><h3>Brazilian technology</h3><p>In-house navigation core, built in Brazil.</p></li>
+        <li><small>03 · Portfolio</small><h3>Three platforms</h3><p>VT-01, VT-02 and VT-03 in development.</p></li>
+      </ul>
     </div>
   </div>
 </section>
