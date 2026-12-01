@@ -973,6 +973,13 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
 .inv-why small { font: 400 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
 .inv-why h3 { font-size: clamp(18px, 1.7vw, 24px); }
 .inv-why p { font-size: 14px; line-height: 1.55; color: var(--mute); max-width: 36ch; }
+.inv-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(28px, 3.4vw, 44px); }
+.inv-alt { display: grid; gap: 18px; align-content: start; }
+.inv-alt-label { font: 400 10px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.inv-alt .inv-cta { flex-direction: column; align-items: flex-start; margin-top: 0; gap: 22px; }
+.inv-alt .inv-btn { animation: none; }
+.inv-form { padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); background: rgba(0, 0, 0, .5); }
+.req { color: var(--acc); }
 .top .links a.nav-inv { color: var(--white); }
 .top .links a.nav-inv::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 7px; border-radius: 50%; background: var(--acc); vertical-align: 2px; }
 @media (max-width: 900px) {
@@ -980,6 +987,8 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
   .inv-why li, .inv-why li + li { padding: 20px 0; border-left: 0; }
   .inv-why li + li { border-top: 1px solid var(--line-soft); }
   .inv-radar { right: -38vw; width: 112vw; }
+  .inv-grid { grid-template-columns: 1fr; }
+  .inv-form { order: -1; }
 }
 @media (max-width: 720px) {
   .inv-frame { padding: 34px 20px 8px; }
@@ -988,6 +997,8 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
   .inv-cta { flex-direction: column; align-items: stretch; gap: 22px; }
   .inv-btn { width: 100%; justify-content: space-between; padding-inline: 20px; font-size: 11px; letter-spacing: .1em; }
   .inv-cta .direct-link { align-self: flex-start; font-size: clamp(17px, 5.4vw, 22px); }
+  .inv-alt .inv-cta { align-items: stretch; }
+  .inv-alt .inv-btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .inv-sweep, .inv-scan, .inv-btn, .inv-status i { animation: none; }
@@ -1377,9 +1388,46 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
       <div class="inv-status"><i aria-hidden="true"></i>Pré-seed · Em abertura</div>
       <h2 class="inv-title" id="inv-title">Quer fazer parte do desenvolvimento da <em>defesa do Brasil</em>?</h2>
       <p class="inv-lead">Estamos abrindo nossa rodada <b class="nw">pré-seed</b>. <span>Fale direto com o time fundador.</span></p>
-      <div class="inv-cta">
-        <a class="btn solid inv-btn" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">Falar com o time fundador <span class="arrow">↗</span></a>
-        <a class="direct-link" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">info@votandynamics.tech</a>
+      <div class="inv-grid">
+        <div class="inv-alt">
+          <p class="inv-alt-label">Ou escreva direto</p>
+          <div class="inv-cta">
+            <a class="btn inv-btn" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">Falar com o time fundador <span class="arrow">↗</span></a>
+            <a class="direct-link" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">info@votandynamics.tech</a>
+          </div>
+        </div>
+        <form id="fv" class="inv-form" data-w3f data-subject="Investidor - site Votan Dynamics" data-from-name="Site Votan Dynamics">
+          <div class="form-head"><span>Contato de investidor</span><b>Resposta do time fundador</b></div>
+          <div class="form-row">
+            <label><span>Nome <span class="req" aria-hidden="true">*</span></span>
+              <input id="ivn" name="nome" required autocomplete="name" placeholder="Seu nome">
+            </label>
+            <label><span>E-mail <span class="req" aria-hidden="true">*</span></span>
+              <input id="ive" name="email" type="email" required autocomplete="email" placeholder="nome@fundo.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Organização / fundo
+              <input id="ivo" name="organizacao" autocomplete="organization" placeholder="Fundo, empresa ou family office">
+            </label>
+            <label>Tipo de investidor
+              <select id="ivt" name="tipo_de_investidor">
+            <option value="">Selecione</option>
+            <option>Anjo</option>
+            <option>Fundo / VC</option>
+            <option>Corporativo</option>
+            <option>Governo / fomento</option>
+            <option>Outro</option>
+              </select>
+            </label>
+          </div>
+          <label><span>Mensagem <span class="req" aria-hidden="true">*</span></span>
+            <textarea id="ivm" name="mensagem" required placeholder="Estágio, ticket de interesse ou o que gostaria de conversar."></textarea>
+          </label>
+          <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+          <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem <span class="arrow">→</span></button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
       <ul class="inv-why">
         <li><small>01 · Tecnologia</small><h3>A VT-01 voa sem GPS</h3><p>Navegação por visão computacional validada em voos reais, com TRL 3.</p></li>
