@@ -136,7 +136,7 @@ body {
 }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
-.compat, .contact .direct a, #ok { overflow-wrap: anywhere; }
+.compat, .contact .direct a, .form-status { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 0; }
 a:focus-visible, button:focus-visible { outline-color: var(--acc); }
 img, svg { max-width: 100%; display: block; }
@@ -687,8 +687,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--white); }
 textarea { min-height: 96px; resize: vertical; }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 select option { background: #111; color: var(--white); }
-#ok { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; line-height: 1.7; color: var(--soft); }
-#ok a { color: var(--white); }
+.form-status { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; line-height: 1.7; color: var(--soft); }
+.form-status:empty { display: none; }
+.form-status a { color: var(--white); }
+.form-status.ok { color: var(--white); border-left: 2px solid var(--acc); padding-left: 12px; }
+.form-status.err { color: #ffb08a; border-left: 2px solid #ffb08a; padding-left: 12px; }
+.form-alt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--mute); }
+.form-alt a { color: var(--white); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+button:disabled { opacity: .6; cursor: progress; }
 
 /* Footer */
 footer { padding: 64px 0 40px; background: var(--black); }
@@ -988,6 +995,7 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
 }
 </style>
 <script defer src="midia/language.js"></script>
+<script defer src="midia/forms.js"></script>
 </head>
 <body>
 
@@ -1471,22 +1479,22 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
       </div>
     </div>
 
-    <form id="f" class="reveal">
+    <form id="f" class="reveal" data-w3f data-subject="[Votan] {interesse}" data-from-name="Site Votan Dynamics">
       <div class="form-head"><span>Solicitação de contato</span><b>Resposta direta</b></div>
       <div class="form-row">
         <label>Nome
-          <input id="fn" required autocomplete="name" placeholder="Seu nome">
+          <input id="fn" name="nome" required autocomplete="name" placeholder="Seu nome">
         </label>
         <label>Organização
-          <input id="fo" autocomplete="organization" placeholder="Empresa, órgão ou fundo">
+          <input id="fo" name="organizacao" autocomplete="organization" placeholder="Empresa, órgão ou fundo">
         </label>
       </div>
       <div class="form-row">
         <label>E-mail
-          <input id="fe" type="email" required autocomplete="email" placeholder="nome@organizacao.com">
+          <input id="fe" name="email" type="email" required autocomplete="email" placeholder="nome@organizacao.com">
         </label>
         <label>Interesse
-          <select id="fi">
+          <select id="fi" name="interesse">
             <option>VT-01 · ISR</option>
             <option>VT-02 · C-UAS</option>
             <option>VT-03 · SMRP</option>
@@ -1497,10 +1505,12 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
         </label>
       </div>
       <label>Mensagem
-        <textarea id="fm" placeholder="Contexto, missão de interesse ou proposta de parceria."></textarea>
+        <textarea id="fm" name="mensagem" placeholder="Contexto, missão de interesse ou proposta de parceria."></textarea>
       </label>
+      <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
       <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem <span class="arrow">→</span></button>
-      <div id="ok" aria-live="polite"></div>
+      <div class="form-status" role="status" aria-live="polite"></div>
+      <p class="form-alt">Ou escreva para <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a></p>
     </form>
   </div>
 </section>
@@ -1634,20 +1644,6 @@ if (appsEl) {
     </a>`
   ).join('');
 }
-
-/* ---------- Formulário ---------- */
-document.getElementById('f').addEventListener('submit', e => {
-  e.preventDefault();
-  const nome = document.getElementById('fn').value.trim();
-  const org = document.getElementById('fo').value.trim();
-  const assunto = document.getElementById('fi').value;
-  const msg = document.getElementById('fm').value.trim();
-  const subject = encodeURIComponent(`[Votan] ${assunto}${org ? ' — ' + org : ''}`);
-  const body = encodeURIComponent(`Nome: ${nome}\nOrganização: ${org || 'Não informada'}\nInteresse: ${assunto}\n\n${msg}`);
-  document.getElementById('ok').innerHTML =
-    `Mensagem preparada. <a href="mailto:info@votandynamics.tech?subject=${subject}&body=${body}">Abrir no seu cliente de e-mail</a> ou escrever para info@votandynamics.tech.`;
-});
-
 
 /* ---------- Números: contagem ---------- */
 const numSec = document.getElementById('numeros');
