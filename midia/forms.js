@@ -15,14 +15,18 @@
       success: 'Mensagem enviada. Respondemos em breve.',
       error: 'Não foi possível enviar agora. Tente novamente ou ',
       mailto: 'envie pelo seu cliente de e-mail',
-      invalid: 'Preencha os campos obrigatórios para enviar.'
+      invalid: 'Preencha os campos obrigatórios para enviar.',
+      copied: 'E-mail copiado',
+      copyFail: 'Não foi possível copiar'
     },
     en: {
       sending: 'Sending...',
       success: 'Message sent. We will get back to you shortly.',
       error: 'We could not send your message right now. Try again or ',
       mailto: 'send it from your email client',
-      invalid: 'Please fill in the required fields to send.'
+      invalid: 'Please fill in the required fields to send.',
+      copied: 'Email copied',
+      copyFail: 'Could not copy'
     }
   };
 
@@ -113,4 +117,59 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('form[data-w3f]'), setup);
+
+  /* Botao que leva ao formulario: rola suave e foca o primeiro campo. */
+  function goToForm(link, e) {
+    var form = document.getElementById(link.hash.slice(1));
+    if (!form) return;
+    e.preventDefault();
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var first = form.querySelector('input:not([type="checkbox"]), select, textarea');
+    if (first) first.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* mailto: nao abre sem app de e-mail configurado, entao ha tambem "copiar". */
+  function copyText(text) {
+    function legacy() {
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { /* sem permissao */ }
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy'));
+      });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(legacy);
+    }
+    return legacy();
+  }
+
+  function copyMail(btn) {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    clearTimeout(btn.copyTimer);
+    copyText(btn.getAttribute('data-copy')).then(
+      function () { btn.textContent = t.copied; },
+      function () { btn.textContent = t.copyFail; }
+    ).then(function () {
+      btn.copyTimer = setTimeout(function () { btn.textContent = btn.dataset.label; }, 2400);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest('a[data-goto-form]');
+    if (go) { goToForm(go, e); return; }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) { copyMail(cp); return; }
+    /* Link para o contato com mensagem pre-preenchida (so se o campo estiver vazio). */
+    var pre = e.target.closest('[data-message]');
+    var msg = pre && document.querySelector('#f textarea');
+    if (msg && !msg.value.trim()) msg.value = pre.getAttribute('data-message');
+  });
 })();

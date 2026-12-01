@@ -962,22 +962,24 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
 .inv-lead { margin-top: clamp(22px, 2.6vw, 34px); max-width: 34ch; font: 400 clamp(19px, 2vw, 28px)/1.3 var(--disp); letter-spacing: -.015em; color: var(--white); }
 .inv-lead span { color: var(--mute); }
 .inv-lead .nw { font-weight: 400; white-space: nowrap; }
-.inv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: clamp(28px, 3.4vw, 44px); }
 .inv-btn { min-height: 60px; padding-inline: 30px; font-size: 12px; position: relative; animation: invPulse 2.8s ease-out infinite; }
 .inv-btn:hover { animation: none; }
 @keyframes invPulse { 0% { box-shadow: 0 0 0 0 rgba(242, 102, 28, .55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(242, 102, 28, 0); } }
-.inv-cta .direct-link { margin-top: 0; }
 .inv-why { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .inv-why li { padding: 22px 24px 0 0; display: grid; gap: 8px; align-content: start; }
 .inv-why li + li { padding-left: 24px; border-left: 1px solid var(--line-soft); }
 .inv-why small { font: 400 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
 .inv-why h3 { font-size: clamp(18px, 1.7vw, 24px); }
 .inv-why p { font-size: 14px; line-height: 1.55; color: var(--mute); max-width: 36ch; }
-.inv-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(28px, 3.4vw, 44px); }
-.inv-alt { display: grid; gap: 18px; align-content: start; }
+.inv-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "go form" "mail form"; grid-template-rows: auto 1fr; gap: 28px clamp(28px, 4vw, 72px); align-items: start; margin-top: clamp(28px, 3.4vw, 44px); }
+.inv-go { grid-area: go; }
+.inv-form { grid-area: form; }
+.inv-mail { grid-area: mail; display: grid; gap: 16px; justify-items: start; align-content: start; }
 .inv-alt-label { font: 400 10px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
-.inv-alt .inv-cta { flex-direction: column; align-items: flex-start; margin-top: 0; gap: 22px; }
-.inv-alt .inv-btn { animation: none; }
+.inv-mail .direct-link { margin-top: 0; }
+.copy-mail { min-height: 40px; padding: 10px 16px; font: 400 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); background: transparent; border: 1px solid var(--line); cursor: pointer; transition: color .2s, border-color .2s; }
+.copy-mail:hover { color: var(--white); border-color: var(--white); }
+.form-alt .copy-mail { margin-left: 10px; }
 .inv-form { padding: clamp(20px, 2.4vw, 32px); border: 1px solid var(--line); background: rgba(0, 0, 0, .5); }
 .req { color: var(--acc); }
 .top .links a.nav-inv { color: var(--white); }
@@ -987,18 +989,14 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
   .inv-why li, .inv-why li + li { padding: 20px 0; border-left: 0; }
   .inv-why li + li { border-top: 1px solid var(--line-soft); }
   .inv-radar { right: -38vw; width: 112vw; }
-  .inv-grid { grid-template-columns: 1fr; }
-  .inv-form { order: -1; }
+  .inv-grid { grid-template-columns: 1fr; grid-template-areas: "go" "form" "mail"; grid-template-rows: none; }
 }
 @media (max-width: 720px) {
   .inv-frame { padding: 34px 20px 8px; }
   .inv-status { font-size: 10px; letter-spacing: .14em; }
   .inv-title { font-size: clamp(32px, 10.4vw, 48px); }
-  .inv-cta { flex-direction: column; align-items: stretch; gap: 22px; }
   .inv-btn { width: 100%; justify-content: space-between; padding-inline: 20px; font-size: 11px; letter-spacing: .1em; }
-  .inv-cta .direct-link { align-self: flex-start; font-size: clamp(17px, 5.4vw, 22px); }
-  .inv-alt .inv-cta { align-items: stretch; }
-  .inv-alt .inv-btn { width: 100%; }
+  .inv-mail .direct-link { font-size: clamp(17px, 5.4vw, 22px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .inv-sweep, .inv-scan, .inv-btn, .inv-status i { animation: none; }
@@ -1389,12 +1387,8 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
       <h2 class="inv-title" id="inv-title">Quer fazer parte do desenvolvimento da <em>defesa do Brasil</em>?</h2>
       <p class="inv-lead">Estamos abrindo nossa rodada <b class="nw">pré-seed</b>. <span>Fale direto com o time fundador.</span></p>
       <div class="inv-grid">
-        <div class="inv-alt">
-          <p class="inv-alt-label">Ou escreva direto</p>
-          <div class="inv-cta">
-            <a class="btn inv-btn" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">Falar com o time fundador <span class="arrow">↗</span></a>
-            <a class="direct-link" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">info@votandynamics.tech</a>
-          </div>
+        <div class="inv-go">
+          <a class="btn solid inv-btn" href="#fv" data-goto-form>Falar com o time fundador <span class="arrow">↓</span></a>
         </div>
         <form id="fv" class="inv-form" data-w3f data-subject="Investidor - site Votan Dynamics" data-from-name="Site Votan Dynamics">
           <div class="form-head"><span>Contato de investidor</span><b>Resposta do time fundador</b></div>
@@ -1428,6 +1422,11 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
           <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem <span class="arrow">→</span></button>
           <div class="form-status" role="status" aria-live="polite"></div>
         </form>
+        <div class="inv-mail">
+          <p class="inv-alt-label">Ou escreva direto</p>
+          <a class="direct-link" href="mailto:info@votandynamics.tech?subject=Investimento%20Votan%20Dynamics">info@votandynamics.tech</a>
+          <button class="copy-mail" type="button" data-copy="info@votandynamics.tech" aria-live="polite">Copiar e-mail</button>
+        </div>
       </div>
       <ul class="inv-why">
         <li><small>01 · Tecnologia</small><h3>A VT-01 voa sem GPS</h3><p>Navegação por visão computacional validada em voos reais, com TRL 3.</p></li>
@@ -1502,9 +1501,10 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
       <p class="lead" style="max-width:56ch;margin:20px auto 0">Conversamos com investidores, órgãos, integradores e programas de aceleração. O próximo passo é uma conversa.</p>
       <div class="cta-row">
         <a class="btn solid" href="#contato">Falar com a equipe <span class="arrow">→</span></a>
-        <a class="btn" href="mailto:info@votandynamics.tech?subject=Deck%20Votan%20Dynamics">Solicitar deck <span class="arrow">↗</span></a>
+        <a class="btn" href="#contato" data-interest="Aceleração" data-message="Gostaria de solicitar o deck de apresentação.">Solicitar deck <span class="arrow">→</span></a>
       </div>
       <a class="direct-link" href="mailto:info@votandynamics.tech">info@votandynamics.tech</a>
+      <button class="copy-mail" type="button" data-copy="info@votandynamics.tech" aria-live="polite" style="display:block;margin:18px auto 0">Copiar e-mail</button>
     </div>
   </div>
 </section>
@@ -1558,7 +1558,7 @@ html.intro-on:not(.intro-run) .intro, html.intro-on:not(.intro-run) .intro * { a
       <div class="hp" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
       <button class="btn solid" type="submit" style="justify-self:start">Enviar mensagem <span class="arrow">→</span></button>
       <div class="form-status" role="status" aria-live="polite"></div>
-      <p class="form-alt">Ou escreva para <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a></p>
+      <p class="form-alt">Ou escreva para <a href="mailto:info@votandynamics.tech">info@votandynamics.tech</a><button class="copy-mail" type="button" data-copy="info@votandynamics.tech" aria-live="polite">Copiar e-mail</button></p>
     </form>
   </div>
 </section>
