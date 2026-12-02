@@ -638,20 +638,34 @@ p { margin: 0; }
 .app-list { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 5vw, 80px); }
 .app-row {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 28px 48px minmax(0, 1fr) auto;
   gap: 14px;
-  align-items: baseline;
-  padding: 20px 0;
+  align-items: center;
+  padding: 16px 0;
   border-top: 1px solid var(--line-soft);
   text-decoration: none;
   color: var(--white);
   transition: color .2s, border-color .2s, padding-left .25s;
 }
-.app-row:hover { border-color: var(--mute); padding-left: 8px; }
+.app-row:hover, .app-row:focus-visible { border-color: var(--mute); padding-left: 8px; }
 .app-row .idx { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--mute); }
+/* Icones flat: SVG inline de traco fino (1.25), pontas e juncoes arredondadas, desenhados em grade 24; neutros, acendem no laranja no hover. */
+.app-row .ico { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); color: var(--soft); transition: color .2s, border-color .2s, background-color .2s; }
+.app-row .ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.app-row:hover .ico, .app-row:focus-visible .ico { color: var(--acc); border-color: var(--acc); background: rgba(242, 102, 28, .07); }
 .app-row h3 { font-size: 16px; font-weight: 400; }
 .app-row .sys { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.app-row:hover .sys { color: var(--acc); }
+.app-row:hover .sys, .app-row:focus-visible .sys { color: var(--acc); }
+@media (max-width: 720px) {
+  .app-row { grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; row-gap: 4px; }
+  .app-row .idx { display: none; }
+  .app-row .ico { grid-row: 1 / span 2; }
+  .app-row h3 { align-self: end; }
+  .app-row .sys { align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-row, .app-row .ico { transition: none; }
+}
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 96px); }
@@ -1682,11 +1696,24 @@ const apps = [
   ['Industrial inspection', 'Transmission lines, substations, and dams with strong electromagnetic interference.', 'Votan Autonomy Core'],
   ['Mapping and reconnaissance', 'Terrain survey and reference-map updates for GPS-free operations.', 'Votan Autonomy Core']
 ];
+/* Icones das aplicacoes: desenhos proprios (sem biblioteca externa), grade 24, traco e terminais definidos no CSS (.app-row .ico).
+   Ordem = ordem de `apps`: fronteira, anti-drone, modular, infraestrutura, busca e resgate, ambiental, inspecao, mapeamento. */
+const appIcons = [
+  '<path d="M10 20.5V9l2-5 2 5v11.5M3 20.5h18M3 15.5h4.5M16.5 15.5H21M10 14h4"/>',
+  '<circle cx="12" cy="12" r="8.5"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/><rect x="10.25" y="10.25" width="3.5" height="3.5"/><path d="M10.25 10.25 8.6 8.6M13.75 10.25l1.65-1.65M10.25 13.75 8.6 15.4M13.75 13.75l1.65 1.65"/><circle cx="7.6" cy="7.6" r="1.1"/><circle cx="16.4" cy="7.6" r="1.1"/><circle cx="7.6" cy="16.4" r="1.1"/><circle cx="16.4" cy="16.4" r="1.1"/>',
+  '<path d="M12 2.5 16.5 7 12 11.5 7.5 7z"/><path d="M3 14h7v7H3zM14 14h7v7h-7z"/>',
+  '<path d="M12 2v3M5 6h14M7 10h10M12 5 8 22M12 5l4 17M9.6 15h4.8M2 8l3-2M22 8l-3-2"/>',
+  '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/><path d="M4 8.2a8.5 8.5 0 0 0 0 5.6M20 8.2a8.5 8.5 0 0 1 0 5.6"/>',
+  '<path d="M5 20C4 11 9 5 20 4c1 10-4 16-15 16zM5 20 14 11"/>',
+  '<path d="M3 20V11l4 3v-3l4 3V5h3v6M11 14v6M3 20h8"/><circle cx="17" cy="15.5" r="3.5"/><path d="M19.6 18.1 22 20.5"/>',
+  '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14M3 12l6-2 6 2 6-2"/>'
+];
 const appsEl = document.getElementById('apps');
 if (appsEl) {
   appsEl.innerHTML = apps.map((a, idx) =>
     `<a class="app-row" href="#contato" data-interest="${a[2]}">
       <span class="idx">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${appIcons[idx]}</svg></span>
       <h3>${a[0]}</h3>
       <span class="sys">${a[2]} ↗</span>
     </a>`
